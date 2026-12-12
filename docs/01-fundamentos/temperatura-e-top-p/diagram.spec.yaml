@@ -1,0 +1,21 @@
+titulo: Temperatura e top-p
+colunas: 6
+nos:
+  - {id: logits, rotulo: Logits, tipo: entrada, linha: 0, coluna: 0}
+  - {id: temperatura, rotulo: Temperatura, tipo: decisao, linha: 0, coluna: 1}
+  - {id: softmax, rotulo: Softmax, tipo: processamento, linha: 0, coluna: 2}
+  - {id: top_p, rotulo: Top-p, tipo: decisao, linha: 0, coluna: 3}
+  - {id: sorteio, rotulo: Sorteio, tipo: processamento, linha: 0, coluna: 4}
+  - {id: token, rotulo: "Próximo token", tipo: saida, linha: 0, coluna: 5}
+  - {id: cauda, rotulo: "Cauda improvável", tipo: risco, linha: 1, coluna: 3}
+  - {id: variacao, rotulo: "Variação entre execuções", tipo: risco, linha: 1, coluna: 4}
+arestas:
+  - {de: logits, para: temperatura, rotulo: "÷ t"}
+  - {de: temperatura, para: softmax, rotulo: ajustados}
+  - {de: softmax, para: top_p, rotulo: probabilidades}
+  - {de: top_p, para: sorteio, rotulo: "só o núcleo"}
+  - {de: sorteio, para: token, rotulo: sorteia}
+  - {de: top_p, para: cauda, rotulo: descarta}
+  - {de: sorteio, para: variacao, rotulo: "pode variar"}
+modulo:
+  alimenta: [alucinacao]

@@ -6,7 +6,7 @@ conceitos:
   estado: escrito
 - id: temperatura-e-top-p
   rotulo: Temperatura e top-p
-  estado: pendente
+  estado: escrito
 - id: prompting
   rotulo: Prompting
   estado: pendente
@@ -34,3 +34,5 @@ arestas:
   para: janela-de-contexto
 - de: tokens
   para: embeddings
+- de: temperatura-e-top-p
+  para: alucinacao

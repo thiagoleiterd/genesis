@@ -1,0 +1,107 @@
+fontes:
+- id: holtzman-nucleus-2020
+  titulo: The Curious Case of Neural Text Degeneration
+  autor: Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, Yejin Choi
+  url: https://arxiv.org/html/1904.09751
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: Definição de amostragem, de top-p (nucleus sampling) e de temperatura, e o efeito de cada um sobre a cauda da distribuição
+    (fonte neutra, independente de fornecedor).
+- id: claude-sdk-create-params
+  titulo: anthropic-sdk-python, message_create_params.py (commit 49d639a6)
+  autor: Anthropic
+  url: https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Como a API de mensagens da Anthropic descreve os parâmetros temperature e top_p (faixa, padrão, uso recomendado, não determinismo
+    e regra de não alterar os dois).
+- id: claude-working-with-messages
+  titulo: Using the Messages API
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Os parâmetros de amostragem não são suportados nos modelos Claude 4.7 e posteriores.
+afirmacoes:
+- id: 1
+  fonte: holtzman-nucleus-2020
+  localizador: seção 1 (Introduction), parágrafo sobre pure sampling
+  tipo: parafrase
+  trecho: sampling directly from the probabilities predicted by the model
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.3 (Sampling with Temperature)
+  tipo: parafrase
+  trecho: skews the distribution towards high probability events, which implicitly lowers the mass in the tail distribution
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.1 (Nucleus Sampling)
+  tipo: parafrase
+  trecho: selecting the highest probability tokens whose cumulative probability mass exceeds the pre-chosen threshold
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: holtzman-nucleus-2020
+  localizador: seção 1 (Introduction), parágrafo sobre a unreliable tail
+  tipo: parafrase
+  trecho: This unreliable tail is composed of tens of thousands of candidate tokens with relatively low probability that are over-represented
+    in the aggregate.
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.3 (Sampling with Temperature), equação 4 (cada logit dividido por t dentro da softmax)
+  tipo: parafrase
+  trecho: the softmax is re-estimated as
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.3 (Sampling with Temperature)
+  tipo: parafrase
+  trecho: while lowering the temperature improves generation quality, it comes at the cost of decreasing diversity
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.1 (Nucleus Sampling)
+  tipo: parafrase
+  trecho: The size of the sampling set will adjust dynamically based on the shape of the probability distribution at each time step.
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: holtzman-nucleus-2020
+  localizador: seção 3.1 (Nucleus Sampling), equação 3
+  tipo: parafrase
+  trecho: The original distribution is re-scaled to a new distribution, from which the next word is sampled
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: claude-sdk-create-params
+  localizador: docstring do parâmetro temperature
+  tipo: parafrase
+  trecho: Use `temperature` closer to `0.0` for analytical / multiple choice, and closer to `1.0` for creative and generative tasks.
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: claude-sdk-create-params
+  localizador: docstring do parâmetro temperature
+  tipo: parafrase
+  trecho: even with `temperature` of `0.0`, the results will not be fully deterministic.
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: claude-sdk-create-params
+  localizador: docstring do parâmetro top_p
+  tipo: parafrase
+  trecho: You should either alter `temperature` or `top_p`, but not both.
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: claude-working-with-messages
+  localizador: seção 'Basic request and response', aviso sobre parâmetros de amostragem
+  tipo: parafrase
+  trecho: are not supported on Claude 4.7 and later models and Claude Mythos Preview, or on any model starting with API version
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: holtzman-nucleus-2020
+  localizador: seção 5 (legenda da Figura 9)
+  tipo: parafrase
+  trecho: Sampling with temperatures lower than 0.9 severely increase repetition.
+  verificado_em: 2026-12-12

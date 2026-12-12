@@ -3,7 +3,6 @@ status: verificado
 etapas_criticas: [texto, tokenizador, tokens, modelo, contagem]
 resumo_modulo: "Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo."
 revisar_em: 2027-06-10
-verificacao: {quiz: "3/3", data: 2026-12-12}
 ---
 
 # Tokens
@@ -85,6 +84,22 @@ Voltando à planilha de Marina, três armadilhas valem anotação.
 - **Vocabulário** — tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico.
 - **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino.
 - **Encoding** — nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`.
+
+## Quiz
+
+Três perguntas sobre o conteúdo deste doc, respondidas pela IA só com base nele.
+
+1. *Pergunta (decisão ou trade-off):* Marina precisa orçar o processamento de 1 milhão de tickets de suporte. Ela pode multiplicar o número de palavras por um fator fixo ou contar os tokens com o tokenizador do modelo escolhido. Qual opção recomendar, por quê, e quando a estimativa por palavras ainda serve?
+
+   *Resposta:* Contar com o tokenizador do modelo escolhido. A regra "uma palavra, um token" falhou no exemplo: 10 palavras viraram 17 tokens num encoding e 12 em outro, entre 20% e 70% acima da contagem de palavras. Em 1 milhão de tickets de 500 palavras, isso leva o orçamento de 500 milhões para 850 milhões de tokens. A razão também varia com o texto (a palavra comum virou 2 tokens e a data curta virou 6). A estimativa por palavras serve, no máximo, como ordem de grandeza.
+
+2. *Pergunta (falha ou armadilha):* Marina contou os tokens dos prompts com o tokenizador do modelo A. Três meses depois a empresa migra para um modelo mais novo do mesmo fornecedor, o volume de tickets é o mesmo e a fatura vem acima do orçamento. O que provavelmente aconteceu e como ela poderia ter evitado a surpresa?
+
+   *Resposta:* O tokenizador do modelo novo provavelmente gera outra quantidade de tokens para o mesmo texto, e a contagem antiga só valia para o modelo A. No caso da Anthropic, os modelos a partir do Claude 4.7 geram cerca de 30% mais tokens que os anteriores. [[7]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Com o mesmo volume de tickets, a fatura sobe. Marina evitaria a surpresa recontando os prompts com o tokenizador do modelo novo antes de migrar, como a própria Anthropic recomenda, e refazendo o orçamento com esse número, que também pode mudar.
+
+3. *Pergunta (número, limite ou caso novo):* Marina quer garantir que o prompt de cada ticket caiba num limite de 8.000 tokens, e a API de contagem do provedor devolveu 7.800 para um prompt. Ele cabe com segurança? Que cuidados ela deve tomar, e que limite da própria API de contagem importa se ela precisar contar milhares de tickets?
+
+   *Resposta:* Não com segurança. A contagem do provedor é uma estimativa e pode divergir um pouco do real, [[9]](https://platform.claude.com/docs/en/build-with-claude/token-counting) e 7.800 deixa só 200 tokens de folga (2,5%). Marina deve reservar uma margem de segurança e contar com o tokenizador do modelo que vai usar. Para milhares de tickets, a contagem da API é gratuita, mas sujeita a limite de requisições por minuto conforme o nível de uso. [[10]](https://platform.claude.com/docs/en/build-with-claude/token-counting) A alternativa é contar offline com a biblioteca do tokenizador do fornecedor, como o `tiktoken` para modelos da OpenAI.
 
 ## Referências
 

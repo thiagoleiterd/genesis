@@ -3,7 +3,6 @@ status: verificado
 etapas_criticas: [logits, temperatura, softmax, top-p, sorteio]
 resumo_modulo: "Os dois controles do sorteio do próximo token: a temperatura reformata as probabilidades e o top-p corta a cauda improvável. Explicam por que a mesma pergunta pode dar respostas diferentes."
 revisar_em: 2027-06-10
-verificacao: {quiz: "3/3", data: 2026-12-12}
 ---
 
 # Temperatura e top-p
@@ -84,7 +83,7 @@ Lendo da esquerda para a direita, o desenho segue a escolha do rótulo no exempl
 
 Voltando ao classificador de Marina, quatro cuidados valem anotação.
 
-- Baixar a temperatura ajuda na classificação, mas não substitui um teste. Com 0,2 o exemplo ainda errou o rótulo mais provável em 12% dos sorteios, e a própria Anthropic diz que 0,0 não é determinístico. [[10]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) Se a resposta precisa ser estável, rode o mesmo ticket várias vezes, como no código, e olhe a distribuição.
+- Baixar a temperatura ajuda na classificação, mas não substitui um teste. Com 0,2 o exemplo ainda errou o rótulo mais provável em 12% dos sorteios, e a própria Anthropic diz que 0,0 não é determinístico. [[10]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) Se a resposta precisa ser estável, rode vários tickets reais, sobretudo os ambíguos, cada um várias vezes, como no código, e olhe a distribuição dos rótulos: um ticket estável não prova que os outros sejam.
 - Para texto criativo, não baixe demais. No experimento do paper (geração de texto aberto com o GPT-2 Large, de 2019), temperaturas abaixo de 0,9 aumentaram muito a repetição. [[13]](https://arxiv.org/html/1904.09751) Subir demais também custa: o mesmo trabalho observa que, para a temperatura deixar de repetir, ela precisa ser muito alta, e isso prejudica a coerência (que o paper mede por perplexidade alta). [[14]](https://arxiv.org/html/1904.09751) Esses resultados são de um modelo antigo e de uma tarefa específica, então servem como alerta, não como regra.
 - Não ajuste temperatura e top-p ao mesmo tempo: a documentação da Anthropic manda alterar um ou outro. [[11]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py)
 - O controle pode nem existir. A documentação da Anthropic diz que `temperature`, `top_p` e `top_k` não são suportados nos modelos Claude 4.7 e posteriores nem no Claude Mythos Preview, nem em qualquer modelo a partir da versão de API `2026-10-21`, e orienta guiar o comportamento pelo prompt. [[12]](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) Antes de planejar uma estratégia em cima desses parâmetros, confira o que o modelo escolhido e a versão da API aceitam.
@@ -97,6 +96,22 @@ Voltando ao classificador de Marina, quatro cuidados valem anotação.
 - **Logits** — pontuações brutas que o modelo calcula para cada token, antes de virarem probabilidades.
 - **Softmax** — função que converte os logits em probabilidades que somam 1.
 - **Cauda** — conjunto de tokens individualmente improváveis que, somados, acabam pesando demais na distribuição.
+
+## Quiz
+
+Três perguntas sobre o conteúdo deste doc, respondidas pela IA só com base nele.
+
+1. *Pergunta (decisão ou trade-off):* Marina tem dois cenários no mesmo produto: no primeiro, o modelo classifica tickets em categorias; no segundo, escreve sugestões de resposta ao cliente e ela quer variedade. Como configurar temperatura e top-p em cada um, qual o custo de errar em cada um e o que ela faz se o modelo não aceitar esses parâmetros?
+
+   *Resposta:* No classificador, temperatura perto de 0,0, que a Anthropic recomenda para tarefas analíticas; nas sugestões, perto de 1,0, recomendada para tarefas criativas. [[9]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) Em cada cenário ela mexe em um controle só, porque a documentação manda alterar temperatura ou top-p, não os dois. [[11]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) Errar no classificador deixa rótulos improváveis saírem: no exemplo, com temperatura 1,0, `Dúvida` e `Outro` saíram 49 vezes em 1.000. Errar nas sugestões custa nos dois sentidos: temperatura baixa demais aumenta a repetição (abaixo de 0,9, no experimento do paper) [[13]](https://arxiv.org/html/1904.09751) e alta demais prejudica a coerência. [[14]](https://arxiv.org/html/1904.09751) Se o modelo não aceitar os parâmetros, como os Claude 4.7 e posteriores, ela guia o comportamento pelo prompt e confere o que o modelo e a versão da API aceitam. [[12]](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+
+2. *Pergunta (falha ou armadilha):* Marina rodou o mesmo ticket 20 vezes com `temperature` em 0,0 e viu o mesmo rótulo nas 20, então concluiu que a classificação era estável. Duas semanas depois, em produção, tickets quase iguais recebem rótulos diferentes. O que pode explicar isso, em que armadilha ela caiu e o que deveria ter feito no teste?
+
+   *Resposta:* Ela tratou o 0,0 como garantia de determinismo, mas a própria Anthropic avisa que, mesmo com 0,0, o resultado não é totalmente determinístico. [[10]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) No exemplo, até com temperatura 0,2 o rótulo vizinho saiu 117 vezes em 1.000. Além disso, testar um ticket só mostra a estabilidade dele, não a dos outros, e os ambíguos são os mais sujeitos a variar. No teste, ela deveria ter rodado vários tickets reais, sobretudo os ambíguos, cada um várias vezes, como no código do exemplo, e olhado a distribuição dos rótulos.
+
+3. *Pergunta (número, limite ou caso novo):* No exemplo, com temperatura 1,0, os rótulos têm probabilidades de cerca de 52,7%, 35,3%, 7,1%, 3,2% e 1,6%. Marina usa só o top-p, com `top_p` igual a 0,85. Quais rótulos entram no sorteio, qual passa a ser a probabilidade de `Reembolso` depois da reescala e isso deixou a escolha entre `Cancelamento` e `Reembolso` mais previsível?
+
+   *Resposta:* Entram `Cancelamento` e `Reembolso`: o primeiro sozinho (52,7%) fica abaixo de 85%, e os dois juntos somam 88%, que passa do limiar. [[3]](https://arxiv.org/html/1904.09751) Depois da reescala, `Reembolso` vale 35,3 ÷ 88 ≈ 40,1% (e `Cancelamento`, cerca de 59,9%). [[8]](https://arxiv.org/html/1904.09751) A escolha entre os dois não ficou mais previsível: a razão entre eles continua em cerca de 1,5, porque a reescala divide os dois pelo mesmo número. O top-p só elimina a cauda. Para estabilizar essa disputa, o controle é a temperatura, que ainda assim não zera a variação (com 0,2, `Reembolso` manteve 12%).
 
 ## Referências
 

@@ -1,16 +1,16 @@
 ---
-status: diagrama_ok
+status: verificado
 etapas_criticas: [texto, tokenizador, tokens, modelo, contagem]
 resumo_modulo: "Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo."
 revisar_em: 2027-06-10
-verificacao: null
+verificacao: {quiz: "3/3", data: 2026-12-12}
 ---
 
 # Tokens
 
 ## Definição
 
-Um **token** é a unidade de texto com que um modelo de linguagem trabalha: um pedaço (uma palavra inteira, parte de uma palavra, um sinal de pontuação ou um espaço) que o modelo lê na entrada e gera na saída, e que as APIs usam para medir e cobrar o uso. Quem transforma texto em tokens é o **tokenizador**, um programa que converte o texto numa lista de números (os ids dos tokens) e converte de volta. Para isso ele consulta o **vocabulário**, a tabela fixa de todos os tokens que conhece, cada um com seu id. O modelo nunca enxerga letras: ele só vê a sequência de números. [[1]](https://github.com/openai/tiktoken)
+Um **token** é a unidade de texto com que um modelo de linguagem trabalha: um pedaço (uma palavra inteira, parte de uma palavra, um sinal de pontuação ou um espaço) que o modelo lê na entrada e gera na saída, e cuja contagem serve para controlar custos e limites de uso. [[8]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Quem transforma texto em tokens é o **tokenizador**, um programa que converte o texto numa lista de números (os ids dos tokens) e converte de volta. Para isso ele consulta o **vocabulário**, a tabela fixa de todos os tokens que conhece, cada um com seu id. O modelo não vê texto como nós: ele só vê a sequência de números. [[1]](https://github.com/openai/tiktoken)
 
 ## Exemplo Real
 
@@ -31,7 +31,7 @@ for nome in ('cl100k_base', 'o200k_base'):
 # o200k_base 12 tokens
 ```
 
-Dez palavras viraram 17 tokens num tokenizador e 12 em outro. A estimativa por palavras erra 70% para menos num caso e 20% no outro, para o mesmo texto. Em escala, o estrago é grande: um lote de 1 milhão de tickets de 500 palavras seria orçado em 500 milhões de tokens, mas chegaria a 850 milhões no primeiro caso (conta linear, só para dar a ordem de grandeza). Marina fica com duas perguntas: por que a conta não fecha e como contar do jeito certo.
+Dez palavras viraram 17 tokens num tokenizador e 12 em outro. Os tokens reais ficam 70% acima da contagem de palavras num caso e 20% no outro, para o mesmo texto. Em escala, o estrago é grande: um lote de 1 milhão de tickets de 500 palavras seria orçado em 500 milhões de tokens, mas chegaria a 850 milhões no primeiro caso (conta linear, só para dar a ordem de grandeza). Marina fica com duas perguntas: por que a conta não fecha e como contar do jeito certo.
 
 ## Como Funciona na Prática
 
@@ -52,9 +52,9 @@ for texto in ('Tokenização', '2026-12-12'):
 
 Uma palavra comum vira dois tokens, e uma data curta vira seis. Palavras não são a unidade; os pedaços são. Isso responde à primeira pergunta de Marina: a estimativa por palavras só funciona quando todas as palavras do texto por acaso viram um token cada.
 
-A segunda parte do mistério, 17 contra 12, vem do fato de que cada tokenizador tem seu próprio vocabulário e suas regras. Esse par vocabulário mais regras recebe um nome, o **encoding**: `cl100k_base` e `o200k_base` são dois encodings diferentes, e o mesmo texto pode ter tamanhos diferentes em cada um. Entre fornecedores a diferença também aparece: a documentação da Anthropic avisa que os modelos a partir do Claude 4.7 usam um tokenizador novo, que gera cerca de 30% mais tokens para o mesmo texto do que os modelos anteriores. [[7]](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+A segunda parte do mistério, 17 contra 12, vem do fato de que cada tokenizador tem seu próprio vocabulário e suas regras. Esse par vocabulário mais regras recebe um nome, o **encoding**: `cl100k_base` e `o200k_base` são dois encodings diferentes, e o mesmo texto pode ter tamanhos diferentes em cada um. Mesmo dentro de um fornecedor a diferença aparece entre gerações de modelos: a documentação da Anthropic avisa que os modelos a partir do Claude 4.7 usam um tokenizador novo, que gera cerca de 30% mais tokens para o mesmo texto do que os modelos anteriores. [[7]](https://platform.claude.com/docs/en/build-with-claude/token-counting)
 
-A conclusão prática de Marina é parar de estimar e passar a contar, com o tokenizador do modelo que vai usar. Os provedores oferecem justamente isso: contar os tokens de uma mensagem antes de enviá-la, para gerenciar limites e custos, escolher entre modelos e ajustar o tamanho do prompt. [[8]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Com a contagem certa na mão, a pergunta do orçamento, que começou como "quantas palavras?", vira "quantos tokens, neste modelo?".
+A conclusão prática de Marina é parar de estimar e passar a contar, com o tokenizador do modelo que vai usar. A Anthropic, por exemplo, oferece justamente isso: contar os tokens de uma mensagem antes de enviá-la, para gerenciar limites de requisição e custos, escolher entre modelos e ajustar o tamanho do prompt. [[8]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Com a contagem certa na mão, a pergunta do orçamento, que começou como "quantas palavras?", vira "quantos tokens, neste modelo?".
 
 ## Diagrama
 
@@ -74,7 +74,7 @@ Lendo da esquerda para a direita, o desenho segue o caminho do texto de Marina:
 
 Voltando à planilha de Marina, três armadilhas valem anotação.
 
-- Contar palavras serve, no máximo, como ordem de grandeza. O erro de 20% a 70% do exemplo cresce com o volume, e a razão entre palavras e tokens depende do idioma e do conteúdo (datas e códigos fragmentam mais). Meça com o tokenizador do modelo em vez de assumir uma razão fixa.
+- Contar palavras serve, no máximo, como ordem de grandeza. A diferença de 20% a 70% do exemplo cresce com o volume, e a razão entre palavras e tokens varia com o texto (no exemplo, a data de seis tokens fragmentou bem mais que a palavra comum de dois). Meça com o tokenizador do modelo em vez de assumir uma razão fixa.
 - A contagem vale para um modelo, não para todos. Se Marina trocar de modelo ou de fornecedor, precisa recontar: a própria Anthropic recomenda recontar os prompts com o modelo que vai usar, porque o tokenizador mudou. [[7]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Esse número é de um fornecedor e pode mudar.
 - A contagem do provedor também é uma estimativa e tem limites próprios. A documentação diz que o valor pode divergir um pouco do real [[9]](https://platform.claude.com/docs/en/build-with-claude/token-counting) e que a contagem é gratuita, mas sujeita a limite de requisições por minuto conforme o nível de uso. [[10]](https://platform.claude.com/docs/en/build-with-claude/token-counting) Reserve uma margem de segurança ao encaixar prompts num limite e, para contar offline, use a biblioteca do tokenizador do fornecedor (como o `tiktoken`, para modelos da OpenAI).
 

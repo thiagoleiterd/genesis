@@ -9,7 +9,7 @@ Como o texto vira entrada e saída de um modelo: tokens, janela de contexto, amo
 <!-- auto:conceitos:start -->
 | Conceito | Release | Estado | Resumo |
 | --- | --- | --- | --- |
-| [Tokens](tokens/README.md) | R1 | diagrama ok | Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo. |
+| [Tokens](tokens/README.md) | R1 | verificado | Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo. |
 | Temperatura e top-p | R1 | a fazer | — |
 | Prompting | R2 | a fazer | — |
 | Fine-tuning | R3 | a fazer | — |

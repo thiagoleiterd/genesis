@@ -1,12 +1,5 @@
 ---
-slug: tokens
 status: diagrama_ok
-termos_novos:
-  Token: "Pedaço de texto (palavra, subpalavra ou símbolo) que o modelo lê e gera, e que a API conta e cobra."
-  Tokenizador: "Programa que converte texto em uma lista de ids de tokens e converte de volta."
-  Vocabulário: "Tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico."
-  BPE: "Byte pair encoding: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino."
-  Encoding: "Nome de um par vocabulário + regras de tokenização, como cl100k_base ou o200k_base."
 etapas_criticas: [texto, tokenizador, tokens, modelo, contagem]
 resumo_modulo: "Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo."
 revisar_em: 2027-06-10

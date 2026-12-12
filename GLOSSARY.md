@@ -1,15 +1,15 @@
 # Glossário
 
-> Arquivo gerado por `make build` a partir do campo `termos_novos` de cada doc. Não edite à mão.
+> Arquivo gerado por `make build` a partir da seção Termos Novos de cada doc. Não edite à mão.
 
 
 ## B
 
-- **BPE** — Byte pair encoding: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
+- **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
 
 ## E
 
-- **Encoding** — Nome de um par vocabulário + regras de tokenização, como cl100k_base ou o200k_base. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
 
 ## T
 

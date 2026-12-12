@@ -1,0 +1,176 @@
+fontes:
+- id: brown-gpt3-2020
+  titulo: Language Models are Few-Shot Learners
+  autor: Tom B. Brown et al. (OpenAI)
+  url: https://arxiv.org/html/2005.14165
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: Definições de zero-shot, few-shot e aprendizado em contexto, e o efeito da descrição da tarefa, dos exemplos e do
+    tamanho do modelo (fonte neutra, independente de fornecedor).
+- id: claude-prompting-best-practices
+  titulo: Prompting best practices
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Técnicas de prompting para os modelos Claude (clareza, contexto, papel, exemplos, formato) e o aviso de que cada técnica
+    deve ser testada no modelo em uso. Comportamento específico de um fornecedor.
+- id: claude-prompt-engineering-overview
+  titulo: Prompt engineering overview
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que é preciso ter antes de ajustar um prompt (critérios de sucesso, teste empírico, primeira versão) e quando prompt
+    não é a alavanca certa.
+- id: claude-define-success
+  titulo: Define success criteria and build evaluations
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/test-and-evaluate/define-success
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Como definir critérios de sucesso mensuráveis e montar avaliações que espelham a tarefa real, incluindo casos de borda
+    e correspondência exata para respostas categóricas.
+afirmacoes:
+- id: 1
+  fonte: brown-gpt3-2020
+  localizador: seção 1 (Introduction), definição das três condições de avaliação
+  tipo: parafrase
+  trecho: where no demonstrations are allowed and only an instruction in natural language is given to the model
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Be clear and direct
+  tipo: parafrase
+  trecho: Think of Claude as a brilliant but new employee who lacks context on your norms and workflows
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Add context to improve performance
+  tipo: parafrase
+  trecho: explaining to Claude why such behavior is important, can give Claude more information about your goals
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Give Claude a role
+  tipo: parafrase
+  trecho: Setting a role in the system prompt focuses Claude
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: claude-prompting-best-practices
+  localizador: seção Output and formatting, subseção Control the format of responses
+  tipo: parafrase
+  trecho: Tell Claude what to do instead of what not to do
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: brown-gpt3-2020
+  localizador: seção 2 (Approach), definição de Few-Shot
+  tipo: parafrase
+  trecho: the model is given a few demonstrations of the task at inference time as conditioning
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: brown-gpt3-2020
+  localizador: seção 1 (Introduction), parágrafo sobre meta-learning (definição de in-context learning)
+  tipo: parafrase
+  trecho: the model is conditioned on a natural language instruction and/or a few demonstrations of the task
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Use examples effectively
+  tipo: parafrase
+  trecho: Examples are one of the most reliable ways to steer Claude
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Use examples effectively (lista Relevant)
+  tipo: parafrase
+  trecho: Mirror your actual use case closely
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles, subseção Use examples effectively
+  tipo: parafrase
+  trecho: Include 3–5 examples for best results
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: brown-gpt3-2020
+  localizador: seção 1 (Introduction), parágrafo sobre a Figura 1.2
+  tipo: parafrase
+  trecho: Model performance improves with the addition of a natural language task description
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: brown-gpt3-2020
+  localizador: seção 1 (Introduction), parágrafo sobre a Figura 1.2
+  tipo: parafrase
+  trecho: Few-shot learning also improves dramatically with model size
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: brown-gpt3-2020
+  localizador: seção 2 (Approach), definição de One-Shot
+  tipo: parafrase
+  trecho: it is sometimes difficult to communicate the content or format of a task if no examples are given
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: claude-prompt-engineering-overview
+  localizador: seção Before prompt engineering
+  tipo: parafrase
+  trecho: Some ways to empirically test against those criteria
+  verificado_em: 2026-12-12
+- id: 15
+  fonte: claude-define-success
+  localizador: seção Define your success criteria
+  tipo: parafrase
+  trecho: "Measurable: Use quantitative metrics or well-defined qualitative scales"
+  verificado_em: 2026-12-12
+- id: 16
+  fonte: claude-define-success
+  localizador: seção Build evaluations, princípios de design (Be task-specific)
+  tipo: parafrase
+  trecho: Design evals that mirror your real-world task distribution
+  verificado_em: 2026-12-12
+- id: 17
+  fonte: claude-define-success
+  localizador: seção Build evaluations, exemplos de casos de borda (Example edge cases)
+  tipo: parafrase
+  trecho: Ambiguous test cases where even humans would find it hard to reach an assessment consensus
+  verificado_em: 2026-12-12
+- id: 18
+  fonte: claude-define-success
+  localizador: seção Build evaluations, subseção exact match evaluation
+  tipo: parafrase
+  trecho: perfect for tasks with clear-cut, categorical answers such as sentiment analysis
+  verificado_em: 2026-12-12
+- id: 19
+  fonte: claude-prompt-engineering-overview
+  localizador: seção When to prompt engineer
+  tipo: parafrase
+  trecho: you can sometimes improve latency and cost more easily by choosing a different model
+  verificado_em: 2026-12-12
+- id: 20
+  fonte: brown-gpt3-2020
+  localizador: seção 2 (Approach), definição de Few-Shot
+  tipo: parafrase
+  trecho: in the range of 10 to 100 as this is how many examples can fit in the
+  verificado_em: 2026-12-12
+- id: 21
+  fonte: claude-prompting-best-practices
+  localizador: seção General principles (parágrafo de abertura)
+  tipo: parafrase
+  trecho: Before you apply it to another model, test it against your own evaluations
+  verificado_em: 2026-12-12
+- id: 22
+  fonte: claude-prompting-best-practices
+  localizador: seção Output and formatting, subseção Migrating away from prefilled responses
+  tipo: parafrase
+  trecho: Requests with prefilled assistant messages to these models return a 400 error
+  verificado_em: 2026-12-12
+- id: 23
+  fonte: brown-gpt3-2020
+  localizador: seção 1 (Introduction), parágrafo que apresenta o GPT-3
+  tipo: parafrase
+  trecho: training a 175 billion parameter autoregressive language model, which we call GPT-3
+  verificado_em: 2026-12-12

@@ -1,0 +1,22 @@
+titulo: Prompting
+colunas: 5
+nos:
+  - {id: criterio, rotulo: "Critério de sucesso", tipo: entrada, linha: 1, coluna: 0}
+  - {id: prompt, rotulo: Prompt, tipo: processamento, linha: 1, coluna: 1}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 2}
+  - {id: resposta, rotulo: Resposta, tipo: saida, linha: 1, coluna: 3}
+  - {id: teste, rotulo: "Conjunto de teste", tipo: decisao, linha: 1, coluna: 4}
+  - {id: ajuste, rotulo: "Ajuste (uma mudança)", tipo: decisao, linha: 2, coluna: 1}
+  - {id: custo, rotulo: "Custo em tokens", tipo: risco, linha: 0, coluna: 1}
+  - {id: falha, rotulo: "Formato e casos ambíguos", tipo: risco, linha: 0, coluna: 3}
+arestas:
+  - {de: criterio, para: prompt, rotulo: "define o alvo"}
+  - {de: prompt, para: modelo, rotulo: instrui}
+  - {de: modelo, para: resposta, rotulo: gera}
+  - {de: resposta, para: teste, rotulo: confere}
+  - {de: teste, para: ajuste, rotulo: mede}
+  - {de: ajuste, para: prompt, rotulo: "novo prompt"}
+  - {de: prompt, para: custo, rotulo: "paga a cada chamada"}
+  - {de: resposta, para: falha, rotulo: "pode falhar"}
+modulo:
+  alimenta: [fine-tuning, structured-output]

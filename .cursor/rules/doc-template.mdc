@@ -1,5 +1,5 @@
 ---
-description: Template obrigatório e front matter dos docs de conceito em docs/<módulo>/<card>/README.md.
+description: Template obrigatório, front matter e estilo de escrita dos docs de conceito em docs/<módulo>/<card>/README.md.
 globs: docs/**/README.md
 alwaysApply: false
 ---
@@ -27,18 +27,37 @@ Release e pré-requisitos vivem em `scripts/data/roadmap.yaml`; não os repita n
 
 ## Seções (exatamente estas, nível `##`, nesta ordem)
 
-1. **Problema Real:** situação concreta de engenharia, com números ou código. Sem definições formais aqui.
-2. **Como Funciona na Prática:** escada didática: cenário → o que quebra (com valores) → por que quebra → nome técnico → como se resolve. Termos novos em **negrito** com explicação na mesma frase. Código ou pseudocódigo curto.
-3. **Diagrama:** `![descrição](diagram.svg)` e link `[Abrir no Excalidraw](diagram.excalidraw)`. Uma frase por etapa crítica explicando o que o desenho mostra.
-4. **Trade-offs e Armadilhas Comuns:** quando não usar, custos, erros típicos.
-5. **Termos Novos:** lista `- **Termo** — definição.` com todos os termos de `termos_novos`.
-6. **Referências:** definições das notas `[^n]: Autor/Organização. *Título*. URL (acesso em AAAA-MM-DD).`
+1. **Definição:** o que o conceito é, em linguagem precisa e curta (2 a 4 frases), com o termo em **negrito** e todo jargão da definição explicado. É a primeira coisa que o leitor vê: ele precisa saber do que se trata antes de qualquer cenário.
+2. **Exemplo Real:** logo após a definição, um cenário próximo do dia a dia de quem constrói sistemas, com números ou código (executados, nunca inventados). Mostra o conceito em ação e deixa uma pergunta em aberto que o resto do doc responde.
+3. **Como Funciona na Prática:** a explicação do mecanismo, escrita como narrativa que retoma o cenário do exemplo: o que se tentou, onde falhou (com valores), por que falhou, o nome técnico da solução e como ela resolve. Termos novos em **negrito** na primeira aparição, explicados na mesma frase.
+4. **Diagrama:** `![descrição](diagram.svg)` e link `[Abrir no Excalidraw](diagram.excalidraw)`, mais uma frase por etapa crítica. Enquanto o diagrama não existe (antes de `diagrama_ok`), escreva só `_Diagrama pendente._`, sem links para arquivos inexistentes.
+5. **Trade-offs e Armadilhas Comuns:** quando não usar, custos, erros típicos.
+6. **Termos Novos:** lista `- **Termo** — definição.` com todos os termos de `termos_novos`.
+7. **Referências:** lista numerada, um item por afirmação rastreada (formato abaixo).
+
+## Estilo de escrita
+
+- **Narrativa, não checklist.** O texto é uma história contínua: um personagem ou sistema concreto atravessa o doc inteiro (o mesmo cenário do Exemplo Real reaparece em Como Funciona e nas Armadilhas). Parágrafos se encadeiam por causa e consequência ("então...", "o problema é que...", "para resolver...").
+- Sem rótulos mecânicos no meio do texto (`Cenário.`, `O que quebra.`): a ordem da explicação vem da própria narrativa. Listas só para itens realmente paralelos (armadilhas, termos, etapas do diagrama).
+- Tom conversacional e direto, em segunda pessoa ou com personagem; frases curtas, sem adjetivos de marketing. Personagens e empresas do cenário são ilustrativos e dizem isso uma vez.
+- Todo exemplo numérico ou de código foi executado; registre ferramenta e versão.
+
+## Citações
+
+- Marcador no texto: `[[n]](URL da fonte)`, por exemplo `[[1]](https://github.com/openai/tiktoken)`. É um link comum, que renderiza em qualquer visualizador. **Não use** notas de rodapé `[^n]` (não renderizam em vários visualizadores, inclusive o preview do Cursor).
+- O `n` é o `id` da afirmação em `sources.yaml`; a URL é a da fonte dessa afirmação; os ids são inteiros consecutivos a partir de 1.
+- Em Referências, uma lista numerada (`1. Autor. *Título*. URL (acesso em AAAA-MM-DD).`) com a mesma numeração, um item por linha.
+
+## Renderização
+
+O doc é lido em visualizadores diferentes. Use só Markdown portátil: listas com `-` ou `1.` (linhas soltas em sequência viram um parágrafo só), links e imagens com caminho relativo que existe, tabelas simples. Depois de escrever, confira como o texto fica renderizado; o `make lint` cobre os erros conhecidos (notas de rodapé, links locais quebrados, lista de referências malformada), mas não substitui a leitura.
 
 ## Regras verificadas por `make lint`
 
-- Seções exatas e na ordem; `Problema Real` contém número ou bloco de código.
-- Todo termo em negrito nas seções 1 a 4 está em `termos_novos`, e todo termo de `termos_novos` aparece em negrito ali e na seção Termos Novos.
-- Notas `[^n]` com registro em `sources.yaml` e definição em Referências.
+- Seções exatas e na ordem; `Definição` traz o termo em negrito; `Exemplo Real` contém número ou bloco de código.
+- Todo termo em negrito nas seções 1 a 5 está em `termos_novos`, e todo termo de `termos_novos` aparece em negrito ali e na seção Termos Novos.
+- Marcadores `[[n]](URL)` com registro em `sources.yaml` e URL igual à da fonte; Referências é lista numerada consecutiva.
+- Nenhuma nota de rodapé `[^n]`; todo link ou imagem local aponta para arquivo existente.
 - A partir de `diagrama_ok`: spec, `.excalidraw` e `.svg` existem e estão em dia; cada etapa crítica é rótulo de nó.
 - `verificado` exige `verificacao` preenchida e pré-requisitos também verificados.
 

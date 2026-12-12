@@ -43,19 +43,21 @@ verificacao: null
 ---
 # Alfa
 
-## Problema Real
+## Definição
 
-A conta de 1000 chamadas estourou o limite.[^1]
+Um **Token** é um pedaço de texto que o modelo lê.
+
+## Exemplo Real
+
+A conta de 1000 chamadas estourou o limite. [[1]](https://example.com/a)
 
 ## Como Funciona na Prática
 
-O texto vira um **Token** e a API conta cada um.[^2]
+O texto vira um Token e a API conta cada um. [[2]](https://example.com/b)
 
 ## Diagrama
 
-![Diagrama](diagram.svg)
-
-[Abrir no Excalidraw](diagram.excalidraw)
+_Diagrama pendente._
 
 ## Trade-offs e Armadilhas Comuns
 
@@ -67,9 +69,12 @@ Contar errado custa caro.
 
 ## Referências
 
-[^1]: Fonte A.
-[^2]: Fonte B.
+1. Fonte A. https://example.com/a
+2. Fonte B. https://example.com/b
 """
+
+DIAGRAMA_PENDENTE = '_Diagrama pendente._'
+DIAGRAMA_PRONTO = '![Diagrama](diagram.svg)\n\n[Abrir no Excalidraw](diagram.excalidraw)'
 
 SOURCES = {
     'fontes': [
@@ -117,7 +122,7 @@ SPEC = {
         {'id': 'contagem', 'rotulo': 'Contagem', 'tipo': 'processamento'},
     ],
     'arestas': [{'de': 'texto', 'para': 'contagem'}],
-    'modulo': {'rotulo': 'Alfa', 'tipo': 'processamento', 'alimenta': ['beta']},
+    'modulo': {'alimenta': ['beta']},
 }
 
 ROADMAP_MD = """# Roadmap

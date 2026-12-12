@@ -1,16 +1,16 @@
 titulo: Produção
-colunas: 4
-nos:
+colunas: 2
+conceitos:
 - id: observabilidade
   rotulo: Observabilidade
-  tipo: pendente
+  estado: pendente
 - id: retries-e-fallbacks
   rotulo: Retries e fallbacks
-  tipo: pendente
+  estado: pendente
 - id: rate-limits
   rotulo: Rate limits
-  tipo: pendente
+  estado: pendente
 - id: filas-e-picos
   rotulo: Filas e picos
-  tipo: pendente
+  estado: pendente
 arestas: []

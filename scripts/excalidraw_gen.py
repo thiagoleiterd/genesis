@@ -132,30 +132,49 @@ def _spread(count: int) -> int:
     return sequence[min(count, len(sequence) - 1)]
 
 
-def _route(src: dict, dst: dict, cell_h: float, usage: dict) -> list[tuple[float, float]]:
+def _grid(rows: list[float], cols: list[float], gap_x: float, gap_y: float) -> dict:
+    """Geometria da grade: topo/altura de cada linha e esquerda/largura de cada coluna."""
+    tops, lefts = [0.0], [0.0]
+    for height in rows[:-1]:
+        tops.append(tops[-1] + height + gap_y)
+    for width in cols[:-1]:
+        lefts.append(lefts[-1] + width + gap_x)
+    return {'tops': tops, 'heights': rows, 'lefts': lefts, 'widths': cols, 'gap_x': gap_x, 'gap_y': gap_y}
+
+
+def _overlap_mid(a_start: float, a_end: float, b_start: float, b_end: float, fallback: float) -> float:
+    lo, hi = max(a_start, b_start), min(a_end, b_end)
+    return (lo + hi) / 2 if hi > lo else fallback
+
+
+def _route(src: dict, dst: dict, usage: dict, grid: dict) -> list[tuple[float, float]]:
     """Caminho entre dois nós: reta se adjacentes na mesma linha/coluna, senão pelos corredores livres.
 
+    Cada nó tem x, y, w, h, cx, cy, row, col. `grid` descreve as linhas e colunas (veja `_grid`).
     `usage` conta quantas setas já usam cada corredor/lado, para deslocar as novas e evitar sobreposição.
     """
     sr, sc, dr, dc = src['row'], src['col'], dst['row'], dst['col']
     if sr == dr and abs(sc - dc) == 1:
-        sx = src['x'] + (CELL_W if dc > sc else 0)
-        dx = dst['x'] + (0 if dc > sc else CELL_W)
-        return [(sx, src['cy']), (dx, dst['cy'])]
+        y = _overlap_mid(src['y'], src['y'] + src['h'], dst['y'], dst['y'] + dst['h'], src['cy'])
+        sx = src['x'] + (src['w'] if dc > sc else 0)
+        dx = dst['x'] + (0 if dc > sc else dst['w'])
+        return [(sx, y), (dx, y)]
     if sc == dc and abs(sr - dr) == 1:
-        sy = src['y'] + (cell_h if dr > sr else 0)
-        dy = dst['y'] + (0 if dr > sr else cell_h)
-        return [(src['cx'], sy), (dst['cx'], dy)]
+        x = _overlap_mid(src['x'], src['x'] + src['w'], dst['x'], dst['x'] + dst['w'], src['cx'])
+        sy = src['y'] + (src['h'] if dr > sr else 0)
+        dy = dst['y'] + (0 if dr > sr else dst['h'])
+        return [(x, sy), (x, dy)]
 
-    row_pitch = cell_h + GAP_Y
-    col_pitch = CELL_W + GAP_X
+    gap_x, gap_y = grid['gap_x'], grid['gap_y']
     best: tuple[float, list[tuple[float, float]], list[tuple]] | None = None
     for exit_top in (True, False):
-        lane_y = sr * row_pitch - GAP_Y / 2 if exit_top else sr * row_pitch + cell_h + GAP_Y / 2
-        exit_y = src['y'] if exit_top else src['y'] + cell_h
+        top = grid['tops'][sr]
+        lane_y = top - gap_y / 2 if exit_top else top + grid['heights'][sr] + gap_y / 2
+        exit_y = src['y'] if exit_top else src['y'] + src['h']
         for enter_left in (True, False):
-            lane_x = dc * col_pitch - GAP_X / 2 if enter_left else dc * col_pitch + CELL_W + GAP_X / 2
-            enter_x = dst['x'] if enter_left else dst['x'] + CELL_W
+            left = grid['lefts'][dc]
+            lane_x = left - gap_x / 2 if enter_left else left + grid['widths'][dc] + gap_x / 2
+            enter_x = dst['x'] if enter_left else dst['x'] + dst['w']
             keys = [('ly', lane_y), ('lx', lane_x), ('exit', src['id'], exit_top), ('enter', dst['id'], enter_left)]
             n_ly, n_lx, n_exit, n_enter = (usage.get(key, 0) for key in keys)
             ly = lane_y + _spread(n_ly) * 12
@@ -221,8 +240,12 @@ def build_scene(spec: dict) -> dict:
     for info in placed.values():
         info['x'] = info['col'] * (CELL_W + GAP_X)
         info['y'] = info['row'] * (cell_h + GAP_Y)
+        info['w'], info['h'] = CELL_W, cell_h
         info['cx'] = info['x'] + CELL_W / 2
         info['cy'] = info['y'] + cell_h / 2
+    n_rows = max(v['row'] for v in placed.values()) + 1
+    n_cols = max(v['col'] for v in placed.values()) + 1
+    grid = _grid([cell_h] * n_rows, [CELL_W] * n_cols, GAP_X, GAP_Y)
 
     elements: list[dict] = []
     if spec.get('titulo'):
@@ -272,7 +295,7 @@ def build_scene(spec: dict) -> dict:
             raise SpecError(f'aresta {src_key}->{dst_key} referencia nó inexistente')
         if src_key == dst_key:
             raise SpecError(f'aresta de {src_key} para ele mesmo')
-        points = _route(placed[src_key], placed[dst_key], cell_h, usage)
+        points = _route(placed[src_key], placed[dst_key], usage, grid)
         arrow_id = f'seta-{index}-{src_key}-{dst_key}'
         x0, y0 = points[0]
         rel = [[px - x0, py - y0] for px, py in points]
@@ -302,6 +325,178 @@ def build_scene(spec: dict) -> dict:
             )
     elements.extend(arrows)
     elements.extend(labels)
+
+    return {
+        'type': 'excalidraw',
+        'version': 2,
+        'source': 'genesis',
+        'elements': elements,
+        'appState': {'viewBackgroundColor': '#ffffff', 'gridSize': None},
+        'files': {},
+    }
+
+
+FRAME_PAD = 40
+FRAME_HEADER = 64
+FRAME_GAP_X = 160
+FRAME_GAP_Y = 140
+FRAME_MIN = (520.0, 200.0)
+FRAME_STROKE = '#868e96'
+
+
+def _bounds(elements: list[dict]) -> tuple[float, float, float, float]:
+    xs: list[float] = []
+    ys: list[float] = []
+    for element in elements:
+        x, y = element['x'], element['y']
+        if element['type'] == 'arrow':
+            for px, py in element['points']:
+                xs.append(x + px)
+                ys.append(y + py)
+        else:
+            xs.extend([x, x + element['width']])
+            ys.extend([y, y + element['height']])
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _embed(elements: list[dict], prefix: str, dx: float, dy: float) -> list[dict]:
+    """Copia elementos de uma cena para outra: prefixa ids (e referências) e desloca as posições."""
+    out = []
+    for source in elements:
+        element = json.loads(json.dumps(source))
+        element['id'] = prefix + element['id']
+        element['x'] += dx
+        element['y'] += dy
+        element['seed'] = _seed(element['id'])
+        element['versionNonce'] = _seed(element['id'] + ':n')
+        if element.get('containerId'):
+            element['containerId'] = prefix + element['containerId']
+        for bound in element.get('boundElements') or []:
+            bound['id'] = prefix + bound['id']
+        for key in ('startBinding', 'endBinding'):
+            if element.get(key):
+                element[key]['elementId'] = prefix + element[key]['elementId']
+        out.append(element)
+    return out
+
+
+def build_module_scene(plan: dict, specs: dict[str, dict]) -> dict:
+    """Agrupa, numa só cena, os diagramas de todos os conceitos do módulo.
+
+    plan: {titulo, colunas, conceitos: [{id, rotulo, estado}], arestas: [{de, para}]}
+    specs: spec de cada conceito escrito (slug -> spec), copiada por inteiro para dentro de uma moldura.
+    """
+    frames = plan.get('conceitos') or []
+    if not frames:
+        raise SpecError('módulo sem conceitos')
+    columns = int(plan.get('colunas') or 2)
+    inner: dict[str, tuple[list[dict], tuple[float, float, float, float]]] = {}
+    for frame in frames:
+        spec = specs.get(frame['id'])
+        if frame.get('estado') == 'escrito' and spec:
+            scene = build_scene({k: v for k, v in spec.items() if k not in ('titulo', 'modulo')})
+            inner[frame['id']] = (scene['elements'], _bounds(scene['elements']))
+    sizes: dict[str, tuple[float, float]] = {}
+    for frame in frames:
+        if frame['id'] in inner:
+            _, (x0, y0, x1, y1) = inner[frame['id']]
+            sizes[frame['id']] = (x1 - x0 + 2 * FRAME_PAD, y1 - y0 + FRAME_HEADER + 2 * FRAME_PAD)
+        else:
+            sizes[frame['id']] = FRAME_MIN
+    n_rows = (len(frames) + columns - 1) // columns
+    n_cols = min(columns, len(frames))
+    row_h = [max(sizes[f['id']][1] for f in frames[r * columns : (r + 1) * columns]) for r in range(n_rows)]
+    col_w = [max(sizes[f['id']][0] for f in frames[c::columns]) for c in range(n_cols)]
+    grid = _grid(row_h, col_w, FRAME_GAP_X, FRAME_GAP_Y)
+
+    placed: dict[str, dict] = {}
+    for index, frame in enumerate(frames):
+        row, col = index // columns, index % columns
+        w, h = sizes[frame['id']]
+        x, y = grid['lefts'][col], grid['tops'][row]
+        placed[frame['id']] = {
+            'id': frame['id'], 'row': row, 'col': col, 'x': x, 'y': y, 'w': w, 'h': h, 'cx': x + w / 2, 'cy': y + h / 2,
+        }  # fmt: skip
+
+    elements: list[dict] = []
+    if plan.get('titulo'):
+        elements.append(_text('titulo', str(plan['titulo']), 0, -FRAME_GAP_Y / 2 - 50, 800, size=32, align='left'))
+    frame_bound: dict[str, list[dict]] = {frame['id']: [] for frame in frames}
+    for frame in frames:
+        key, info = frame['id'], placed[frame['id']]
+        pending = key not in inner
+        rect = _base(
+            f'quadro-{key}',
+            'rectangle',
+            x=info['x'],
+            y=info['y'],
+            width=info['w'],
+            height=info['h'],
+            strokeColor=FRAME_STROKE,
+            backgroundColor='#f1f3f5' if pending else '#f8f9fa',
+            strokeStyle='dashed' if pending else 'solid',
+            roundness={'type': 3},
+        )
+        rect['boundElements'] = frame_bound[key]
+        elements.append(rect)
+        elements.append(
+            _text(
+                f'quadro-{key}-titulo',
+                str(frame['rotulo']),
+                info['x'] + FRAME_PAD,
+                info['y'] + 20,
+                info['w'] - 2 * FRAME_PAD,
+                size=26,
+                align='left',
+            )
+        )
+        if pending:
+            elements.append(
+                _text(
+                    f'quadro-{key}-pendente',
+                    'a fazer',
+                    info['x'] + FRAME_PAD,
+                    info['y'] + info['h'] / 2,
+                    info['w'] - 2 * FRAME_PAD,
+                    color='#868e96',
+                )
+            )
+        else:
+            inner_elements, (min_x, min_y, _, _) = inner[key]
+            dx = info['x'] + FRAME_PAD - min_x
+            dy = info['y'] + FRAME_HEADER + FRAME_PAD - min_y
+            elements.extend(_embed(inner_elements, f'{key}--', dx, dy))
+
+    usage: dict = {}
+    for index, edge in enumerate(plan.get('arestas') or []):
+        src_key, dst_key = edge['de'], edge['para']
+        if src_key not in placed or dst_key not in placed:
+            raise SpecError(f'aresta {src_key}->{dst_key} referencia conceito inexistente')
+        points = _route(placed[src_key], placed[dst_key], usage, grid)
+        arrow_id = f'relacao-{index}-{src_key}-{dst_key}'
+        x0, y0 = points[0]
+        rel = [[px - x0, py - y0] for px, py in points]
+        arrow = _base(
+            arrow_id,
+            'arrow',
+            x=x0,
+            y=y0,
+            width=max(abs(p[0]) for p in rel),
+            height=max(abs(p[1]) for p in rel),
+            points=rel,
+            lastCommittedPoint=None,
+            startArrowhead=None,
+            endArrowhead='arrow',
+            elbowed=False,
+            strokeWidth=3,
+            strokeColor='#495057',
+            roundness={'type': 2} if len(points) == 2 else None,
+            startBinding={'elementId': f'quadro-{src_key}', 'focus': 0, 'gap': 1},
+            endBinding={'elementId': f'quadro-{dst_key}', 'focus': 0, 'gap': 1},
+        )
+        elements.append(arrow)
+        frame_bound[src_key].append({'id': arrow_id, 'type': 'arrow'})
+        frame_bound[dst_key].append({'id': arrow_id, 'type': 'arrow'})
 
     return {
         'type': 'excalidraw',

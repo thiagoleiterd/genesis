@@ -15,7 +15,7 @@ Caminho da pasta do card, por exemplo `docs/01-fundamentos/tokens/`. Leia `READM
 
 ## O que fazer
 
-1. Liste todas as afirmações de `sources.yaml` (`afirmacoes`) e localize no `README.md` a frase em que cada `[^n]` aparece.
+1. Liste todas as afirmações de `sources.yaml` (`afirmacoes`) e localize no `README.md` a frase em que cada marcador `[[n]](URL)` aparece.
 2. Escolha o conjunto a auditar: **todas** as afirmações com número, limite, preço, versão ou nome de API, mais **todas** as afirmações centrais do doc (as que sustentam o argumento principal). Se o doc tiver até 8 afirmações, audite todas.
 3. Para cada uma, abra a fonte (WebFetch na `url` registrada; siga o `localizador`) e encontre a passagem. Compare a frase do README com a passagem, confira número, condição e escopo.
 4. Classifique:

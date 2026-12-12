@@ -6,11 +6,11 @@ alwaysApply: false
 
 # README e diagrama de módulo
 
-Cada pasta `docs/<módulo>/` tem um README com o resumo do módulo e um diagrama condensado com todo o contexto. Eles são atualizados a cada doc novo, por `make build`.
+Cada pasta `docs/<módulo>/` tem um README com o resumo do módulo e um diagrama que é o **agrupamento dos diagramas de todos os conceitos da pasta**. Eles são atualizados a cada doc novo, por `make build`.
 
 ## O que é gerado (não edite)
 
-- `docs/<módulo>/diagram.spec.yaml`, `diagram.excalidraw`, `diagram.svg`.
+- `docs/<módulo>/diagram.spec.yaml` (plano: conceitos e relações), `diagram.excalidraw`, `diagram.svg`.
 - O bloco entre `<!-- auto:conceitos:start -->` e `<!-- auto:conceitos:end -->` do README: tabela com todos os cards do módulo, release, estado e `resumo_modulo`.
 
 ## O que é escrito à mão
@@ -20,17 +20,17 @@ Cada pasta `docs/<módulo>/` tem um README com o resumo do módulo e um diagrama
 
 ## Como o diagrama é montado
 
-- Um nó por card, na ordem do roadmap. Cards sem doc (ou em `todo`) aparecem como "a fazer" (cinza tracejado).
-- Rótulo e tipo do nó vêm do bloco `modulo:` do `diagram.spec.yaml` de cada conceito:
+- O módulo contém, dentro de uma moldura por card, **todos os nós e setas** do `diagram.spec.yaml` do conceito, copiados sem resumir. O diagrama do módulo nunca tem informação que não esteja nos diagramas dos conceitos, e nunca omite nada deles.
+- Cards sem doc (ou em `todo`) aparecem como moldura "a fazer" (cinza tracejado), na ordem do roadmap.
+- As setas entre molduras vêm de `alimenta`, no bloco `modulo:` do spec do conceito:
 
 ```yaml
 modulo:
-  rotulo: Tokens              # rótulo curto
-  tipo: processamento         # entrada | processamento | decisao | saida | risco
   alimenta: [janela-de-contexto, embeddings]   # slugs do MESMO módulo que dependem deste
 ```
 
-- As setas vêm de `alimenta`. Relações com cards de outros módulos são descritas no texto, não no diagrama.
-- Prefira declarar relações entre cards vizinhos na ordem do roadmap; o gerador roteia as demais pelos corredores, mas diagramas ficam mais claros com poucas setas longas.
+- Relações com cards de outros módulos são descritas no texto do README do módulo, não no diagrama.
+- Prefira relações entre cards vizinhos na ordem do roadmap; poucas setas longas deixam o desenho mais claro.
+- Consequência: qualquer mudança no diagrama de um conceito muda o do módulo; por isso `make build-check` falha se ele estiver defasado.
 
-Depois de editar qualquer doc de conceito, rode `make build`; `make build-check` falha se o módulo estiver defasado.
+Depois de editar qualquer doc de conceito, rode `make build`.

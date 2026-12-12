@@ -1,16 +1,16 @@
 titulo: Segurança
-colunas: 4
-nos:
+colunas: 2
+conceitos:
 - id: prompt-injection
   rotulo: Prompt injection
-  tipo: pendente
+  estado: pendente
 - id: permissoes-de-tools
   rotulo: Permissões de tools
-  tipo: pendente
+  estado: pendente
 - id: guardrails
   rotulo: Guardrails
-  tipo: pendente
+  estado: pendente
 - id: pii
   rotulo: PII
-  tipo: pendente
+  estado: pendente
 arestas: []

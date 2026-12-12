@@ -37,7 +37,7 @@ fontes:
     acessado_em: 2026-12-12
     sustenta: "Como contar tokens antes de enviar a requisição."
 afirmacoes:
-  - id: 1                              # corresponde a [^1] no README
+  - id: 1                              # corresponde ao marcador [[1]](URL da fonte) no README
     fonte: claude-token-counting
     localizador: "seção 'How to count message tokens'"   # seção, âncora, página, capítulo ou timestamp
     tipo: parafrase                    # parafrase | citacao
@@ -47,7 +47,7 @@ afirmacoes:
 
 ## Verificação
 
-1. `make lint`: consistência entre `[^n]` do texto e `sources.yaml`.
+1. `make lint`: consistência entre os marcadores `[[n]](URL)` do texto, a lista de Referências e `sources.yaml` (a URL do marcador é a da fonte da afirmação).
 2. `make lint-online`: URLs respondem e o `trecho` aparece na página (páginas dinâmicas ou bloqueadas viram aviso; confira manualmente).
 3. `verify-concept`: o agente relê as fontes de todas as afirmações numéricas e de pelo menos 3 afirmações centrais.
 

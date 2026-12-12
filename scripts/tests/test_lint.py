@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import json
 
-from conftest import DOC, ROADMAP, SOURCES
+from conftest import DIAGRAMA_PENDENTE, DIAGRAMA_PRONTO, DOC, ROADMAP, SOURCES
 from lint import lint
 
 
@@ -25,19 +25,53 @@ def test_secao_ausente(repo):
     assert has(errors(repo), 'seções (##)')
 
 
-def test_problema_real_sem_exemplo_concreto(repo):
-    repo.write_doc(DOC.replace('A conta de 1000 chamadas estourou o limite.[^1]', 'A conta estourou o limite.[^1]'))
-    assert has(errors(repo), 'exemplo concreto')
+def test_exemplo_real_sem_numero_ou_codigo(repo):
+    repo.write_doc(DOC.replace('A conta de 1000 chamadas estourou o limite.', 'A conta estourou o limite.'))
+    assert has(errors(repo), 'Exemplo Real precisa')
 
 
-def test_nota_sem_registro(repo):
-    repo.write_doc(DOC.replace('cada um.[^2]', 'cada um.[^2][^3]'))
-    assert has(errors(repo), '[^3] sem registro')
+def test_definicao_sem_termo_em_negrito(repo):
+    repo.write_doc(DOC.replace('Um **Token** é', 'Um Token é'))
+    assert has(errors(repo), 'Definição deve trazer')
 
 
-def test_nota_sem_definicao(repo):
-    repo.write_doc(DOC.replace('[^2]: Fonte B.\n', ''))
-    assert has(errors(repo), '[^2] sem definição')
+def test_citacao_sem_registro(repo):
+    repo.write_doc(DOC.replace('cada um. [[2]]', 'cada um. [[2]](https://example.com/b) [[3]](https://example.com/c)'))
+    assert has(errors(repo), '[[3]] sem registro')
+
+
+def test_citacao_com_url_diferente_da_fonte(repo):
+    repo.write_doc(DOC.replace('cada um. [[2]](https://example.com/b)', 'cada um. [[2]](https://example.com/zzz)'))
+    assert has(errors(repo), 'aponta para')
+
+
+def test_referencia_sem_item(repo):
+    repo.write_doc(DOC.replace('2. Fonte B. https://example.com/b\n', ''))
+    assert has(errors(repo), '[[2]] sem item numerado')
+
+
+def test_referencias_fora_de_lista_numerada(repo):
+    repo.write_doc(DOC.replace('1. Fonte A.', '[^1]: Fonte A.'))
+    assert has(errors(repo), 'lista numerada')
+
+
+def test_nota_de_rodape_proibida(repo):
+    repo.write_doc(DOC.replace('Contar errado custa caro.', 'Contar errado custa caro.[^9]'))
+    assert has(errors(repo), 'nota de rodapé')
+
+
+def test_ids_de_citacao_precisam_ser_consecutivos(repo):
+    text = DOC.replace('[[2]]', '[[5]]').replace('2. Fonte B.', '5. Fonte B.')
+    data = copy.deepcopy(SOURCES)
+    data['afirmacoes'][1]['id'] = 5
+    repo.write_sources(data)
+    repo.write_doc(text)
+    assert has(errors(repo), 'consecutivos')
+
+
+def test_link_local_inexistente(repo):
+    repo.write_doc(DOC.replace(DIAGRAMA_PENDENTE, '![Diagrama](diagram.svg)'))
+    assert has(errors(repo), 'link ou imagem local inexistente')
 
 
 def test_negrito_fora_dos_termos(repo):
@@ -46,7 +80,7 @@ def test_negrito_fora_dos_termos(repo):
 
 
 def test_termo_nunca_introduzido(repo):
-    repo.write_doc(DOC.replace('um **Token**', 'um token'))
+    repo.write_doc(DOC.replace('Um **Token**', 'Um token'))
     assert has(errors(repo), 'nunca é introduzido em negrito')
 
 
@@ -117,9 +151,9 @@ def test_pasta_sem_card(repo):
 
 def _diagram_ready(repo, etapas: str = '[texto, contagem]'):
     repo.write_doc(
-        DOC.replace('status: fontes_ok', 'status: diagrama_ok').replace(
-            'etapas_criticas: [texto, contagem]', f'etapas_criticas: {etapas}'
-        )
+        DOC.replace('status: fontes_ok', 'status: diagrama_ok')
+        .replace('etapas_criticas: [texto, contagem]', f'etapas_criticas: {etapas}')
+        .replace(DIAGRAMA_PENDENTE, DIAGRAMA_PRONTO)
     )
     repo.build()
     repo.stamp_svg(repo.doc_dir / 'diagram.excalidraw')
@@ -165,6 +199,7 @@ def test_diagrama_sem_referencia_no_texto(repo):
     _diagram_ready(repo)
     text = (repo.doc_dir / 'README.md').read_text(encoding='utf-8').replace('![Diagrama](diagram.svg)', '')
     repo.write_doc(text)
+    repo.stamp_svg(repo.doc_dir / 'diagram.excalidraw')
     assert has(errors(repo), 'seção Diagrama')
 
 
@@ -177,3 +212,11 @@ def test_yaml_de_roadmap_carrega():
     lint_roadmap(load_roadmap(ROOT), report)
     assert report.errors == []
     assert len(load_roadmap(ROOT).cards) == 39
+
+
+def test_trecho_ignora_espacos_deixados_por_tags_html():
+    from lint import page_text, quote_in_page
+
+    page = page_text('<p>The token count is an <b>estimate</b>.</p>')
+    assert quote_in_page('The token count is an estimate.', page)
+    assert not quote_in_page('The token count is exact.', page)

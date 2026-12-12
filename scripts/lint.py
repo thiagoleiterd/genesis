@@ -24,7 +24,8 @@ from build import svg_is_current
 from common import ROOT, STATUS_ORDER, ConceptDoc, Roadmap, fold, load_concepts, load_roadmap
 
 SECTIONS = [
-    'Problema Real',
+    'Definição',
+    'Exemplo Real',
     'Como Funciona na Prática',
     'Diagrama',
     'Trade-offs e Armadilhas Comuns',
@@ -33,6 +34,10 @@ SECTIONS = [
 ]
 REQUIRED_META = ['slug', 'status', 'termos_novos', 'etapas_criticas', 'resumo_modulo', 'revisar_em', 'verificacao']
 MAX_QUOTE_WORDS = 30
+CITATION = re.compile(r'\[\[(\d+)\]\]\((https?://[^)\s]+)\)')
+FOOTNOTE = re.compile(r'\[\^[^\]\s]+\]')
+LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\s]+)\)')
+REFERENCE_ITEM = re.compile(r'^(\d+)\. (.+)$')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 
 
@@ -183,6 +188,12 @@ def page_text(raw: str) -> str:
     return fold(unescape(re.sub(r'<[^>]+>', ' ', raw)))
 
 
+def quote_in_page(quote: str, text: str) -> bool:
+    """Confere o trecho ignorando espaços: ao remover tags HTML sobram espaços antes de pontuação."""
+    squash = lambda value: re.sub(r'\s+', '', fold(value))  # noqa: E731
+    return squash(quote) in squash(text)
+
+
 def lint_online(doc: ConceptDoc, sources: dict, report: Report, where: str) -> None:
     pages: dict[str, tuple[int | None, str]] = {}
     for source in sources.get('fontes') or []:
@@ -200,13 +211,52 @@ def lint_online(doc: ConceptDoc, sources: dict, report: Report, where: str) -> N
         quote = claim.get('trecho')
         if not quote or status != 200:
             continue
-        if fold(str(quote)) not in text:
+        if not quote_in_page(str(quote), text):
             report.warn(
                 where, f'afirmação {claim.get("id")}: trecho não encontrado na página (pode ser conteúdo dinâmico)'
             )
 
 
 # ---------------------------------------------------------------- doc de conceito
+
+
+def lint_references(
+    body: str, claims: dict[str, dict], fontes: dict[str, dict], used: set[str], report: Report, where: str
+) -> None:
+    """Referências é uma lista numerada (1., 2., ...), um item por linha, igual aos marcadores usados no texto."""
+    _, sections = split_sections(body)
+    text = next((sections[name] for name in sections if fold(name) == fold('Referências')), '')
+    items: dict[str, str] = {}
+    for line in (raw.strip() for raw in text.splitlines()):
+        if not line:
+            continue
+        match = REFERENCE_ITEM.match(line)
+        if match is None:
+            report.error(where, f'Referências deve ser lista numerada ("1. ..."), um item por linha: "{line[:50]}"')
+        else:
+            items[match.group(1)] = match.group(2)
+    expected = [str(n) for n in range(1, len(used) + 1)]
+    if sorted(used, key=int) != expected:
+        report.error(where, 'ids das afirmações citadas devem ser inteiros consecutivos a partir de 1')
+    for key in sorted(used - set(items), key=int):
+        report.error(where, f'[[{key}]] sem item numerado na seção Referências')
+    for key in sorted(set(items) - used, key=int):
+        report.error(where, f'Referências tem o item {key}, mas o texto não cita [[{key}]]')
+    if list(items) != sorted(items, key=int):
+        report.error(where, 'itens de Referências fora de ordem')
+    for key, item in items.items():
+        claim = claims.get(key)
+        source_url = str(fontes.get(str(claim.get('fonte')), {}).get('url', '')) if claim else ''
+        if source_url and source_url.rstrip('/') not in item:
+            report.error(where, f'item {key} de Referências não traz a URL da fonte ({source_url})')
+
+
+def lint_local_links(doc: ConceptDoc, body: str, report: Report, where: str) -> None:
+    for target in LINK.findall(strip_code(body)):
+        if re.match(r'^([a-z][a-z0-9+.-]*:|#)', target, flags=re.I):
+            continue
+        if not (doc.dir / target.split('#')[0]).exists():
+            report.error(where, f'link ou imagem local inexistente: {target}')
 
 
 def lint_sources(doc: ConceptDoc, body: str, report: Report, where: str, online: bool) -> None:
@@ -240,16 +290,23 @@ def lint_sources(doc: ConceptDoc, body: str, report: Report, where: str, online:
             report.error(where, f'afirmação {key}: trecho com mais de {MAX_QUOTE_WORDS} palavras')
 
     prose = strip_code(body)
-    used = set(re.findall(r'\[\^([^\]]+)\](?!:)', prose))
-    defined = set(re.findall(r'^\[\^([^\]]+)\]:', body, flags=re.M))
-    for key in sorted(used - set(claims)):
-        report.error(where, f'[^{key}] sem registro em sources.yaml')
-    for key in sorted(used - defined):
-        report.error(where, f'[^{key}] sem definição na seção Referências')
+    if FOOTNOTE.search(prose):
+        report.error(where, 'nota de rodapé [^n] não renderiza em todos os visualizadores; use [[n]](URL da fonte)')
+    citations = CITATION.findall(prose)
+    used = {key for key, _ in citations}
+    for key, url in citations:
+        claim = claims.get(key)
+        if claim is None:
+            report.error(where, f'[[{key}]] sem registro em sources.yaml')
+            continue
+        source_url = str(fontes.get(str(claim.get('fonte')), {}).get('url', ''))
+        if source_url and url.rstrip('/') != source_url.rstrip('/'):
+            report.error(where, f'[[{key}]] aponta para {url}, mas a fonte registrada é {source_url}')
     for key in sorted(set(claims) - used):
         report.warn(where, f'afirmação {key} registrada mas não usada no texto')
     if not used:
-        report.error(where, 'nenhuma afirmação rastreada ([^n]) no texto')
+        report.error(where, 'nenhuma afirmação rastreada ([[n]](URL)) no texto')
+    lint_references(body, claims, fontes, used, report, where)
     if online:
         lint_online(doc, sources, report, where)
 
@@ -289,10 +346,12 @@ def lint_concept(
     if [fold(n) for n in names] != [fold(n) for n in SECTIONS]:
         report.error(where, 'seções (##) devem ser, nesta ordem: ' + ' | '.join(SECTIONS))
     else:
-        problem = sections[names[0]]
-        if not (re.search(r'\d', re.sub(r'\[\^[^\]]+\]', '', problem)) or '```' in problem):
-            report.error(where, 'Problema Real precisa de um exemplo concreto (números ou código)')
-        theory = '\n'.join(sections[n] for n in names[:4])
+        if not re.search(r'\*\*[^*\n]+\*\*', sections[names[0]]):
+            report.error(where, 'Definição deve trazer o termo definido em negrito')
+        example = CITATION.sub('', sections[names[1]])
+        if not (re.search(r'\d', example) or '```' in example):
+            report.error(where, 'Exemplo Real precisa de números ou código')
+        theory = '\n'.join(sections[n] for n in names[:5])
         bold = {fold(b) for b in re.findall(r'\*\*([^*\n]+)\*\*', strip_code(theory))}
         term_keys = {fold(t) for t in terms}
         for item in sorted(bold - term_keys):
@@ -300,15 +359,17 @@ def lint_concept(
                 where, f'"{item}" está em negrito mas não está em termos_novos (negrito é só para termos novos)'
             )
         for item in sorted(term_keys - bold):
-            report.error(where, f'termo "{item}" nunca é introduzido em negrito nas seções 1 a 4')
-        glossary_section = fold(sections[names[4]])
+            report.error(where, f'termo "{item}" nunca é introduzido em negrito nas seções 1 a 5')
+        glossary_section = fold(sections[names[5]])
         for item in sorted(term_keys):
             if item not in glossary_section:
                 report.error(where, f'termo "{item}" ausente da seção Termos Novos')
         if rank(status) >= 3 and (
-            '](diagram.svg)' not in sections[names[2]] or 'diagram.excalidraw' not in sections[names[2]]
+            '](diagram.svg)' not in sections[names[3]] or 'diagram.excalidraw' not in sections[names[3]]
         ):
             report.error(where, 'seção Diagrama deve exibir diagram.svg e linkar diagram.excalidraw')
+
+    lint_local_links(doc, body, report, where)
 
     if rank(status) >= 2:
         lint_sources(doc, body, report, where, online)

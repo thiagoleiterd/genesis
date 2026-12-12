@@ -1,18 +1,25 @@
 ---
-description: Padrões para diagramas Excalidraw gerados por spec (diagram.spec.yaml), paleta, layout e revisão visual.
+description: Padrões para diagramas Excalidraw gerados por spec (diagram.spec.yaml), conteúdo, paleta, layout e revisão visual.
 globs: **/diagram.spec.yaml,**/*.excalidraw
 alwaysApply: false
 ---
 
 # Diagramas Excalidraw
 
-Nunca escreva `.excalidraw` à mão. Escreva `diagram.spec.yaml`; `make build` gera `diagram.excalidraw` (válido e determinístico) e `diagram.svg`.
+Nunca escreva `.excalidraw` à mão. Escreva `diagram.spec.yaml`; `make build` gera `diagram.excalidraw` (válido e determinístico) e `diagram.svg`. Todo card com doc em `diagrama_ok` ou acima tem os três arquivos **dentro da própria pasta** (`docs/<módulo>/<card>/`).
+
+## O que o diagrama precisa contar
+
+- O diagrama conta o *mecanismo* do conceito, não só nomeia ideias: dados ou decisões percorrendo etapas, com as saídas e os pontos de falha ou custo. Uma grade de caixas com nomes soltos não é um diagrama.
+- Mostre o que o doc explica: as entradas, as etapas que transformam, quem decide ou limita, o que sai, e o risco ou custo associado. Quem olha só o desenho entende a história do doc.
+- Setas dizem *por quê* ou *o quê* (rótulo curto: "divide em", "consulta", "conta"). Setas sem rótulo só quando a relação é óbvia.
+- Os nós ligam-se ao exemplo do doc: use os mesmos nomes que o texto usa.
 
 ## Spec
 
 ```yaml
 titulo: Tokens
-colunas: 4                       # layout automático em grade (padrão 4); use linha/coluna para posicionar
+colunas: 5                       # layout automático em grade (padrão 4); use linha/coluna para posicionar
 nos:
   - {id: texto, rotulo: Texto, tipo: entrada}
   - {id: tokenizador, rotulo: Tokenizador, tipo: processamento}
@@ -20,9 +27,7 @@ nos:
 arestas:
   - {de: texto, para: tokenizador, rotulo: "divide em"}   # rotulo opcional; use aspas se tiver ?, : ou #
 modulo:                           # usado só pelo diagrama do módulo (veja module-overview.mdc)
-  rotulo: Tokens
-  tipo: processamento
-  alimenta: [janela-de-contexto]
+  alimenta: [janela-de-contexto]  # slugs do MESMO módulo que dependem deste card
 ```
 
 ## Paleta (significado fixo)
@@ -38,7 +43,7 @@ modulo:                           # usado só pelo diagrama do módulo (veja mod
 
 ## Regras
 
-- No máximo 12 nós por diagrama; acima disso, divida o conceito.
+- No máximo 12 nós por diagrama de conceito; acima disso, divida o conceito.
 - Todo item de `etapas_criticas` do README aparece como rótulo de nó (o lint confere, ignorando acento e caixa).
 - Rótulos curtos (até cerca de 3 palavras); detalhes vão no texto do doc.
 - Layout: coloque nós ligados em células adjacentes (mesma linha ou coluna). Setas entre células não adjacentes são roteadas pelos corredores, mas são mais difíceis de ler.
@@ -47,4 +52,4 @@ modulo:                           # usado só pelo diagrama do módulo (veja mod
 
 ## Revisão visual (obrigatória)
 
-`make build` salva o PNG em `.cache/<caminho com __>.png` (ex.: `.cache/docs__01-fundamentos__tokens__diagram.png`). Abra-o com a ferramenta de leitura de imagens e confira legibilidade, cruzamentos, setas com ponta visível e rótulos cortados. Ajuste a spec e rode `make build` de novo.
+`make build` salva o PNG em `.cache/<caminho com __>.png` (ex.: `.cache/docs__01-fundamentos__tokens__diagram.png`). Abra-o com a ferramenta de leitura de imagens e confira legibilidade, cruzamentos, setas com ponta visível, rótulos cortados e, principalmente, se o desenho conta a história do doc. Ajuste a spec e rode `make build` de novo.

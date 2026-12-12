@@ -47,14 +47,44 @@ def test_conflito_de_definicao_no_glossario(repo):
         build_module.build(repo.root, check=True, svg=False)
 
 
-def test_diagrama_do_modulo_marca_pendentes_e_relacoes(repo):
+def test_plano_do_modulo_marca_pendentes_e_relacoes(repo):
     repo.build()
     import yaml
 
-    spec = yaml.safe_load((repo.root / 'docs/01-teste/diagram.spec.yaml').read_text(encoding='utf-8'))
-    tipos = {n['id']: n['tipo'] for n in spec['nos']}
-    assert tipos == {'alfa': 'processamento', 'beta': 'pendente'}
-    assert spec['arestas'] == [{'de': 'alfa', 'para': 'beta'}]
+    plan = yaml.safe_load((repo.root / 'docs/01-teste/diagram.spec.yaml').read_text(encoding='utf-8'))
+    estados = {c['id']: c['estado'] for c in plan['conceitos']}
+    assert estados == {'alfa': 'escrito', 'beta': 'pendente'}
+    assert plan['arestas'] == [{'de': 'alfa', 'para': 'beta'}]
+
+
+def test_diagrama_do_modulo_contem_todos_os_nos_do_conceito(repo):
+    import json
+
+    repo.build()
+    concept = json.loads((repo.doc_dir / 'diagram.excalidraw').read_text(encoding='utf-8'))
+    module = json.loads((repo.root / 'docs/01-teste/diagram.excalidraw').read_text(encoding='utf-8'))
+    concept_texts = sorted(e['text'] for e in concept['elements'] if e['type'] == 'text' and e['id'] != 'titulo')
+    inner_texts = sorted(e['text'] for e in module['elements'] if e['type'] == 'text' and e['id'].startswith('alfa--'))
+    assert inner_texts == concept_texts
+    ids = [e['id'] for e in module['elements']]
+    assert len(ids) == len(set(ids))
+    assert any(e['id'] == 'quadro-beta' and e['strokeStyle'] == 'dashed' for e in module['elements'])
+    arrows = [e for e in module['elements'] if e['id'].startswith('relacao-')]
+    assert len(arrows) == 1
+
+
+def test_diagrama_do_modulo_nao_deixa_setas_orfas(repo):
+    import json
+
+    repo.build()
+    module = json.loads((repo.root / 'docs/01-teste/diagram.excalidraw').read_text(encoding='utf-8'))
+    known = {e['id'] for e in module['elements']}
+    for element in module['elements']:
+        for key in ('startBinding', 'endBinding'):
+            if element.get(key):
+                assert element[key]['elementId'] in known
+        if element.get('containerId'):
+            assert element['containerId'] in known
 
 
 def test_roadmap_md_recebe_tabela(repo):

@@ -6,7 +6,7 @@ Criar uma base de conhecimento prática, visual e autocontida sobre Engenharia d
 
 ## Princípios
 
-1. **Prática antes da teoria:** todo doc parte de um problema real, com exemplo concreto, e só depois formaliza.
+1. **Definir, exemplificar, explicar:** todo doc abre com a definição do conceito, mostra um exemplo realista e só então explica o mecanismo, em texto narrativo.
 2. **Visualização clara:** um diagrama por conceito, sem omitir etapas críticas, em `.excalidraw` válido com SVG exportado.
 3. **Zero jargão solto:** todo termo novo é explicado na primeira aparição e indexado no `GLOSSARY.md` (gerado).
 4. **Fontes auditáveis:** cada afirmação factual aponta para fonte lida, com localizador, trecho curto e data de acesso.
@@ -22,7 +22,7 @@ Releases são ordem de prioridade: R1 Fundação e Piloto (12 cards, começa por
 
 ```text
 docs/<módulo>/README.md                 # resumo do módulo (tabela gerada + parágrafo de conexão)
-docs/<módulo>/diagram.{spec.yaml,excalidraw,svg}   # diagrama condensado (gerado)
+docs/<módulo>/diagram.{spec.yaml,excalidraw,svg}   # agrupamento dos diagramas dos conceitos (gerado)
 docs/<módulo>/<card>/README.md          # doc do conceito (front matter + 6 seções)
 docs/<módulo>/<card>/sources.yaml       # fontes e registro de afirmações
 docs/<módulo>/<card>/diagram.*          # spec (à mão) + excalidraw/svg (gerados)

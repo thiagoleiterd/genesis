@@ -6,7 +6,7 @@ Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR
 
 - `scripts/data/roadmap.yaml`: cards, módulos, releases e pré-requisitos (fonte de verdade do escopo).
 - `ROADMAP.md`: estado de cada card (tabela gerada) e projetos futuros.
-- `docs/<módulo>/README.md` e `diagram.*`: resumo e diagrama do módulo (gerados a partir dos docs).
+- `docs/<módulo>/README.md` e `diagram.*`: resumo e diagrama do módulo (gerados a partir dos docs; o diagrama agrupa os dos conceitos).
 - `docs/<módulo>/<card>/`: `README.md` (doc do conceito), `sources.yaml` (fontes e afirmações), `diagram.spec.yaml` (spec do diagrama) e `diagram.excalidraw` / `diagram.svg` (gerados).
 - `scripts/`: `lint.py`, `build.py`, `excalidraw_gen.py`, `render_diagram.mjs`, `check_seeds.py` e testes.
 - `.cursor/`: regras, skills, hooks (`hooks.json`) e o subagente `source-auditor`.
@@ -30,9 +30,11 @@ Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`
 
 ## Convenções
 
-- Prática antes da teoria: todo doc começa por um problema real com exemplo concreto.
+- Definição primeiro, exemplo realista em seguida, depois o mecanismo; texto narrativo e fluido, com um cenário que atravessa o doc.
 - Todo termo novo em **negrito**, explicado na primeira aparição e listado em `termos_novos`; negrito não serve para ênfase.
-- Todo fato tem fonte lida nesta sessão, registrada em `sources.yaml` (trechos literais com no máximo ~25 palavras).
+- Todo fato tem fonte lida nesta sessão, registrada em `sources.yaml` (trechos literais com no máximo ~25 palavras) e citada no texto com `[[n]](URL)`; nada de notas de rodapé `[^n]`.
+- Só Markdown portátil (confira a renderização) e nenhum link para arquivo inexistente.
+- Cada card entregue tem o diagrama dentro da própria pasta; o diagrama do módulo agrupa os diagramas dos conceitos.
 - Python em estilo ruff (aspas simples, linha de até 120) e tipado (mypy).
 
 ## Limites (aplicados por hooks em `.cursor/hooks/`)

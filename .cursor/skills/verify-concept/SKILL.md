@@ -15,14 +15,16 @@ Base: a skill `quiz` do ganeko-skills (uma pergunta por vez, nota em 4 eixos). E
    Para cada veredito `parcial` ou `nao_sustenta`, corrija o texto ou remova a afirmação; nunca ajuste o `trecho` para caber. Para `nao_verificavel`, abra a fonte manualmente e registre o resultado. Se algo foi corrigido, rode `make lint-online` e o auditor de novo; o passo só termina com o relatório `aprovado`.
 
 3. **Checklist manual.** Confirme cada item e liste lacunas:
-   - [ ] "Problema Real" parte de uma situação concreta, com números ou código, sem definições formais.
+   - [ ] O doc abre com a Definição precisa; o Exemplo Real vem logo depois, com números ou código executados.
+   - [ ] O texto é uma narrativa contínua (cenário que atravessa o doc, parágrafos encadeados), sem rótulos mecânicos.
+   - [ ] O doc renderiza bem: listas são listas, referências estão numeradas uma por linha, links e imagens abrem (nada de `[^n]`).
    - [ ] Nenhum termo técnico aparece sem explicação na primeira aparição (releia o texto procurando siglas e nomes próprios).
    - [ ] Os exemplos de código ou números foram executados ou conferidos.
-   - [ ] O diagrama não omite etapa crítica e é legível (abra o PNG em `.cache/`).
+   - [ ] O diagrama existe na pasta do card, conta o mecanismo (não é só uma grade de nomes), não omite etapa crítica e é legível (abra o PNG em `.cache/`).
    - [ ] Trade-offs dizem quando NÃO usar o conceito.
    - [ ] Números, preços e limites têm data e aviso de mudança; `revisar_em` está definido.
    - [ ] Card com `fonte_neutra_extra` tem fonte neutra; trechos literais têm no máximo ~25 palavras.
-   - [ ] README e diagrama do módulo refletem este doc (`make build-check`).
+   - [ ] README e diagrama do módulo refletem este doc e incluem todos os nós do diagrama do conceito (`make build-check`).
 
 4. **Quiz socrático (3 perguntas, uma por mensagem).** Pergunte sobre o doc, não sobre trivia: (a) uma decisão ou trade-off, (b) uma falha ou armadilha, (c) um número, limite ou aplicação a um caso novo. Aguarde a resposta antes de seguir. Se a resposta for "não sei", dê uma dica antes de explicar.
    Avalie cada resposta em 4 eixos: **o quê**, **por quê**, **alternativa**, **custo ou quando não usar**. Nota: ✅ completa, 🟡 parcial, ❌ errada ou ausente. Em cada devolutiva (cerca de 8 linhas): nota, o que estava certo e o eixo que faltou, correção com fonte se houver erro factual, resposta-modelo de 2 a 3 frases e a próxima pergunta.

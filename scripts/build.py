@@ -33,7 +33,7 @@ from common import (
     load_roadmap,
     replace_block,
 )
-from excalidraw_gen import SpecError, build_scene, dumps_scene
+from excalidraw_gen import SpecError, build_module_scene, build_scene, dumps_scene
 
 SVG_STAMP = re.compile(r'<!-- genesis:src-sha256=([0-9a-f]{64}) -->\s*\Z')
 
@@ -95,26 +95,25 @@ def concept_spec(doc: ConceptDoc) -> dict | None:
 
 
 def module_spec(modulo: Modulo, concepts: dict[str, ConceptDoc]) -> dict:
-    nodes, edges = [], []
+    """Plano do diagrama do módulo: um quadro por card (escrito ou pendente) e as relações `alimenta`."""
+    frames, edges = [], []
     slugs = {card.slug for card in modulo.cards}
     for card in modulo.cards:
         doc = concepts.get(card.slug)
-        if doc is None or doc.meta.get('status', 'todo') == 'todo':
-            nodes.append({'id': card.slug, 'rotulo': card.titulo, 'tipo': 'pendente'})
+        spec = concept_spec(doc) if doc is not None and doc.meta.get('status', 'todo') != 'todo' else None
+        if spec is None:
+            frames.append({'id': card.slug, 'rotulo': card.titulo, 'estado': 'pendente'})
             continue
-        spec = concept_spec(doc) or {}
-        block = spec.get('modulo') or {}
-        nodes.append(
-            {
-                'id': card.slug,
-                'rotulo': block.get('rotulo') or card.titulo,
-                'tipo': block.get('tipo') or 'processamento',
-            }
-        )
-        for target in block.get('alimenta') or []:
+        frames.append({'id': card.slug, 'rotulo': card.titulo, 'estado': 'escrito'})
+        for target in (spec.get('modulo') or {}).get('alimenta') or []:
             if target in slugs:
                 edges.append({'de': card.slug, 'para': target})
-    return {'titulo': f'{modulo.titulo}', 'colunas': 4, 'nos': nodes, 'arestas': edges}
+    return {'titulo': modulo.titulo, 'colunas': 2, 'conceitos': frames, 'arestas': edges}
+
+
+def module_scene(plan: dict, concepts: dict[str, ConceptDoc]) -> dict:
+    specs = {slug: spec for slug, doc in concepts.items() if (spec := concept_spec(doc)) is not None}
+    return build_module_scene(plan, specs)
 
 
 MODULE_README = """# {numero} · {titulo}
@@ -235,7 +234,7 @@ def plan_outputs(root: Path) -> tuple[dict[Path, str], list[Path]]:
         spec = module_spec(modulo, concepts)
         outputs[folder / 'diagram.spec.yaml'] = dump_yaml(spec)
         try:
-            outputs[folder / 'diagram.excalidraw'] = dumps_scene(build_scene(spec))
+            outputs[folder / 'diagram.excalidraw'] = dumps_scene(module_scene(spec, concepts))
         except SpecError as error:
             raise BuildError(f'módulo {modulo.dir}: {error}') from error
         diagrams.append(folder / 'diagram.excalidraw')

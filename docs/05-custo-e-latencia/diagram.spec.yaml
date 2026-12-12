@@ -1,19 +1,19 @@
 titulo: Custo e latência
-colunas: 4
-nos:
+colunas: 2
+conceitos:
 - id: escolha-de-modelo
   rotulo: Escolha de modelo
-  tipo: pendente
+  estado: pendente
 - id: streaming
   rotulo: Streaming
-  tipo: pendente
+  estado: pendente
 - id: context-engineering
   rotulo: Context engineering
-  tipo: pendente
+  estado: pendente
 - id: prompt-caching
   rotulo: Prompt caching
-  tipo: pendente
+  estado: pendente
 - id: batch
   rotulo: Batch
-  tipo: pendente
+  estado: pendente
 arestas: []

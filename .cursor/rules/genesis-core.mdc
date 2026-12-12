@@ -11,15 +11,18 @@ O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. 
 
 - Escreva em **pt-BR**. Termos técnicos ficam em inglês quando esse é o nome usado na área (token, embedding, prompt), explicados na primeira aparição.
 - Tom direto, didático e sem exagero. Sem promessas vagas, sem adjetivos de marketing.
+- Texto fluido e narrativo (veja `doc-template.mdc`): cenário contínuo, parágrafos encadeados, sem rótulos mecânicos.
+- Use só Markdown portátil e confira a renderização; o que depende de extensão de um visualizador específico não entra.
 - As regras de Ruby/Rails do usuário **não se aplicam** a este repositório (é só documentação, Python e Node de apoio).
 
 ## Princípios (obrigatórios)
 
-1. **Prática antes da teoria:** comece por um problema real de engenharia, com exemplo concreto (números, código ou pseudocódigo curto), mostre o conceito resolvendo-o e só então formalize.
+1. **Definir, exemplificar, explicar:** o doc abre com a definição precisa do conceito, segue com um exemplo realista (números ou código executados) e só então explica o mecanismo, como narrativa que retoma o exemplo. O leitor sabe do que se trata antes de ver detalhes e vê o conceito em ação logo depois.
 2. **Zero jargão solto:** todo termo técnico, sigla ou conceito novo é explicado na primeira aparição, em **negrito**, na mesma frase. Negrito é reservado a termos novos; para ênfase use *itálico*.
-3. **Todo fato tem fonte:** afirmações factuais usam nota `[^n]` registrada em `sources.yaml`. Sem fonte lida e conferida nesta sessão, a afirmação não entra. Veja `sources-auditaveis.mdc`.
-4. **Um diagrama por conceito**, gerado por spec (`create-excalidraw-diagram`), sem omitir etapas críticas.
-5. **Uma tarefa por vez:** trabalhe em um único card até ele ser verificado; não avance para o próximo sem pedido explícito.
+3. **Todo fato tem fonte:** afirmações factuais usam o marcador `[[n]](URL)` registrado em `sources.yaml`. Sem fonte lida e conferida nesta sessão, a afirmação não entra. Veja `sources-auditaveis.mdc`.
+4. **Um diagrama por conceito**, dentro da pasta do card, gerado por spec (`create-excalidraw-diagram`), contando o mecanismo (não só nomes) e sem omitir etapas críticas. O diagrama do módulo é o agrupamento dos diagramas dos conceitos.
+5. **Entrega completa:** um card não é entregue com artefato faltando ou referenciado e inexistente (diagrama, fontes, links). Se uma etapa fica para depois, o doc diz isso em texto simples, sem link quebrado.
+6. **Uma tarefa por vez:** trabalhe em um único card até ele ser verificado; não avance para o próximo sem pedido explícito.
 
 ## Estrutura e fontes de verdade
 

@@ -16,7 +16,7 @@ O escopo segue o [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.work
 | [06 · Segurança](docs/06-seguranca/README.md) | prompt injection, permissões, guardrails, PII |
 | [07 · Produção](docs/07-producao/README.md) | observabilidade, retries, limites, filas |
 
-Cada pasta de módulo tem um resumo e um diagrama condensado, atualizados a cada conceito novo. Veja o andamento no [ROADMAP](ROADMAP.md) e os termos no [GLOSSARY](GLOSSARY.md).
+Cada pasta de módulo tem um resumo e um diagrama que agrupa os diagramas dos conceitos, atualizados a cada conceito novo. Veja o andamento no [ROADMAP](ROADMAP.md) e os termos no [GLOSSARY](GLOSSARY.md).
 
 ## Como contribuir (autor e agentes)
 

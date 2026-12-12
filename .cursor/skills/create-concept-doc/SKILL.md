@@ -5,7 +5,7 @@ description: Escreve o doc de UM card do roadmap do Genesis (docs/<módulo>/<car
 
 # Criar o doc de um conceito
 
-Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-skills (problema real → o que quebra → por quê → nome técnico → solução), com rastreio de fontes. Leia antes as regras `genesis-core`, `doc-template` e `sources-auditaveis`.
+Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-skills, adaptada: definição → exemplo realista → mecanismo contado como narrativa, com rastreio de fontes. Leia antes as regras `genesis-core`, `doc-template` e `sources-auditaveis`.
 
 ## Passos
 
@@ -20,26 +20,30 @@ Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-sk
    - Para cada fato que irá ao texto, anote fonte, localizador e um trecho de até 25 palavras. Se a fonte não sustentar o fato, não use.
    - Pronto quando há pelo menos 2 fontes lidas (1 de Nível 1) e a lista de fatos com localizador.
 
-3. **Escolher o exemplo concreto** que conduz o doc (números reais, pseudocódigo ou código curto). Se for código, execute-o para confirmar a saída antes de publicar (por exemplo, `uv run python` ou `node`); registre valores obtidos, não inventados.
+3. **Escolher o cenário e o exemplo** que conduzem o doc: uma situação próxima do dia a dia de quem constrói sistemas, com um personagem ou sistema concreto que reaparece até o fim. Todo número ou código do exemplo é executado antes de publicar (por exemplo, `uv run --no-project --with <pacote> python`); registre ferramenta, versão e valores obtidos, nunca inventados. Pronto quando o exemplo roda e deixa uma pergunta que o mecanismo responde.
 
 4. **Escrever `sources.yaml`** (formato em `sources-auditaveis`) e o `README.md` do doc em `docs/<módulo>/<card>/`, status `rascunho`.
-   - Siga exatamente o template de `doc-template` (6 seções).
-   - Escada em "Como Funciona na Prática": cenário real → o que quebra → por que quebra → nome técnico → como se resolve, dizendo qual parte do problema cada solução remove.
+   - Siga exatamente o template de `doc-template` (7 seções) e o estilo de escrita dele.
+   - Abra com **Definição** (precisa, curta, com o termo em negrito) e só depois o **Exemplo Real**. Em "Como Funciona na Prática", conte o mecanismo retomando o cenário: o que se tentou, onde falhou (com valores), por que falhou, o nome técnico da solução e que parte do problema ela remove. Texto corrido e encadeado, sem rótulos mecânicos.
    - Termos novos em **negrito** na primeira aparição, definidos na mesma frase, e listados em `termos_novos` (front matter) e na seção Termos Novos. Se o termo já pertence a um pré-requisito, faça link para o doc dele em vez de redefinir (o glossário não aceita definição duplicada).
-   - Toda afirmação factual com `[^n]`; números e limites com data e aviso de que podem mudar.
+   - Toda afirmação factual com o marcador `[[n]](URL da fonte)` (nunca `[^n]`); Referências como lista numerada, um item por linha; números e limites com data e aviso de que podem mudar.
+   - Antes do diagrama existir, a seção Diagrama diz só `_Diagrama pendente._` (nada de link para arquivo inexistente).
    - Defina `etapas_criticas` (as etapas do fluxo que o diagrama não pode omitir) e `resumo_modulo`.
 
 5. **Validar.**
+   - Releia o doc renderizado (ou confira a estrutura Markdown): listas viram listas, links funcionam, o texto lê como história contínua.
    - `make build` (gera glossário, módulo e tabela do roadmap) e `make lint`; corrija até zerar os erros.
    - `make lint-online`; avisos de página dinâmica ou bloqueada exigem conferência manual do trecho na fonte.
    - Com tudo limpo, altere `status` para `fontes_ok` e rode `make build` de novo.
 
-6. **Entregar.** Mostre ao usuário: card, fontes usadas (nível e o que sustentam), termos novos e pendências. Próximo passo: skill `create-excalidraw-diagram`. Não avance sozinho para o diagrama.
+6. **Entregar.** Mostre ao usuário: card, fontes usadas (nível e o que sustentam), termos novos e pendências, incluindo explicitamente o que ainda falta (por exemplo, o diagrama). Próximo passo: skill `create-excalidraw-diagram`. Não avance sozinho para o diagrama, a menos que o pedido seja o fluxo completo do card.
 
 ## Checklist de saída
 
-- [ ] Problema real com exemplo concreto antes de qualquer definição formal.
+- [ ] Abre com a definição precisa; o exemplo realista vem logo depois, com números ou código executados.
 - [ ] Todo termo novo explicado na primeira aparição; nenhum negrito fora de termos.
-- [ ] Toda afirmação não óbvia tem `[^n]` com localizador e trecho.
+- [ ] Toda afirmação não óbvia tem `[[n]](URL)` com localizador e trecho; Referências é lista numerada.
+- [ ] Texto narrativo: um cenário atravessa o doc, sem rótulos mecânicos nem blocos de itens soltos onde cabe um parágrafo.
+- [ ] Nenhum link ou imagem para arquivo inexistente.
 - [ ] Mínimo de 2 fontes, 1 de Nível 1; fonte neutra quando exigida.
 - [ ] `make lint` e `make lint-online` sem erros.

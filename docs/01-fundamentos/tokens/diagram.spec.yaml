@@ -1,0 +1,21 @@
+titulo: Tokens
+colunas: 4
+nos:
+  - {id: texto, rotulo: Texto, tipo: entrada}
+  - {id: tokenizador, rotulo: Tokenizador, tipo: processamento}
+  - {id: tokens, rotulo: "Tokens (ids)", tipo: processamento}
+  - {id: modelo, rotulo: Modelo, tipo: processamento}
+  - {id: vocabulario, rotulo: "Vocabulário (encoding)", tipo: decisao, linha: 1, coluna: 1}
+  - {id: contagem, rotulo: "Contagem de tokens", tipo: saida, linha: 1, coluna: 2}
+  - {id: resposta, rotulo: "Resposta (texto)", tipo: saida, linha: 1, coluna: 3}
+  - {id: custo, rotulo: "Custo e limites", tipo: risco, linha: 2, coluna: 2}
+arestas:
+  - {de: texto, para: tokenizador, rotulo: "texto cru"}
+  - {de: vocabulario, para: tokenizador, rotulo: consulta}
+  - {de: tokenizador, para: tokens, rotulo: "gera ids"}
+  - {de: tokens, para: modelo, rotulo: entrada}
+  - {de: tokens, para: contagem, rotulo: conta}
+  - {de: modelo, para: resposta, rotulo: "ids → texto"}
+  - {de: contagem, para: custo, rotulo: define}
+modulo:
+  alimenta: [temperatura-e-top-p, prompting, janela-de-contexto, embeddings]

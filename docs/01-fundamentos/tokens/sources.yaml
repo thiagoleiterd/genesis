@@ -1,0 +1,89 @@
+fontes:
+- id: tiktoken-readme
+  titulo: tiktoken (README, seção "What is BPE anyway?")
+  autor: OpenAI
+  url: https://github.com/openai/tiktoken
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que é um token, como o BPE converte texto em tokens e suas propriedades (reversível, ~4 bytes por token, subpalavras
+    comuns).
+- id: sennrich-bpe-2016
+  titulo: Neural Machine Translation of Rare Words with Subword Units
+  autor: Rico Sennrich, Barry Haddow, Alexandra Birch
+  url: https://arxiv.org/html/1508.07909
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: Origem da ideia de codificar palavras raras como subpalavras via BPE, para um vocabulário fixo cobrir texto aberto
+    (fonte neutra, independente de fornecedor).
+- id: claude-token-counting
+  titulo: Token counting
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/token-counting
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Para que serve contar tokens antes de enviar, que a contagem é estimativa e que o tokenizador muda entre modelos.
+afirmacoes:
+- id: 1
+  fonte: tiktoken-readme
+  localizador: seção 'What is BPE anyway?', primeiro parágrafo
+  tipo: parafrase
+  trecho: Language models don't see text like you and I, instead they see a sequence of numbers (known as tokens).
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: sennrich-bpe-2016
+  localizador: Abstract
+  tipo: parafrase
+  trecho: Neural machine translation (NMT) models typically operate with a fixed vocabulary, but translation is an open-vocabulary
+    problem.
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: sennrich-bpe-2016
+  localizador: Abstract
+  tipo: parafrase
+  trecho: encoding rare and unknown words as sequences of subword units
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: sennrich-bpe-2016
+  localizador: seção 3.2, 'Byte Pair Encoding (BPE)'
+  tipo: parafrase
+  trecho: We iteratively count all symbol pairs and replace each occurrence of the most frequent pair
+  verificado_em: '2026-12-12'
+- id: 5
+  fonte: tiktoken-readme
+  localizador: seção 'What is BPE anyway?', propriedades 1 a 3
+  tipo: parafrase
+  trecho: On average, in practice, each token corresponds to about 4 bytes.
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: tiktoken-readme
+  localizador: seção 'What is BPE anyway?', propriedade 4
+  tipo: parafrase
+  trecho: It attempts to let the model see common subwords.
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: claude-token-counting
+  localizador: seção 'Supported models' (tokenizador novo e recomendação de recontar)
+  tipo: parafrase
+  trecho: The same input text produces approximately 30 percent more tokens than on earlier models.
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: claude-token-counting
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to a target length.
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: claude-token-counting
+  localizador: seção 'How to count message tokens'
+  tipo: parafrase
+  trecho: The token count is an estimate.
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: claude-token-counting
+  localizador: seção 'Pricing and rate limits'
+  tipo: parafrase
+  trecho: Token counting is free to use but subject to requests per minute rate limits based on your usage tier.
+  verificado_em: 2026-12-12

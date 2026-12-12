@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import json
 
-from conftest import DIAGRAMA_PENDENTE, DIAGRAMA_PRONTO, DOC, ROADMAP, SOURCES
+from conftest import DIAGRAMA_PENDENTE, DIAGRAMA_PRONTO, DOC, QUIZ_PENDENTE, QUIZ_PRONTO, ROADMAP, SOURCES
 from lint import lint
 
 
@@ -135,12 +135,33 @@ def test_verificado_exige_prerequisito_verificado(repo):
     beta.mkdir()
     text = (
         DOC.replace('status: fontes_ok', 'status: verificado')
-        .replace('verificacao: null', 'verificacao: {quiz: "3/3", data: 2026-12-12}')
+        .replace(QUIZ_PENDENTE, QUIZ_PRONTO)
         .replace('Token', 'Gamma')
     )
     (beta / 'README.md').write_text(text, encoding='utf-8')
     (beta / 'sources.yaml').write_text((repo.doc_dir / 'sources.yaml').read_text(encoding='utf-8'), encoding='utf-8')
     assert has(errors(repo), 'pré-requisito "alfa" ainda não está verificado')
+
+
+def test_verificado_exige_quiz_respondido(repo):
+    repo.write_doc(DOC.replace('status: fontes_ok', 'status: verificado'))
+    assert has(errors(repo), 'exige Quiz com 3 perguntas')
+
+
+def test_verificado_com_quiz_incompleto(repo):
+    quiz = QUIZ_PRONTO.rsplit('\n\n', 1)[0]
+    repo.write_doc(DOC.replace('status: fontes_ok', 'status: verificado').replace(QUIZ_PENDENTE, quiz))
+    assert has(errors(repo), 'encontradas: 3 perguntas, 2 respostas')
+
+
+def test_verificado_com_quiz_completo_passa_no_quiz(repo):
+    repo.write_doc(DOC.replace('status: fontes_ok', 'status: verificado').replace(QUIZ_PENDENTE, QUIZ_PRONTO))
+    assert not has(errors(repo), 'Quiz')
+
+
+def test_secao_quiz_ausente(repo):
+    repo.write_doc(DOC.replace('## Quiz\n\n_Quiz pendente._\n\n', ''))
+    assert has(errors(repo), 'seções (##)')
 
 
 def test_pasta_sem_card(repo):

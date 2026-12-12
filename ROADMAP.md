@@ -52,7 +52,7 @@ Progresso: **2/39** cards verificados.
 | 07-producao | Filas e picos | R3 | rate-limits | a fazer | 1/1 ok | sim |
 <!-- auto:estado:end -->
 
-Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verificado. Um card só é `verificado` depois de `make check`, `make lint-online`, quiz sem erros e aprovação do autor.
+Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verificado. Um card só é `verificado` depois de `make check`, `make lint-online`, auditoria das fontes e do quiz de 3 perguntas, respondido pela IA e gravado no doc. A revisão do autor (texto e diagrama) vem em seguida e ajustes repetem essas verificações.
 
 ## Releases (ordem de prioridade)
 

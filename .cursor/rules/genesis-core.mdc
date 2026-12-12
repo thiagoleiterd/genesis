@@ -22,7 +22,7 @@ O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. 
 3. **Todo fato tem fonte:** afirmações factuais usam o marcador `[[n]](URL)` registrado em `sources.yaml`. Sem fonte lida e conferida nesta sessão, a afirmação não entra. Veja `sources-auditaveis.mdc`.
 4. **Um diagrama por conceito**, dentro da pasta do card, gerado por spec (`create-excalidraw-diagram`), contando o mecanismo (não só nomes) e sem omitir etapas críticas. O diagrama do módulo é o agrupamento dos diagramas dos conceitos.
 5. **Entrega completa:** um card não é entregue com artefato faltando ou referenciado e inexistente (diagrama, fontes, links). Se uma etapa fica para depois, o doc diz isso em texto simples, sem link quebrado.
-6. **Uma tarefa por vez:** trabalhe em um único card até ele ser verificado; não avance para o próximo sem pedido explícito.
+6. **Uma tarefa por vez, até o fim:** um pedido de card percorre o fluxo inteiro (doc, diagrama, módulo, verificação) sem parar entre as etapas. O usuário revisa o Markdown e o diagrama só no final, aprovando ou pedindo ajustes. Não avance para o próximo card sem pedido explícito.
 
 ## Estrutura e fontes de verdade
 
@@ -42,6 +42,8 @@ O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. 
 ## Fluxo por card
 
 Skills nesta ordem: `create-concept-doc` → `create-excalidraw-diagram` → `update-module-overview` → `verify-concept`. Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`; nunca pule etapas.
+
+Rode as quatro skills em sequência, sem pedir confirmação entre elas. O card vira `verificado` quando `make check`, `make lint-online`, a auditoria das fontes e o Quiz (respondido pela IA e gravado no doc) passam. Só então entregue o resultado ao usuário, que revisa o Markdown e o diagrama: se pedir ajustes, aplique-os e repita `make build`, `make check` e `make lint-online` (e a auditoria, se mexer em afirmações ou fontes).
 
 ## Limites
 

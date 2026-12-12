@@ -1,24 +1,24 @@
 ---
 name: verify-concept
-description: Verifica a qualidade de um doc do Genesis (lint, conferência das fontes, checklist) e aplica um quiz socrático de 3 perguntas, uma por vez, antes de marcar o card como verificado. Use ao pedir "verificar <card>" ou depois de update-module-overview.
+description: Verifica a qualidade de um doc do Genesis (lint, conferência das fontes, checklist), faz o quiz de 3 perguntas respondido pela IA e o grava na seção Quiz do doc, e marca o card como verificado. Use ao pedir "verificar <card>" ou como última etapa do fluxo do card, depois de update-module-overview.
 ---
 
 # Verificar um conceito
 
-Base: a skill `quiz` do ganeko-skills (uma pergunta por vez, nota em 4 eixos). Este é o portão de qualidade: só aqui o status vira `verificado`.
+Este é o portão de qualidade: só aqui o status vira `verificado`. Roda sem pausas, dentro do fluxo do card; o usuário revisa o resultado no final.
 
 ## Passos
 
 1. **Automático.** `make check` e `make lint-online`. Qualquer erro volta para o doc, o diagrama ou a spec; avisos de trecho não encontrado exigem abrir a fonte e conferir.
 
 2. **Conferência das fontes (revisor independente).** Delegue ao subagente `source-auditor` (ferramenta Task), passando só o caminho da pasta do card: ele roda com contexto limpo, relê as fontes de todas as afirmações numéricas e das afirmações centrais e devolve um relatório sem editar nada. Se o subagente não estiver disponível, faça a mesma conferência você mesmo, relendo cada fonte em vez de confiar no que escreveu.
-   Para cada veredito `parcial` ou `nao_sustenta`, corrija o texto ou remova a afirmação; nunca ajuste o `trecho` para caber. Para `nao_verificavel`, abra a fonte manualmente e registre o resultado. Se algo foi corrigido, rode `make lint-online` e o auditor de novo; o passo só termina com o relatório `aprovado`.
+   Para cada veredito `parcial` ou `nao_sustenta`, corrija o texto ou remova a afirmação; nunca ajuste o `trecho` para caber. Para `nao_verificavel`, abra a fonte manualmente. Se algo foi corrigido, rode `make lint-online` e o auditor de novo (basta nas afirmações alteradas); o passo só termina com o relatório `aprovado`.
 
-3. **Checklist manual.** Confirme cada item e liste lacunas:
+3. **Checklist manual.** Confirme cada item e corrija as lacunas:
    - [ ] O doc abre com a Definição precisa; o Exemplo Real vem logo depois, com números ou código executados.
    - [ ] O texto é uma narrativa contínua (cenário que atravessa o doc, parágrafos encadeados), sem rótulos mecânicos.
    - [ ] O doc renderiza bem: listas são listas, referências estão numeradas uma por linha, links e imagens abrem (nada de `[^n]`).
-   - [ ] Nenhum termo técnico aparece sem explicação na primeira aparição (releia o texto procurando siglas e nomes próprios).
+   - [ ] Nenhum termo técnico aparece sem explicação na primeira aparição (releia procurando siglas e nomes próprios).
    - [ ] Os exemplos de código ou números foram executados ou conferidos.
    - [ ] O diagrama existe na pasta do card, conta o mecanismo (não é só uma grade de nomes), não omite etapa crítica e é legível (abra o PNG em `.cache/`).
    - [ ] Trade-offs dizem quando NÃO usar o conceito.
@@ -26,14 +26,13 @@ Base: a skill `quiz` do ganeko-skills (uma pergunta por vez, nota em 4 eixos). E
    - [ ] Card com `fonte_neutra_extra` tem fonte neutra; trechos literais têm no máximo ~25 palavras.
    - [ ] README e diagrama do módulo refletem este doc e incluem todos os nós do diagrama do conceito (`make build-check`).
 
-4. **Quiz socrático (3 perguntas, uma por mensagem).** Pergunte sobre o doc, não sobre trivia: (a) uma decisão ou trade-off, (b) uma falha ou armadilha, (c) um número, limite ou aplicação a um caso novo. Aguarde a resposta antes de seguir. Se a resposta for "não sei", dê uma dica antes de explicar.
-   Avalie cada resposta em 4 eixos: **o quê**, **por quê**, **alternativa**, **custo ou quando não usar**. Nota: ✅ completa, 🟡 parcial, ❌ errada ou ausente. Em cada devolutiva (cerca de 8 linhas): nota, o que estava certo e o eixo que faltou, correção com fonte se houver erro factual, resposta-modelo de 2 a 3 frases e a próxima pergunta.
-   Se uma pergunta expuser falha real no doc (confusão, jargão, lacuna), registre-a como lacuna.
+4. **Quiz respondido pela IA (3 perguntas).** Escreva três perguntas sobre o doc, retomando o cenário dele e sem trivia: (a) uma decisão ou trade-off, (b) uma falha ou armadilha, (c) um número, limite ou aplicação a um caso novo (com os números do próprio doc).
+   - Delegue as respostas a um subagente (`generalPurpose`) com contexto limpo. No prompt, dê só o caminho do `README.md` do card e as perguntas; proíba ler outros arquivos, pesquisar na web, editar ou rodar comandos; peça respostas em pt-BR de 3 a 6 frases, usando só o que o doc diz, cobrindo o que fazer, por quê, a alternativa e o custo ou quando não usar, e dizendo "o documento não diz" quando faltar informação.
+   - Compare cada resposta com o doc. Resposta errada, vaga ou com "o documento não diz" para algo que o leitor precisa saber é lacuna do doc: corrija o texto (com fonte, se for fato) e repita a pergunta no subagente. Lacunas que só sinalizam um detalhe fora do escopo do doc podem ficar.
+   - Grave na seção `## Quiz` (substituindo `_Quiz pendente._`) as três perguntas e as respostas finais, no formato de `doc-template`: itens `1. *Pergunta (tipo):* ...` e, indentada, `*Resposta:* ...`. Reescreva as respostas na voz do doc e sem pedir desculpas ("o documento não diz" não entra), com os mesmos marcadores `[[n]](URL)` dos fatos de fonte, sem negrito e sem ids novos.
 
-5. **Corrigir lacunas.** Ajuste o doc e refaça apenas as perguntas ❌ ou 🟡. Repita `make check` após cada correção.
-
-6. **Registrar.** Com o quiz sem ❌ e `make check` e `make lint-online` limpos, mostre o resumo ao usuário (notas, lacunas corrigidas, avisos que sobraram) e peça aprovação. Somente após a aprovação: preencha no front matter `verificacao: {quiz: "3/3", data: AAAA-MM-DD, lacunas: [...]}` (🟡 só com lacuna registrada), altere `status` para `verificado` e rode `make build` e `make check`.
+5. **Fechar.** Altere `status` para `verificado`, rode `make build`, `make check` e `make lint-online` (devem passar sem erros nem avisos) e entregue ao usuário: o que foi corrigido na auditoria e no quiz, avisos que sobraram, o caminho do `README.md` e do `diagram.svg`/`diagram.excalidraw` para revisão do Markdown e do diagrama. O usuário aprova ou pede ajustes; ajustes repetem `make build`, `make check` e `make lint-online` (e o auditor, se mexer em afirmações ou fontes).
 
 ## Definição de pronto
 
-`make check` e `make lint-online` sem erros, módulo e glossário regenerados, quiz sem ❌ e aprovação do usuário. O card seguinte só começa com pedido explícito.
+`make check` e `make lint-online` sem erros, módulo e glossário regenerados, auditoria das fontes `aprovada` e seção Quiz com as três perguntas respondidas. O card seguinte só começa com pedido explícito.

@@ -38,4 +38,4 @@ Base: a skill `arch-maps` do ganeko-skills (script → render → olhar cada ima
 - [ ] README referencia o SVG e linka o `.excalidraw`.
 - [ ] `status: diagrama_ok` e `make lint` limpo.
 
-Próximo passo: skill `update-module-overview`.
+Siga direto para a skill `update-module-overview`, sem parar: o diagrama é revisado pelo usuário no final do fluxo, junto com o texto.

@@ -23,20 +23,20 @@ Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-sk
 3. **Escolher o cenário e o exemplo** que conduzem o doc: uma situação próxima do dia a dia de quem constrói sistemas, com um personagem ou sistema concreto que reaparece até o fim. Todo número ou código do exemplo é executado antes de publicar (por exemplo, `uv run --no-project --with <pacote> python`); registre ferramenta, versão e valores obtidos, nunca inventados. Pronto quando o exemplo roda e deixa uma pergunta que o mecanismo responde.
 
 4. **Escrever `sources.yaml`** (formato em `sources-auditaveis`) e o `README.md` do doc em `docs/<módulo>/<card>/`, status `rascunho`.
-   - Siga exatamente o template de `doc-template` (7 seções) e o estilo de escrita dele.
+   - Siga exatamente o template de `doc-template` (8 seções) e o estilo de escrita dele.
    - Abra com **Definição** (precisa, curta, com o termo em negrito) e só depois o **Exemplo Real**. Em "Como Funciona na Prática", conte o mecanismo retomando o cenário: o que se tentou, onde falhou (com valores), por que falhou, o nome técnico da solução e que parte do problema ela remove. Texto corrido e encadeado, sem rótulos mecânicos.
    - Termos novos em **negrito** na primeira aparição, definidos na mesma frase, e listados na seção Termos Novos (que alimenta o glossário). Se o termo já pertence a um pré-requisito, faça link para o doc dele em vez de redefinir (o glossário não aceita definição duplicada).
    - Toda afirmação factual com o marcador `[[n]](URL da fonte)` (nunca `[^n]`); Referências como lista numerada, um item por linha; números e limites com data e aviso de que podem mudar.
-   - Antes do diagrama existir, a seção Diagrama diz só `_Diagrama pendente._` (nada de link para arquivo inexistente).
+   - Antes do diagrama existir, a seção Diagrama diz só `_Diagrama pendente._` (nada de link para arquivo inexistente). Antes da verificação, a seção Quiz diz só `_Quiz pendente._`.
    - Defina `etapas_criticas` (as etapas do fluxo que o diagrama não pode omitir) e `resumo_modulo`.
 
 5. **Validar.**
    - Releia o doc renderizado (ou confira a estrutura Markdown): listas viram listas, links funcionam, o texto lê como história contínua.
    - `make build` (gera glossário, módulo e tabela do roadmap) e `make lint`; corrija até zerar os erros.
-   - `make lint-online`; avisos de página dinâmica ou bloqueada exigem conferência manual do trecho na fonte.
-   - Com tudo limpo, altere `status` para `fontes_ok` e rode `make build` de novo.
+   - Altere `status` para `fontes_ok` e rode `make lint-online`: o lint online só confere os trechos citados a partir desse estado (em `rascunho` ele passa sem testar nada). Avisos de trecho não encontrado vêm de página dinâmica (use a versão estática, por exemplo `arxiv.org/html/<id>` em vez de `/abs`), de crases ou símbolos no trecho (use um trecho em texto simples) ou de trecho mal copiado; confira manualmente na fonte e corrija até zerar.
+   - Rode `make build` de novo.
 
-6. **Entregar.** Mostre ao usuário: card, fontes usadas (nível e o que sustentam), termos novos e pendências, incluindo explicitamente o que ainda falta (por exemplo, o diagrama). Próximo passo: skill `create-excalidraw-diagram`. Não avance sozinho para o diagrama, a menos que o pedido seja o fluxo completo do card.
+6. **Seguir.** Siga direto para a skill `create-excalidraw-diagram`, sem parar: o pedido de um card cobre o fluxo inteiro, e o relatório ao usuário (card, fontes e o que sustentam, termos novos, pendências) sai no final de `verify-concept`.
 
 ## Checklist de saída
 

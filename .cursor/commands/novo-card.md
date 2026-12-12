@@ -1,3 +1,3 @@
 # Novo card
 
-Crie o doc do card `$ARGUMENTS` seguindo a skill `create-concept-doc`: confira o card em `scripts/data/roadmap.yaml`, pesquise e registre as fontes antes de escrever, escreva `README.md` e `sources.yaml` em `docs/<módulo>/<card>/`, depois gere o diagrama (`create-excalidraw-diagram`) e atualize o módulo (`update-module-overview`). Pare antes de marcar `verificado`.
+Faça o card `$ARGUMENTS` do começo ao fim, sem pausas: `create-concept-doc` (confira o card em `scripts/data/roadmap.yaml`, pesquise e registre as fontes antes de escrever), `create-excalidraw-diagram`, `update-module-overview` e `verify-concept` (auditoria das fontes e quiz respondido pela IA e gravado no doc). No final eu reviso o Markdown e o diagrama e aprovo ou peço ajustes.

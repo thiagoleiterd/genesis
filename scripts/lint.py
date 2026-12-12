@@ -30,9 +30,13 @@ SECTIONS = [
     'Diagrama',
     'Trade-offs e Armadilhas Comuns',
     'Termos Novos',
+    'Quiz',
     'Referências',
 ]
-REQUIRED_META = ['status', 'etapas_criticas', 'resumo_modulo', 'revisar_em', 'verificacao']
+REQUIRED_META = ['status', 'etapas_criticas', 'resumo_modulo', 'revisar_em']
+QUIZ_SIZE = 3
+QUIZ_QUESTION = re.compile(r'^\d+\. \*Pergunta', re.M)
+QUIZ_ANSWER = re.compile(r'^[ \t]+\*Resposta:\*', re.M)
 MAX_QUOTE_WORDS = 30
 CITATION = re.compile(r'\[\[(\d+)\]\]\((https?://[^)\s]+)\)')
 FOOTNOTE = re.compile(r'\[\^[^\]\s]+\]')
@@ -251,6 +255,19 @@ def lint_references(
             report.error(where, f'item {key} de Referências não traz a URL da fonte ({source_url})')
 
 
+def lint_quiz(body: str, report: Report, where: str) -> None:
+    """Card verificado traz o Quiz respondido: 3 itens "N. *Pergunta...*", cada um com "*Resposta:*" indentada."""
+    _, sections = split_sections(body)
+    text = next((sections[name] for name in sections if fold(name) == fold('Quiz')), '')
+    questions, answers = len(QUIZ_QUESTION.findall(text)), len(QUIZ_ANSWER.findall(text))
+    if questions != QUIZ_SIZE or answers != QUIZ_SIZE:
+        report.error(
+            where,
+            f'status verificado exige Quiz com {QUIZ_SIZE} perguntas ("1. *Pergunta ...*") e uma "*Resposta:*" '
+            f'indentada em cada (encontradas: {questions} perguntas, {answers} respostas)',
+        )
+
+
 def lint_local_links(doc: ConceptDoc, body: str, report: Report, where: str) -> None:
     for target in LINK.findall(strip_code(body)):
         if re.match(r'^([a-z][a-z0-9+.-]*:|#)', target, flags=re.I):
@@ -379,9 +396,7 @@ def lint_concept(
                 report.error(where, 'diagram.svg defasado em relação ao .excalidraw (rode make build)')
 
     if status == 'verificado':
-        check = meta.get('verificacao')
-        if not isinstance(check, dict) or not check.get('quiz') or not check.get('data'):
-            report.error(where, 'status verificado exige verificacao com quiz e data')
+        lint_quiz(body, report, where)
         card = roadmap.cards[doc.slug]
         for pre in card.prerequisitos:
             other = concepts.get(pre)

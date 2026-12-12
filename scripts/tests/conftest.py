@@ -36,7 +36,6 @@ status: fontes_ok
 etapas_criticas: [texto, contagem]
 resumo_modulo: "Resumo curto."
 revisar_em: 2999-01-01
-verificacao: null
 ---
 # Alfa
 
@@ -64,12 +63,21 @@ Contar errado custa caro.
 
 - **Token** — pedaço de texto que o modelo lê.
 
+## Quiz
+
+_Quiz pendente._
+
 ## Referências
 
 1. Fonte A. https://example.com/a
 2. Fonte B. https://example.com/b
 """
 
+QUIZ_PENDENTE = '_Quiz pendente._'
+QUIZ_PRONTO = '\n\n'.join(
+    f'{n}. *Pergunta {n}:* Quanto custa o Token?\n\n   *Resposta:* Depende da conta de 1000 chamadas.'
+    for n in (1, 2, 3)
+)
 DIAGRAMA_PENDENTE = '_Diagrama pendente._'
 DIAGRAMA_PRONTO = '![Diagrama](diagram.svg)\n\n[Abrir no Excalidraw](diagram.excalidraw)'
 

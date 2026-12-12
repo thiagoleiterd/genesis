@@ -19,12 +19,14 @@ Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR
 - `make lint-online`: confere links e trechos citados (antes de `fontes_ok` e `verificado`).
 - `make harness-score`: mede a maturidade do harness.
 
-## Fluxo por card (um de cada vez)
+## Fluxo por card (um de cada vez, até o fim)
 
 1. `create-concept-doc`: pesquisa as fontes, escreve `README.md` e `sources.yaml`.
 2. `create-excalidraw-diagram`: escreve a spec, gera o diagrama e revisa o PNG em `.cache/`.
 3. `update-module-overview`: atualiza o resumo e o diagrama do módulo.
-4. `verify-concept`: lint, conferência das fontes (subagente `source-auditor`), checklist e quiz de 3 perguntas.
+4. `verify-concept`: lint, conferência das fontes (subagente `source-auditor`), checklist e Quiz de 3 perguntas respondido pela IA e gravado no doc (seção Quiz, antes das Referências).
+
+Um pedido de card roda as quatro etapas em sequência, sem pausas. O usuário revisa o Markdown e o diagrama no final e aprova ou pede ajustes; ajustes repetem `make check` e `make lint-online`.
 
 Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`; nunca pule etapas.
 

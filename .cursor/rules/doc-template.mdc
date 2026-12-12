@@ -16,7 +16,6 @@ status: rascunho             # todo | rascunho | fontes_ok | diagrama_ok | verif
 etapas_criticas: [texto, tokenizador, tokens]   # cada uma deve ser rótulo de nó no diagrama
 resumo_modulo: "1 a 2 frases usadas na tabela do README do módulo."
 revisar_em: 2027-06-12       # data de acesso das fontes + 180 dias
-verificacao: null            # preenchido pela skill verify-concept: {quiz: "3/3", data: AAAA-MM-DD, lacunas: []}
 ---
 ```
 
@@ -30,7 +29,8 @@ O slug é o nome da pasta, e release e pré-requisitos vivem em `scripts/data/ro
 4. **Diagrama:** `![descrição](diagram.svg)` e link `[Abrir no Excalidraw](diagram.excalidraw)`, mais uma frase por etapa crítica. Enquanto o diagrama não existe (antes de `diagrama_ok`), escreva só `_Diagrama pendente._`, sem links para arquivos inexistentes.
 5. **Trade-offs e Armadilhas Comuns:** quando não usar, custos, erros típicos.
 6. **Termos Novos:** lista `- **Termo** — definição.`, uma linha por termo, com todos os termos novos do doc. Esta seção é a fonte do `GLOSSARY.md` (a definição vai para o glossário com a inicial maiúscula).
-7. **Referências:** lista numerada, um item por afirmação rastreada (formato abaixo).
+7. **Quiz:** três perguntas sobre o próprio doc, respondidas pela IA só com base nele (veja "Quiz" abaixo). Antes da verificação, escreva só `_Quiz pendente._`.
+8. **Referências:** lista numerada, um item por afirmação rastreada (formato abaixo).
 
 ## Estilo de escrita
 
@@ -38,6 +38,21 @@ O slug é o nome da pasta, e release e pré-requisitos vivem em `scripts/data/ro
 - Sem rótulos mecânicos no meio do texto (`Cenário.`, `O que quebra.`): a ordem da explicação vem da própria narrativa. Listas só para itens realmente paralelos (armadilhas, termos, etapas do diagrama).
 - Tom conversacional e direto, em segunda pessoa ou com personagem; frases curtas, sem adjetivos de marketing. Personagens e empresas do cenário são ilustrativos e dizem isso uma vez.
 - Todo exemplo numérico ou de código foi executado; registre ferramenta e versão.
+
+## Quiz
+
+Uma frase de abertura ("Três perguntas sobre o conteúdo deste doc, respondidas pela IA só com base nele.") e três itens, nesta forma (o rótulo em itálico, nunca negrito; a resposta indentada em 3 espaços, depois de uma linha em branco):
+
+```markdown
+1. *Pergunta (decisão ou trade-off):* texto da pergunta, retomando o cenário do doc.
+
+   *Resposta:* texto da resposta.
+```
+
+- As três perguntas cobrem: (1) uma decisão ou trade-off, (2) uma falha ou armadilha, (3) um número, limite ou aplicação a um caso novo.
+- A resposta cobre, quando fizer sentido, o que fazer, por quê, a alternativa e o custo ou quando não usar, e usa os números do doc.
+- A resposta só afirma o que o doc já diz; fatos de fonte levam o mesmo marcador `[[n]](URL)` do texto (sem ids novos). Nada de negrito.
+- Quem responde é um subagente com contexto limpo que lê só o `README.md` do card (veja a skill `verify-concept`); o que ele não conseguir responder indica lacuna no doc.
 
 ## Citações
 
@@ -56,6 +71,6 @@ O doc é lido em visualizadores diferentes. Use só Markdown portátil: listas c
 - Marcadores `[[n]](URL)` com registro em `sources.yaml` e URL igual à da fonte; Referências é lista numerada consecutiva.
 - Nenhuma nota de rodapé `[^n]`; todo link ou imagem local aponta para arquivo existente.
 - A partir de `diagrama_ok`: spec, `.excalidraw` e `.svg` existem e estão em dia; cada etapa crítica é rótulo de nó.
-- `verificado` exige `verificacao` preenchida e pré-requisitos também verificados.
+- `verificado` exige o Quiz com 3 perguntas, cada uma com `*Resposta:*`, e pré-requisitos também verificados.
 
 Extensão: 300 a 600 linhas de Markdown no máximo; se passar, o conceito deve ser dividido ou resumido.

@@ -25,3 +25,5 @@ Leia a regra `module-overview`. O diagrama do módulo é o agrupamento dos diagr
 - [ ] Diagrama do módulo regenerado, com todos os nós de cada conceito, e conferido visualmente.
 - [ ] Parágrafo de conexão atualizado (quando houver 2 ou mais conceitos).
 - [ ] `make build-check` limpo.
+
+Siga direto para a skill `verify-concept`, sem parar.

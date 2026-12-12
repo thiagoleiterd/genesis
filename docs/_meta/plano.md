@@ -10,7 +10,7 @@ Criar uma base de conhecimento prática, visual e autocontida sobre Engenharia d
 2. **Visualização clara:** um diagrama por conceito, sem omitir etapas críticas, em `.excalidraw` válido com SVG exportado.
 3. **Zero jargão solto:** todo termo novo é explicado na primeira aparição e indexado no `GLOSSARY.md` (gerado).
 4. **Fontes auditáveis:** cada afirmação factual aponta para fonte lida, com localizador, trecho curto e data de acesso.
-5. **Qualidade verificável, uma tarefa por vez:** lint automático, checklist e quiz de 3 perguntas antes de marcar um card como verificado.
+5. **Qualidade verificável, uma tarefa por vez:** lint automático, auditoria das fontes, checklist e um quiz de 3 perguntas, respondido pela IA e gravado no próprio doc, antes de marcar um card como verificado. Cada pedido percorre o fluxo inteiro do card; o autor revisa o Markdown e o diagrama no final.
 
 ## Escopo
 
@@ -23,7 +23,7 @@ Releases são ordem de prioridade: R1 Fundação e Piloto (12 cards, começa por
 ```text
 docs/<módulo>/README.md                 # resumo do módulo (tabela gerada + parágrafo de conexão)
 docs/<módulo>/diagram.{spec.yaml,excalidraw,svg}   # agrupamento dos diagramas dos conceitos (gerado)
-docs/<módulo>/<card>/README.md          # doc do conceito (front matter enxuto + 7 seções)
+docs/<módulo>/<card>/README.md          # doc do conceito (front matter enxuto + 8 seções, incluindo o Quiz antes das Referências)
 docs/<módulo>/<card>/sources.yaml       # fontes e registro de afirmações
 docs/<módulo>/<card>/diagram.*          # spec (à mão) + excalidraw/svg (gerados)
 scripts/                                # lint, build, gerador e renderizador de diagramas, testes
@@ -39,12 +39,15 @@ scripts/                                # lint, build, gerador e renderizador de
 - **Qualidade do código dos scripts:** ruff (lint e formatação), mypy e pytest, todos em `make check`.
 - **Scripts:** `lint.py` (estrutura, fontes, diagramas; `--online` confere links e trechos), `build.py` (glossário, módulos, tabela do roadmap, diagramas; `--check`), `excalidraw_gen.py` (spec → `.excalidraw`), `render_diagram.mjs` (`.excalidraw` → SVG e PNG via Chrome headless), `check_seeds.py` (saúde das fontes-semente do site).
 - **Estados de um card:** `todo → rascunho → fontes_ok → diagrama_ok → verificado`.
-- **Definição de pronto:** `make check` e `make lint-online` sem erros, módulo e glossário regenerados, quiz sem ❌ e aprovação do autor.
+- **Definição de pronto:** `make check` e `make lint-online` sem erros, módulo e glossário regenerados, auditoria das fontes aprovada e seção Quiz com as três perguntas respondidas; a revisão do autor (texto e diagrama) acontece em seguida e ajustes repetem as verificações.
 
 ## Ritual por card
+
+As cinco etapas abaixo rodam em sequência, sem pausas; o autor revisa o resultado no final.
 
 1. **Pull:** um card do `ROADMAP.md`, respeitando pré-requisitos.
 2. **Doc:** `create-concept-doc` (pesquisa e leitura das fontes antes de escrever).
 3. **Diagrama:** `create-excalidraw-diagram` (spec → render → revisão visual).
 4. **Módulo:** `update-module-overview`.
-5. **Verificação:** `verify-concept` (lint, conferência das fontes, checklist e quiz); só então o card vira `verificado`.
+5. **Verificação:** `verify-concept` (lint, conferência das fontes, checklist e quiz respondido pela IA e gravado no doc); só então o card vira `verificado`.
+6. **Revisão do autor:** o autor lê o Markdown e o diagrama e aprova ou pede ajustes.

@@ -42,7 +42,7 @@ def test_conflito_de_definicao_no_glossario(repo):
     repo.build()
     other = repo.root / 'docs/01-teste/beta'
     other.mkdir()
-    (other / 'README.md').write_text(DOC.replace('slug: alfa', 'slug: beta'), encoding='utf-8')
+    (other / 'README.md').write_text(DOC, encoding='utf-8')
     with pytest.raises(build_module.BuildError, match='definido em'):
         build_module.build(repo.root, check=True, svg=False)
 

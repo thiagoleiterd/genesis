@@ -85,8 +85,13 @@ def test_termo_nunca_introduzido(repo):
 
 
 def test_termo_ausente_da_secao_termos_novos(repo):
-    repo.write_doc(DOC.replace('- **Token** — pedaço de texto que o modelo lê.', '- nada'))
-    assert has(errors(repo), 'ausente da seção Termos Novos')
+    repo.write_doc(DOC.replace('- **Token** — pedaço de texto que o modelo lê.', ''))
+    assert has(errors(repo), 'não está em Termos Novos')
+
+
+def test_item_de_termos_novos_fora_do_formato(repo):
+    repo.write_doc(DOC.replace('- **Token** — pedaço de texto que o modelo lê.', '- Token: pedaço de texto.'))
+    assert has(errors(repo), 'fora do formato')
 
 
 def test_poucas_fontes(repo):
@@ -111,11 +116,6 @@ def test_trecho_longo_demais(repo):
     assert has(errors(repo), 'mais de 30 palavras')
 
 
-def test_slug_diferente_da_pasta(repo):
-    repo.write_doc(DOC.replace('slug: alfa', 'slug: outro'))
-    assert has(errors(repo), 'slug do front matter')
-
-
 def test_ciclo_de_prerequisitos(repo):
     data = copy.deepcopy(ROADMAP)
     data['modulos'][0]['cards'][0]['prerequisitos'] = ['beta']
@@ -134,8 +134,7 @@ def test_verificado_exige_prerequisito_verificado(repo):
     beta = repo.root / 'docs/01-teste/beta'
     beta.mkdir()
     text = (
-        DOC.replace('slug: alfa', 'slug: beta')
-        .replace('status: fontes_ok', 'status: verificado')
+        DOC.replace('status: fontes_ok', 'status: verificado')
         .replace('verificacao: null', 'verificacao: {quiz: "3/3", data: 2026-12-12}')
         .replace('Token', 'Gamma')
     )

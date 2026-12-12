@@ -101,7 +101,13 @@ afirmacoes:
   verificado_em: 2026-12-12
 - id: 13
   fonte: holtzman-nucleus-2020
-  localizador: seção 5 (legenda da Figura 9)
+  localizador: seção 5.2 (legenda da Figura 9)
   tipo: parafrase
   trecho: Sampling with temperatures lower than 0.9 severely increase repetition.
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: holtzman-nucleus-2020
+  localizador: seção 5.3 (Repetition)
+  tipo: parafrase
+  trecho: unless very high temperatures are used, which we have shown negatively affects coherence
   verificado_em: 2026-12-12

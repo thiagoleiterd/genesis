@@ -10,7 +10,7 @@ Como o texto vira entrada e saída de um modelo: tokens, janela de contexto, amo
 | Conceito | Release | Estado | Resumo |
 | --- | --- | --- | --- |
 | [Tokens](tokens/README.md) | R1 | verificado | Unidade em que o modelo lê, gera e cobra texto. Entender tokens explica custo, limites e por que o mesmo texto 'pesa' diferente em cada modelo. |
-| [Temperatura e top-p](temperatura-e-top-p/README.md) | R1 | diagrama ok | Os dois controles do sorteio do próximo token: a temperatura reformata as probabilidades e o top-p corta a cauda improvável. Explicam por que a mesma pergunta pode dar respostas diferentes. |
+| [Temperatura e top-p](temperatura-e-top-p/README.md) | R1 | verificado | Os dois controles do sorteio do próximo token: a temperatura reformata as probabilidades e o top-p corta a cauda improvável. Explicam por que a mesma pergunta pode dar respostas diferentes. |
 | Prompting | R2 | a fazer | — |
 | Fine-tuning | R3 | a fazer | — |
 | Janela de contexto | R2 | a fazer | — |

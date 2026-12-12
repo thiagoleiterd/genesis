@@ -7,12 +7,12 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **1/39** cards verificados.
+Progresso: **2/39** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01-fundamentos | [Tokens](docs/01-fundamentos/tokens/README.md) | R1 | — | verificado | 2/3 ok (1 video) | — |
-| 01-fundamentos | [Temperatura e top-p](docs/01-fundamentos/temperatura-e-top-p/README.md) | R1 | tokens | diagrama ok | 1/2 ok (1 video) | sim |
+| 01-fundamentos | [Temperatura e top-p](docs/01-fundamentos/temperatura-e-top-p/README.md) | R1 | tokens | verificado | 1/2 ok (1 video) | sim |
 | 01-fundamentos | Prompting | R2 | tokens | a fazer | 2/2 ok | — |
 | 01-fundamentos | Fine-tuning | R3 | prompting | a fazer | 2/3 ok (1 paga_login) | — |
 | 01-fundamentos | Janela de contexto | R2 | tokens | a fazer | 1/2 ok (1 video) | — |

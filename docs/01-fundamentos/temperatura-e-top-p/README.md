@@ -1,9 +1,9 @@
 ---
-status: diagrama_ok
+status: verificado
 etapas_criticas: [logits, temperatura, softmax, top-p, sorteio]
 resumo_modulo: "Os dois controles do sorteio do próximo token: a temperatura reformata as probabilidades e o top-p corta a cauda improvável. Explicam por que a mesma pergunta pode dar respostas diferentes."
 revisar_em: 2027-06-10
-verificacao: null
+verificacao: {quiz: "3/3", data: 2026-12-12}
 ---
 
 # Temperatura e top-p
@@ -85,7 +85,7 @@ Lendo da esquerda para a direita, o desenho segue a escolha do rótulo no exempl
 Voltando ao classificador de Marina, quatro cuidados valem anotação.
 
 - Baixar a temperatura ajuda na classificação, mas não substitui um teste. Com 0,2 o exemplo ainda errou o rótulo mais provável em 12% dos sorteios, e a própria Anthropic diz que 0,0 não é determinístico. [[10]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py) Se a resposta precisa ser estável, rode o mesmo ticket várias vezes, como no código, e olhe a distribuição.
-- Para texto criativo, não baixe demais. No experimento do paper (geração de texto aberto com o GPT-2 Large, de 2019), temperaturas abaixo de 0,9 aumentaram muito a repetição. [[13]](https://arxiv.org/html/1904.09751) Esse resultado é de um modelo antigo e de uma tarefa específica, então serve como alerta, não como regra.
+- Para texto criativo, não baixe demais. No experimento do paper (geração de texto aberto com o GPT-2 Large, de 2019), temperaturas abaixo de 0,9 aumentaram muito a repetição. [[13]](https://arxiv.org/html/1904.09751) Subir demais também custa: o mesmo trabalho observa que, para a temperatura deixar de repetir, ela precisa ser muito alta, e isso prejudica a coerência (que o paper mede por perplexidade alta). [[14]](https://arxiv.org/html/1904.09751) Esses resultados são de um modelo antigo e de uma tarefa específica, então servem como alerta, não como regra.
 - Não ajuste temperatura e top-p ao mesmo tempo: a documentação da Anthropic manda alterar um ou outro. [[11]](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py)
 - O controle pode nem existir. A documentação da Anthropic diz que `temperature`, `top_p` e `top_k` não são suportados nos modelos Claude 4.7 e posteriores nem no Claude Mythos Preview, nem em qualquer modelo a partir da versão de API `2026-10-21`, e orienta guiar o comportamento pelo prompt. [[12]](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) Antes de planejar uma estratégia em cima desses parâmetros, confira o que o modelo escolhido e a versão da API aceitam.
 
@@ -112,4 +112,5 @@ Voltando ao classificador de Marina, quatro cuidados valem anotação.
 10. Anthropic. *anthropic-sdk-python*, `message_create_params.py` (commit 49d639a6), docstring de `temperature`. https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py (acesso em 2026-12-12).
 11. Anthropic. *anthropic-sdk-python*, `message_create_params.py` (commit 49d639a6), docstring de `top_p`. https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/49d639a6/src/anthropic/types/message_create_params.py (acesso em 2026-12-12).
 12. Anthropic. *Using the Messages API*, seção "Basic request and response". https://platform.claude.com/docs/en/build-with-claude/working-with-messages (acesso em 2026-12-12).
-13. Holtzman, A. et al. *The Curious Case of Neural Text Degeneration*, seção 5, legenda da Figura 9. https://arxiv.org/html/1904.09751 (acesso em 2026-12-12).
+13. Holtzman, A. et al. *The Curious Case of Neural Text Degeneration*, seção 5.2, legenda da Figura 9. https://arxiv.org/html/1904.09751 (acesso em 2026-12-12).
+14. Holtzman, A. et al. *The Curious Case of Neural Text Degeneration*, seção 5.3 (Repetition). https://arxiv.org/html/1904.09751 (acesso em 2026-12-12).

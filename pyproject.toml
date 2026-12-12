@@ -1,0 +1,47 @@
+[project]
+name = "genesis"
+version = "0.1.0"
+description = "Ferramentas de validação e geração do Genesis (documentação de Engenharia de IA Aplicada)"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-pyyaml>=6.0",
+    "pre-commit>=4.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["scripts"]
+extend-exclude = [".cache", "scripts/node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "build", "lint", "excalidraw_gen", "check_seeds", "conftest"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["scripts", ".cursor/hooks"]
+exclude = ["node_modules", "scripts/tests"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+mypy_path = "scripts:.cursor/hooks"
+explicit_package_bases = true
+

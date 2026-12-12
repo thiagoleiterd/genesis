@@ -1,0 +1,28 @@
+titulo: Fundamentos
+colunas: 4
+nos:
+- id: tokens
+  rotulo: Tokens
+  tipo: pendente
+- id: temperatura-e-top-p
+  rotulo: Temperatura e top-p
+  tipo: pendente
+- id: prompting
+  rotulo: Prompting
+  tipo: pendente
+- id: fine-tuning
+  rotulo: Fine-tuning
+  tipo: pendente
+- id: janela-de-contexto
+  rotulo: Janela de contexto
+  tipo: pendente
+- id: alucinacao
+  rotulo: Alucinação
+  tipo: pendente
+- id: structured-output
+  rotulo: Structured output
+  tipo: pendente
+- id: embeddings
+  rotulo: Embeddings
+  tipo: pendente
+arestas: []

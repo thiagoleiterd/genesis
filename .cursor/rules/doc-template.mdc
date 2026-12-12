@@ -1,0 +1,45 @@
+---
+description: Template obrigatório e front matter dos docs de conceito em docs/<módulo>/<card>/README.md.
+globs: docs/**/README.md
+alwaysApply: false
+---
+
+# Template de doc de conceito
+
+Aplica-se a `docs/<módulo>/<card>/README.md`. O `README.md` do módulo (`docs/<módulo>/README.md`) é outro arquivo: parte dele é gerada (veja `module-overview.mdc`).
+
+## Front matter
+
+```yaml
+---
+slug: tokens                 # igual ao nome da pasta e ao slug em scripts/data/roadmap.yaml
+status: rascunho             # todo | rascunho | fontes_ok | diagrama_ok | verificado
+termos_novos:                # termo -> definição de 1 linha (alimenta o GLOSSARY.md)
+  Token: "Pedaço de texto que o modelo lê e a API cobra."
+etapas_criticas: [texto, tokenizador, tokens]   # cada uma deve ser rótulo de nó no diagrama
+resumo_modulo: "1 a 2 frases usadas na tabela do README do módulo."
+revisar_em: 2027-06-12       # data de acesso das fontes + 180 dias
+verificacao: null            # preenchido pela skill verify-concept: {quiz: "3/3", data: AAAA-MM-DD, lacunas: []}
+---
+```
+
+Release e pré-requisitos vivem em `scripts/data/roadmap.yaml`; não os repita no front matter.
+
+## Seções (exatamente estas, nível `##`, nesta ordem)
+
+1. **Problema Real:** situação concreta de engenharia, com números ou código. Sem definições formais aqui.
+2. **Como Funciona na Prática:** escada didática: cenário → o que quebra (com valores) → por que quebra → nome técnico → como se resolve. Termos novos em **negrito** com explicação na mesma frase. Código ou pseudocódigo curto.
+3. **Diagrama:** `![descrição](diagram.svg)` e link `[Abrir no Excalidraw](diagram.excalidraw)`. Uma frase por etapa crítica explicando o que o desenho mostra.
+4. **Trade-offs e Armadilhas Comuns:** quando não usar, custos, erros típicos.
+5. **Termos Novos:** lista `- **Termo** — definição.` com todos os termos de `termos_novos`.
+6. **Referências:** definições das notas `[^n]: Autor/Organização. *Título*. URL (acesso em AAAA-MM-DD).`
+
+## Regras verificadas por `make lint`
+
+- Seções exatas e na ordem; `Problema Real` contém número ou bloco de código.
+- Todo termo em negrito nas seções 1 a 4 está em `termos_novos`, e todo termo de `termos_novos` aparece em negrito ali e na seção Termos Novos.
+- Notas `[^n]` com registro em `sources.yaml` e definição em Referências.
+- A partir de `diagrama_ok`: spec, `.excalidraw` e `.svg` existem e estão em dia; cada etapa crítica é rótulo de nó.
+- `verificado` exige `verificacao` preenchida e pré-requisitos também verificados.
+
+Extensão: 300 a 600 linhas de Markdown no máximo; se passar, o conceito deve ser dividido ou resumido.

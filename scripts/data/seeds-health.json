@@ -1,0 +1,696 @@
+{
+  "verificado_em": "2026-12-12",
+  "cards": {
+    "tokens": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Andrej Karpathy — Deep Dive into LLMs like ChatGPT",
+          "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+          "classe": "video",
+          "status": 200
+        },
+        {
+          "titulo": "Claude Docs — Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "tiktoken (OpenAI)",
+          "url": "https://github.com/openai/tiktoken",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "temperatura-e-top-p": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Claude API — Messages",
+          "url": "https://platform.claude.com/docs/en/api/messages",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "3Blue1Brown — Transformers, the tech behind LLMs",
+          "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+          "classe": "video",
+          "status": 200
+        }
+      ]
+    },
+    "prompting": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Prompt engineering",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Anthropic Courses (GitHub)",
+          "url": "https://github.com/anthropics/courses",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "fine-tuning": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "OpenAI — Model optimization (fine-tuning)",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Hugging Face — PEFT (LoRA)",
+          "url": "https://huggingface.co/docs/peft/index",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Chip Huyen — AI Engineering (livro)",
+          "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+          "classe": "paga_login",
+          "status": 403
+        }
+      ]
+    },
+    "janela-de-contexto": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Context windows",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Andrej Karpathy — Intro to Large Language Models",
+          "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+          "classe": "video",
+          "status": 200
+        }
+      ]
+    },
+    "alucinacao": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "OpenAI — Why language models hallucinate",
+          "url": "https://openai.com/index/why-language-models-hallucinate/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Claude Docs — Reduce hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "structured-output": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "JSON Schema",
+          "url": "https://json-schema.org/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "embeddings": {
+      "modulo": "Fundamentos",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Embeddings",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OpenAI — Embeddings",
+          "url": "https://developers.openai.com/api/docs/guides/embeddings",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Cloudflare Workers AI",
+          "url": "https://developers.cloudflare.com/workers-ai/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "chunking": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Pinecone — Chunking strategies",
+          "url": "https://www.pinecone.io/learn/chunking-strategies/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Anthropic — Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "vector-database": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Qdrant Docs",
+          "url": "https://qdrant.tech/documentation/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "pgvector",
+          "url": "https://github.com/pgvector/pgvector",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "reranking": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Cohere — Rerank",
+          "url": "https://docs.cohere.com/docs/rerank-overview",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Voyage AI — Rerankers",
+          "url": "https://docs.voyageai.com/docs/reranker",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "rag-multimodal": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "OpenAI Whisper",
+          "url": "https://github.com/openai/whisper",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OpenAI — CLIP",
+          "url": "https://openai.com/index/clip/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Claude Docs — Vision",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "busca-vetorial": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Pinecone Learn",
+          "url": "https://www.pinecone.io/learn/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Cloudflare Vectorize",
+          "url": "https://developers.cloudflare.com/vectorize/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "busca-hibrida-bm25": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Elastic — What is hybrid search",
+          "url": "https://www.elastic.co/what-is/hybrid-search",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "PostgreSQL — Full Text Search",
+          "url": "https://www.postgresql.org/docs/current/textsearch.html",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "citacoes": {
+      "modulo": "RAG",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "tool-use": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Tool use",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "agentes": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "Anthropic — Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Claude Agent SDK",
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OpenAI Agents SDK",
+          "url": "https://openai.github.io/openai-agents-python/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "multi-agente": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "Anthropic — How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/research/multi-agent-research-system",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "CrewAI Docs",
+          "url": "https://docs.crewai.com/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "mcp": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "Model Context Protocol — Docs",
+          "url": "https://modelcontextprotocol.io/",
+          "classe": "redirect",
+          "status": 200,
+          "url_final": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+        },
+        {
+          "titulo": "MCP — Specification",
+          "url": "https://modelcontextprotocol.io/specification/latest",
+          "classe": "redirect",
+          "status": 200,
+          "url_final": "https://modelcontextprotocol.io/specification/2026-07-28"
+        },
+        {
+          "titulo": "second-brain-mcp — exemplo de servidor MCP",
+          "url": "https://github.com/YudiG12/second-brain-mcp",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "workflows": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "Anthropic — Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "LangGraph",
+          "url": "https://langchain-ai.github.io/langgraph/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Cloudflare Workflows",
+          "url": "https://developers.cloudflare.com/workflows/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Temporal Docs",
+          "url": "https://docs.temporal.io/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "human-in-the-loop": {
+      "modulo": "Agentes",
+      "refs": [
+        {
+          "titulo": "LangGraph — Human-in-the-loop",
+          "url": "https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "golden-set": {
+      "modulo": "Evals",
+      "refs": [
+        {
+          "titulo": "Hamel Husain — Your AI product needs evals",
+          "url": "https://hamel.dev/blog/posts/evals/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Claude Docs — Define success and build evals",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "llm-as-judge": {
+      "modulo": "Evals",
+      "refs": [
+        {
+          "titulo": "Hamel Husain — Creating a LLM-as-a-Judge",
+          "url": "https://hamel.dev/blog/posts/llm-judge/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Eugene Yan — Evaluating LLM evaluators",
+          "url": "https://eugeneyan.com/writing/llm-evaluators",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "DeepEval",
+          "url": "https://deepeval.com/docs/getting-started",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "evals-no-ci": {
+      "modulo": "Evals",
+      "refs": [
+        {
+          "titulo": "Promptfoo",
+          "url": "https://www.promptfoo.dev/docs/intro/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Promptfoo — GitHub Action",
+          "url": "https://www.promptfoo.dev/docs/integrations/github-action/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "metricas-de-retrieval": {
+      "modulo": "Evals",
+      "refs": [
+        {
+          "titulo": "Pinecone — Evaluation measures in IR",
+          "url": "https://www.pinecone.io/learn/offline-evaluation/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Ragas",
+          "url": "https://docs.ragas.io/en/stable/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "rubricas": {
+      "modulo": "Evals",
+      "refs": [
+        {
+          "titulo": "Braintrust Docs",
+          "url": "https://docs.braintrust.dev/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Hamel Husain — Creating a LLM-as-a-Judge",
+          "url": "https://hamel.dev/blog/posts/llm-judge/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "escolha-de-modelo": {
+      "modulo": "Custo e latência",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Choosing a model",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OpenRouter Docs",
+          "url": "https://openrouter.ai/docs",
+          "classe": "redirect",
+          "status": 200,
+          "url_final": "https://openrouter.ai/docs/quickstart"
+        }
+      ]
+    },
+    "streaming": {
+      "modulo": "Custo e latência",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Streaming",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Vercel AI SDK",
+          "url": "https://ai-sdk.dev/docs/introduction",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "context-engineering": {
+      "modulo": "Custo e latência",
+      "refs": [
+        {
+          "titulo": "Anthropic — Effective context engineering for AI agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "prompt-caching": {
+      "modulo": "Custo e latência",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Prompt caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "batch": {
+      "modulo": "Custo e latência",
+      "refs": [
+        {
+          "titulo": "Claude Docs — Batch processing",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "prompt-injection": {
+      "modulo": "Segurança",
+      "refs": [
+        {
+          "titulo": "Simon Willison — Prompt injection (série)",
+          "url": "https://simonwillison.net/series/prompt-injection/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "garak (NVIDIA)",
+          "url": "https://github.com/NVIDIA/garak",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "permissoes-de-tools": {
+      "modulo": "Segurança",
+      "refs": [
+        {
+          "titulo": "MCP — Authorization",
+          "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization",
+          "classe": "redirect",
+          "status": 200,
+          "url_final": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+        },
+        {
+          "titulo": "OAuth 2.0",
+          "url": "https://oauth.net/2/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "guardrails": {
+      "modulo": "Segurança",
+      "refs": [
+        {
+          "titulo": "Guardrails AI",
+          "url": "https://github.com/guardrails-ai/guardrails",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "NeMo Guardrails",
+          "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Llama Guard 3",
+          "url": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "pii": {
+      "modulo": "Segurança",
+      "refs": [
+        {
+          "titulo": "Microsoft Presidio",
+          "url": "https://microsoft.github.io/presidio/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "observabilidade": {
+      "modulo": "Produção",
+      "refs": [
+        {
+          "titulo": "Langfuse Docs",
+          "url": "https://langfuse.com/docs",
+          "classe": "quebrada",
+          "status": null
+        },
+        {
+          "titulo": "LangSmith — Observability",
+          "url": "https://docs.langchain.com/langsmith/observability",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "OpenTelemetry — GenAI semantic conventions",
+          "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "retries-e-fallbacks": {
+      "modulo": "Produção",
+      "refs": [
+        {
+          "titulo": "Claude API — Errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Cloudflare AI Gateway",
+          "url": "https://developers.cloudflare.com/ai-gateway/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "rate-limits": {
+      "modulo": "Produção",
+      "refs": [
+        {
+          "titulo": "Claude API — Rate limits",
+          "url": "https://platform.claude.com/docs/en/api/rate-limits",
+          "classe": "ok",
+          "status": 200
+        },
+        {
+          "titulo": "Cloudflare AI Gateway",
+          "url": "https://developers.cloudflare.com/ai-gateway/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    },
+    "filas-e-picos": {
+      "modulo": "Produção",
+      "refs": [
+        {
+          "titulo": "Cloudflare Queues",
+          "url": "https://developers.cloudflare.com/queues/",
+          "classe": "ok",
+          "status": 200
+        }
+      ]
+    }
+  }
+}

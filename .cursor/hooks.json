@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "python3 .cursor/hooks/guard-generated.py",
+        "timeout": 10
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "python3 .cursor/hooks/guard-shell.py",
+        "timeout": 10,
+        "failClosed": true
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "python3 .cursor/hooks/format-on-edit.py",
+        "timeout": 30
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "python3 .cursor/hooks/lint-on-edit.py",
+        "timeout": 30
+      }
+    ]
+  }
+}

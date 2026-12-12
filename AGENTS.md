@@ -1,0 +1,42 @@
+# Genesis — instruções para agentes
+
+Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR. Cada um dos 39 cards do roadmap (7 módulos) vira um documento próprio, com diagrama Excalidraw, termos novos explicados e fontes auditáveis. Este arquivo é o mapa; as regras completas estão em `.cursor/rules/` e os fluxos em `.cursor/skills/`.
+
+## Estrutura
+
+- `scripts/data/roadmap.yaml`: cards, módulos, releases e pré-requisitos (fonte de verdade do escopo).
+- `ROADMAP.md`: estado de cada card (tabela gerada) e projetos futuros.
+- `docs/<módulo>/README.md` e `diagram.*`: resumo e diagrama do módulo (gerados a partir dos docs).
+- `docs/<módulo>/<card>/`: `README.md` (doc do conceito), `sources.yaml` (fontes e afirmações), `diagram.spec.yaml` (spec do diagrama) e `diagram.excalidraw` / `diagram.svg` (gerados).
+- `scripts/`: `lint.py`, `build.py`, `excalidraw_gen.py`, `render_diagram.mjs`, `check_seeds.py` e testes.
+- `.cursor/`: regras, skills, hooks (`hooks.json`) e o subagente `source-auditor`.
+
+## Comandos
+
+- `make setup`: instala dependências (uv e npm).
+- `make build`: regenera glossário, diagramas, README de módulo e tabela do roadmap.
+- `make check`: testes, ruff, mypy, `build --check` e lint (deve passar antes de concluir qualquer tarefa).
+- `make lint-online`: confere links e trechos citados (antes de `fontes_ok` e `verificado`).
+- `make harness-score`: mede a maturidade do harness.
+
+## Fluxo por card (um de cada vez)
+
+1. `create-concept-doc`: pesquisa as fontes, escreve `README.md` e `sources.yaml`.
+2. `create-excalidraw-diagram`: escreve a spec, gera o diagrama e revisa o PNG em `.cache/`.
+3. `update-module-overview`: atualiza o resumo e o diagrama do módulo.
+4. `verify-concept`: lint, conferência das fontes (subagente `source-auditor`), checklist e quiz de 3 perguntas.
+
+Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`; nunca pule etapas.
+
+## Convenções
+
+- Prática antes da teoria: todo doc começa por um problema real com exemplo concreto.
+- Todo termo novo em **negrito**, explicado na primeira aparição e listado em `termos_novos`; negrito não serve para ênfase.
+- Todo fato tem fonte lida nesta sessão, registrada em `sources.yaml` (trechos literais com no máximo ~25 palavras).
+- Python em estilo ruff (aspas simples, linha de até 120) e tipado (mypy).
+
+## Limites (aplicados por hooks em `.cursor/hooks/`)
+
+- Nunca edite à mão arquivos gerados: `GLOSSARY.md`, `diagram.excalidraw`, `diagram.svg`, `docs/<módulo>/diagram.*`. Edite a fonte e rode `make build`.
+- Commits, pushes e operações de histórico do git só com pedido explícito do usuário.
+- Não mexa em arquivos fora do escopo do card em andamento.

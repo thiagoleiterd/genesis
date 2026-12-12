@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint e formatação)
+        entry: make lint-py
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: make typecheck
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: docs
+        name: saídas geradas e lint dos docs
+        entry: sh -c 'make build-check && make lint'
+        language: system
+        pass_filenames: false
+        files: ^(docs/|scripts/data/|GLOSSARY\.md|ROADMAP\.md)

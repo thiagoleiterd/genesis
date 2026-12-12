@@ -1,0 +1,285 @@
+modulos:
+- dir: 01-fundamentos
+  titulo: Fundamentos
+  escopo: 'Como o texto vira entrada e saída de um modelo: tokens, janela de contexto, amostragem, prompts,
+    alucinação e embeddings. É a base que explica custo, limites e comportamento de qualquer sistema com
+    LLM.'
+  cards:
+  - slug: tokens
+    titulo: Tokens
+    release: R1
+    prerequisitos: []
+    fonte_neutra_extra: false
+  - slug: temperatura-e-top-p
+    titulo: Temperatura e top-p
+    release: R1
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: true
+  - slug: prompting
+    titulo: Prompting
+    release: R2
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+  - slug: fine-tuning
+    titulo: Fine-tuning
+    release: R3
+    prerequisitos:
+    - prompting
+    fonte_neutra_extra: false
+  - slug: janela-de-contexto
+    titulo: Janela de contexto
+    release: R2
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+  - slug: alucinacao
+    titulo: Alucinação
+    release: R2
+    prerequisitos:
+    - janela-de-contexto
+    - temperatura-e-top-p
+    fonte_neutra_extra: false
+  - slug: structured-output
+    titulo: Structured output
+    release: R2
+    prerequisitos:
+    - prompting
+    fonte_neutra_extra: false
+  - slug: embeddings
+    titulo: Embeddings
+    release: R1
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+- dir: 02-rag
+  titulo: RAG
+  escopo: 'Como dar ao modelo dados que ele não conhece: dividir documentos, indexar vetores, buscar,
+    reordenar e citar a fonte da resposta.'
+  cards:
+  - slug: chunking
+    titulo: Chunking
+    release: R1
+    prerequisitos:
+    - embeddings
+    fonte_neutra_extra: false
+  - slug: vector-database
+    titulo: Vector database
+    release: R2
+    prerequisitos:
+    - busca-vetorial
+    - chunking
+    fonte_neutra_extra: false
+  - slug: reranking
+    titulo: Reranking
+    release: R2
+    prerequisitos:
+    - busca-vetorial
+    fonte_neutra_extra: false
+  - slug: rag-multimodal
+    titulo: RAG multimodal
+    release: R3
+    prerequisitos:
+    - embeddings
+    - chunking
+    fonte_neutra_extra: true
+  - slug: busca-vetorial
+    titulo: Busca vetorial
+    release: R1
+    prerequisitos:
+    - embeddings
+    fonte_neutra_extra: false
+  - slug: busca-hibrida-bm25
+    titulo: Busca híbrida (BM25)
+    release: R2
+    prerequisitos:
+    - busca-vetorial
+    fonte_neutra_extra: false
+  - slug: citacoes
+    titulo: Citações
+    release: R2
+    prerequisitos:
+    - chunking
+    - alucinacao
+    fonte_neutra_extra: true
+- dir: 03-agentes
+  titulo: Agentes
+  escopo: 'Como o modelo passa de responder a agir: chamar ferramentas, decidir passos em loop, coordenar
+    subagentes, padronizar integrações (MCP), usar fluxos fixos e pedir aprovação humana.'
+  cards:
+  - slug: tool-use
+    titulo: Tool use
+    release: R1
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+  - slug: agentes
+    titulo: Agentes
+    release: R1
+    prerequisitos:
+    - tool-use
+    fonte_neutra_extra: false
+  - slug: multi-agente
+    titulo: Multi-agente
+    release: R3
+    prerequisitos:
+    - agentes
+    - janela-de-contexto
+    fonte_neutra_extra: false
+  - slug: mcp
+    titulo: MCP
+    release: R2
+    prerequisitos:
+    - tool-use
+    fonte_neutra_extra: false
+  - slug: workflows
+    titulo: Workflows
+    release: R2
+    prerequisitos:
+    - agentes
+    fonte_neutra_extra: false
+  - slug: human-in-the-loop
+    titulo: Human-in-the-loop
+    release: R3
+    prerequisitos:
+    - workflows
+    fonte_neutra_extra: true
+- dir: 04-evals
+  titulo: Evals
+  escopo: 'Como saber se uma mudança melhorou ou piorou o sistema: conjuntos de teste fixos, avaliação
+    por modelo, métricas de busca, rubricas e execução no CI.'
+  cards:
+  - slug: golden-set
+    titulo: Golden set
+    release: R1
+    prerequisitos: []
+    fonte_neutra_extra: false
+  - slug: llm-as-judge
+    titulo: LLM-as-judge
+    release: R1
+    prerequisitos:
+    - golden-set
+    fonte_neutra_extra: false
+  - slug: evals-no-ci
+    titulo: Evals no CI
+    release: R3
+    prerequisitos:
+    - golden-set
+    - llm-as-judge
+    fonte_neutra_extra: false
+  - slug: metricas-de-retrieval
+    titulo: Métricas de retrieval
+    release: R2
+    prerequisitos:
+    - busca-vetorial
+    - golden-set
+    fonte_neutra_extra: false
+  - slug: rubricas
+    titulo: Rubricas
+    release: R3
+    prerequisitos:
+    - llm-as-judge
+    fonte_neutra_extra: false
+- dir: 05-custo-e-latencia
+  titulo: Custo e latência
+  escopo: 'Como reduzir custo e latência sem perder qualidade: escolha de modelo, streaming, contexto
+    enxuto, cache de prompt e processamento em lote.'
+  cards:
+  - slug: escolha-de-modelo
+    titulo: Escolha de modelo
+    release: R2
+    prerequisitos:
+    - golden-set
+    fonte_neutra_extra: false
+  - slug: streaming
+    titulo: Streaming
+    release: R1
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+  - slug: context-engineering
+    titulo: Context engineering
+    release: R3
+    prerequisitos:
+    - janela-de-contexto
+    - agentes
+    fonte_neutra_extra: false
+  - slug: prompt-caching
+    titulo: Prompt caching
+    release: R2
+    prerequisitos:
+    - janela-de-contexto
+    fonte_neutra_extra: false
+  - slug: batch
+    titulo: Batch
+    release: R3
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: true
+- dir: 06-seguranca
+  titulo: Segurança
+  escopo: 'Como evitar que o sistema seja manipulado ou vaze dados: prompt injection, permissões mínimas
+    em ferramentas, guardrails e dados pessoais.'
+  cards:
+  - slug: prompt-injection
+    titulo: Prompt injection
+    release: R1
+    prerequisitos:
+    - tool-use
+    fonte_neutra_extra: false
+  - slug: permissoes-de-tools
+    titulo: Permissões de tools
+    release: R3
+    prerequisitos:
+    - tool-use
+    - prompt-injection
+    - mcp
+    fonte_neutra_extra: true
+  - slug: guardrails
+    titulo: Guardrails
+    release: R2
+    prerequisitos:
+    - prompt-injection
+    fonte_neutra_extra: false
+  - slug: pii
+    titulo: PII
+    release: R3
+    prerequisitos:
+    - guardrails
+    fonte_neutra_extra: true
+- dir: 07-producao
+  titulo: Produção
+  escopo: 'Como manter o sistema funcionando com usuários reais: observabilidade, retries e fallbacks,
+    limites de taxa e filas para absorver picos.'
+  cards:
+  - slug: observabilidade
+    titulo: Observabilidade
+    release: R1
+    prerequisitos:
+    - tokens
+    fonte_neutra_extra: false
+  - slug: retries-e-fallbacks
+    titulo: Retries e fallbacks
+    release: R2
+    prerequisitos: []
+    fonte_neutra_extra: true
+  - slug: rate-limits
+    titulo: Rate limits
+    release: R3
+    prerequisitos:
+    - retries-e-fallbacks
+    fonte_neutra_extra: true
+  - slug: filas-e-picos
+    titulo: Filas e picos
+    release: R3
+    prerequisitos:
+    - rate-limits
+    fonte_neutra_extra: true
+projetos_futuros:
+- RAG de uma base de conhecimento
+- Servidor MCP para o seu RAG
+- Evals do seu RAG
+- Cortar custo e latência
+- Atacar o próprio agente
+- Colocar o RAG em produção

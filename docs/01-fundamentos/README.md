@@ -1,0 +1,24 @@
+# 01 · Fundamentos
+
+Como o texto vira entrada e saída de um modelo: tokens, janela de contexto, amostragem, prompts, alucinação e embeddings. É a base que explica custo, limites e comportamento de qualquer sistema com LLM.
+
+![Mapa do módulo Fundamentos](diagram.svg)
+
+## Conceitos
+
+<!-- auto:conceitos:start -->
+| Conceito | Release | Estado | Resumo |
+| --- | --- | --- | --- |
+| Tokens | R1 | a fazer | — |
+| Temperatura e top-p | R1 | a fazer | — |
+| Prompting | R2 | a fazer | — |
+| Fine-tuning | R3 | a fazer | — |
+| Janela de contexto | R2 | a fazer | — |
+| Alucinação | R2 | a fazer | — |
+| Structured output | R2 | a fazer | — |
+| Embeddings | R1 | a fazer | — |
+<!-- auto:conceitos:end -->
+
+## Como os conceitos se conectam
+
+_A preencher quando o módulo tiver ao menos dois conceitos escritos._

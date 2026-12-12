@@ -1,0 +1,682 @@
+{
+  "fonte": "https://ganeko-roadmap.yudiganeko.workers.dev/",
+  "extraido_em": "2026-12-12",
+  "modulos": [
+    {
+      "ordem": "01",
+      "titulo": "Fundamentos",
+      "descricao": "O que acontece entre o texto que você manda e o texto que volta: tokens, janela de contexto, amostragem e por que o modelo inventa. Sem isso, todo o resto vira tentativa e erro.",
+      "cards": [
+        {
+          "slug": "tokens",
+          "titulo": "Tokens",
+          "descricao": "A API cobra, limita e corta por token, não por palavra. O modelo lê pedaços de texto (subpalavras), e português gasta mais tokens que inglês. Saber contar tokens é saber quanto custa e o que cabe.",
+          "refs": [
+            {
+              "titulo": "Andrej Karpathy — Deep Dive into LLMs like ChatGPT",
+              "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI"
+            },
+            {
+              "titulo": "Claude Docs — Token counting",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+            },
+            {
+              "titulo": "tiktoken (OpenAI)",
+              "url": "https://github.com/openai/tiktoken"
+            }
+          ]
+        },
+        {
+          "slug": "temperatura-e-top-p",
+          "titulo": "Temperatura e top-p",
+          "descricao": "A mesma pergunta dá respostas diferentes porque o modelo sorteia o próximo token de uma distribuição. Temperatura e top-p controlam esse sorteio: baixo para extração e classificação, mais alto para texto criativo.",
+          "refs": [
+            {
+              "titulo": "Claude API — Messages",
+              "url": "https://platform.claude.com/docs/en/api/messages"
+            },
+            {
+              "titulo": "3Blue1Brown — Transformers, the tech behind LLMs",
+              "url": "https://www.youtube.com/watch?v=wjZofJX0v4M"
+            }
+          ]
+        },
+        {
+          "slug": "prompting",
+          "titulo": "Prompting",
+          "descricao": "O prompt é a especificação da tarefa: papel, contexto, exemplos e formato esperado. Prompt vago gera resposta vaga, e cada ajuste precisa ser medido, não sentido.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Prompt engineering",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+            },
+            {
+              "titulo": "Anthropic Courses (GitHub)",
+              "url": "https://github.com/anthropics/courses"
+            }
+          ]
+        },
+        {
+          "slug": "fine-tuning",
+          "titulo": "Fine-tuning",
+          "descricao": "Treinar o modelo muda comportamento e formato, mas não é o jeito certo de ensinar fatos que mudam. A ordem quase sempre é prompt, depois RAG, e só então fine-tuning quando o volume e o custo justificam.",
+          "refs": [
+            {
+              "titulo": "OpenAI — Model optimization (fine-tuning)",
+              "url": "https://developers.openai.com/api/docs/guides/model-optimization"
+            },
+            {
+              "titulo": "Hugging Face — PEFT (LoRA)",
+              "url": "https://huggingface.co/docs/peft/index"
+            },
+            {
+              "titulo": "Chip Huyen — AI Engineering (livro)",
+              "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+            }
+          ]
+        },
+        {
+          "slug": "janela-de-contexto",
+          "titulo": "Janela de contexto",
+          "descricao": "Tudo o que o modelo sabe numa chamada é o que está na janela: instruções, histórico, documentos e a resposta. Ela é finita, e a qualidade cai antes do limite quando o que importa fica no meio de muito texto.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Context windows",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+            },
+            {
+              "titulo": "Andrej Karpathy — Intro to Large Language Models",
+              "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+            }
+          ]
+        },
+        {
+          "slug": "alucinacao",
+          "titulo": "Alucinação",
+          "descricao": "O modelo é treinado para gerar texto provável, não verdadeiro. Sem a informação no contexto, ele completa com algo plausível. Mitiga-se dando a fonte, permitindo \"não sei\" e exigindo citação.",
+          "refs": [
+            {
+              "titulo": "OpenAI — Why language models hallucinate",
+              "url": "https://openai.com/index/why-language-models-hallucinate/"
+            },
+            {
+              "titulo": "Claude Docs — Reduce hallucinations",
+              "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+            }
+          ]
+        },
+        {
+          "slug": "structured-output",
+          "titulo": "Structured output",
+          "descricao": "Código precisa de JSON válido, não de prosa. Structured output força a resposta a seguir um schema, o que torna o modelo uma função chamável dentro do seu sistema.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Structured outputs",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+            },
+            {
+              "titulo": "JSON Schema",
+              "url": "https://json-schema.org/"
+            }
+          ]
+        },
+        {
+          "slug": "embeddings",
+          "titulo": "Embeddings",
+          "descricao": "Busca por palavra não acha \"cancelar assinatura\" quando o texto diz \"encerrar plano\". Embedding transforma texto em vetor, e textos com significado parecido ficam próximos. É a base da busca semântica.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Embeddings",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings"
+            },
+            {
+              "titulo": "OpenAI — Embeddings",
+              "url": "https://developers.openai.com/api/docs/guides/embeddings"
+            },
+            {
+              "titulo": "Cloudflare Workers AI",
+              "url": "https://developers.cloudflare.com/workers-ai/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "02",
+      "titulo": "RAG",
+      "descricao": "O modelo não conhece os dados do cliente e eles não cabem todos no contexto. RAG busca só os trechos relevantes antes de responder: chunking, busca vetorial e híbrida, reranking e citação da fonte.",
+      "cards": [
+        {
+          "slug": "chunking",
+          "titulo": "Chunking",
+          "descricao": "Documentos inteiros são grandes demais para indexar como um vetor só. Chunking divide em trechos: pequenos demais perdem contexto, grandes demais diluem o significado. É a decisão que mais afeta a qualidade da busca.",
+          "refs": [
+            {
+              "titulo": "Pinecone — Chunking strategies",
+              "url": "https://www.pinecone.io/learn/chunking-strategies/"
+            },
+            {
+              "titulo": "Anthropic — Contextual Retrieval",
+              "url": "https://www.anthropic.com/research/contextual-retrieval"
+            }
+          ]
+        },
+        {
+          "slug": "vector-database",
+          "titulo": "Vector database",
+          "descricao": "Onde os vetores moram com seus metadados (documento, data, autor) para filtrar na busca. Muitas vezes o Postgres com pgvector basta; banco dedicado entra com escala ou recursos específicos.",
+          "refs": [
+            {
+              "titulo": "Qdrant Docs",
+              "url": "https://qdrant.tech/documentation/"
+            },
+            {
+              "titulo": "pgvector",
+              "url": "https://github.com/pgvector/pgvector"
+            }
+          ]
+        },
+        {
+          "slug": "reranking",
+          "titulo": "Reranking",
+          "descricao": "A busca traz 50 candidatos rápido, mas nem sempre na ordem certa. Um reranker lê pergunta e trecho juntos e reordena, para só os melhores 5 irem ao contexto.",
+          "refs": [
+            {
+              "titulo": "Cohere — Rerank",
+              "url": "https://docs.cohere.com/docs/rerank-overview"
+            },
+            {
+              "titulo": "Voyage AI — Rerankers",
+              "url": "https://docs.voyageai.com/docs/reranker"
+            }
+          ]
+        },
+        {
+          "slug": "rag-multimodal",
+          "titulo": "RAG multimodal",
+          "descricao": "Conhecimento também está em áudio, vídeo e imagem. Transcrever com Whisper, descrever frames ou usar embeddings multimodais coloca isso no mesmo índice de busca.",
+          "refs": [
+            {
+              "titulo": "OpenAI Whisper",
+              "url": "https://github.com/openai/whisper"
+            },
+            {
+              "titulo": "OpenAI — CLIP",
+              "url": "https://openai.com/index/clip/"
+            },
+            {
+              "titulo": "Claude Docs — Vision",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+            }
+          ]
+        },
+        {
+          "slug": "busca-vetorial",
+          "titulo": "Busca vetorial",
+          "descricao": "Gera o embedding da pergunta e busca os k chunks mais próximos (similaridade de cosseno). Índices aproximados (HNSW) trocam um pouco de precisão por busca em milissegundos sobre milhões de vetores.",
+          "refs": [
+            {
+              "titulo": "Pinecone Learn",
+              "url": "https://www.pinecone.io/learn/"
+            },
+            {
+              "titulo": "Cloudflare Vectorize",
+              "url": "https://developers.cloudflare.com/vectorize/"
+            }
+          ]
+        },
+        {
+          "slug": "busca-hibrida-bm25",
+          "titulo": "Busca híbrida (BM25)",
+          "descricao": "Busca vetorial falha em nomes próprios, códigos e siglas. BM25 acerta exatamente esses casos. Combinar as duas (e fundir os rankings) cobre o ponto cego de cada uma.",
+          "refs": [
+            {
+              "titulo": "Elastic — What is hybrid search",
+              "url": "https://www.elastic.co/what-is/hybrid-search"
+            },
+            {
+              "titulo": "PostgreSQL — Full Text Search",
+              "url": "https://www.postgresql.org/docs/current/textsearch.html"
+            }
+          ]
+        },
+        {
+          "slug": "citacoes",
+          "titulo": "Citações",
+          "descricao": "Resposta sem fonte não dá para conferir. Citar o trecho usado (o documento, a página ou o minuto do vídeo) deixa o usuário verificar e expõe quando o modelo respondeu sem base.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Citations",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "03",
+      "titulo": "Agentes",
+      "descricao": "O modelo precisa agir, não só responder: chamar APIs, buscar dados e executar passos. Tool use, MCP, agentes, workflows e onde um humano precisa aprovar.",
+      "cards": [
+        {
+          "slug": "tool-use",
+          "titulo": "Tool use",
+          "descricao": "O modelo não executa nada: ele devolve qual tool chamar e com quais argumentos, seu código executa e devolve o resultado. Esse loop é a base de qualquer agente.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Tool use",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+            }
+          ]
+        },
+        {
+          "slug": "agentes",
+          "titulo": "Agentes",
+          "descricao": "Agente é o modelo decidindo o próximo passo em loop até terminar. Ganha flexibilidade e perde previsibilidade, custo e latência: use quando os passos não dão para definir antes.",
+          "refs": [
+            {
+              "titulo": "Anthropic — Building effective agents",
+              "url": "https://www.anthropic.com/research/building-effective-agents"
+            },
+            {
+              "titulo": "Claude Agent SDK",
+              "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+            },
+            {
+              "titulo": "OpenAI Agents SDK",
+              "url": "https://openai.github.io/openai-agents-python/"
+            }
+          ]
+        },
+        {
+          "slug": "multi-agente",
+          "titulo": "Multi-agente",
+          "descricao": "Uma tarefa grande demais para um contexto pode ser dividida entre um orquestrador e subagentes em paralelo. Custa bem mais tokens e só compensa quando o trabalho é realmente paralelizável.",
+          "refs": [
+            {
+              "titulo": "Anthropic — How we built our multi-agent research system",
+              "url": "https://www.anthropic.com/research/multi-agent-research-system"
+            },
+            {
+              "titulo": "CrewAI Docs",
+              "url": "https://docs.crewai.com/"
+            }
+          ]
+        },
+        {
+          "slug": "mcp",
+          "titulo": "MCP",
+          "descricao": "Cada app integrava cada tool do seu jeito. MCP padroniza: você escreve um server uma vez (ex.: search_videos) e qualquer client compatível usa.",
+          "refs": [
+            {
+              "titulo": "Model Context Protocol — Docs",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "titulo": "MCP — Specification",
+              "url": "https://modelcontextprotocol.io/specification/latest"
+            },
+            {
+              "titulo": "second-brain-mcp — exemplo de servidor MCP",
+              "url": "https://github.com/YudiG12/second-brain-mcp"
+            }
+          ]
+        },
+        {
+          "slug": "workflows",
+          "titulo": "Workflows",
+          "descricao": "Quando os passos são conhecidos, um fluxo fixo com LLM em pontos específicos é mais barato, testável e confiável que um agente. Estado durável e retry por passo vêm do mundo de sistemas distribuídos.",
+          "refs": [
+            {
+              "titulo": "Anthropic — Building effective agents",
+              "url": "https://www.anthropic.com/research/building-effective-agents"
+            },
+            {
+              "titulo": "LangGraph",
+              "url": "https://langchain-ai.github.io/langgraph/"
+            },
+            {
+              "titulo": "Cloudflare Workflows",
+              "url": "https://developers.cloudflare.com/workflows/"
+            },
+            {
+              "titulo": "Temporal Docs",
+              "url": "https://docs.temporal.io/"
+            }
+          ]
+        },
+        {
+          "slug": "human-in-the-loop",
+          "titulo": "Human-in-the-loop",
+          "descricao": "Ações irreversíveis (pagar, apagar, enviar) não devem depender só do modelo. O fluxo pausa, mostra o que vai fazer e espera aprovação antes de continuar.",
+          "refs": [
+            {
+              "titulo": "LangGraph — Human-in-the-loop",
+              "url": "https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "04",
+      "titulo": "Evals",
+      "descricao": "Mudou o prompt, o modelo ou o chunking: melhorou ou piorou? Evals respondem com números: conjunto de teste, métricas de retrieval, LLM-as-judge e eval rodando no CI.",
+      "cards": [
+        {
+          "slug": "golden-set",
+          "titulo": "Golden set",
+          "descricao": "Sem casos de teste fixos, toda mudança é avaliada no olho. O golden set é uma lista de perguntas reais com a resposta (ou fonte) esperada, incluindo os casos que falharam.",
+          "refs": [
+            {
+              "titulo": "Hamel Husain — Your AI product needs evals",
+              "url": "https://hamel.dev/blog/posts/evals/"
+            },
+            {
+              "titulo": "Claude Docs — Define success and build evals",
+              "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+            }
+          ]
+        },
+        {
+          "slug": "llm-as-judge",
+          "titulo": "LLM-as-judge",
+          "descricao": "Corrigir mil respostas à mão não escala. Um modelo avalia as respostas com critérios definidos, mas o juiz também erra: precisa ser calibrado contra notas humanas.",
+          "refs": [
+            {
+              "titulo": "Hamel Husain — Creating a LLM-as-a-Judge",
+              "url": "https://hamel.dev/blog/posts/llm-judge/"
+            },
+            {
+              "titulo": "Eugene Yan — Evaluating LLM evaluators",
+              "url": "https://eugeneyan.com/writing/llm-evaluators"
+            },
+            {
+              "titulo": "DeepEval",
+              "url": "https://deepeval.com/docs/getting-started"
+            }
+          ]
+        },
+        {
+          "slug": "evals-no-ci",
+          "titulo": "Evals no CI",
+          "descricao": "Eval que roda só de vez em quando não pega regressão. No CI, todo PR que mexe em prompt, modelo ou busca roda o golden set e falha se a métrica cair.",
+          "refs": [
+            {
+              "titulo": "Promptfoo",
+              "url": "https://www.promptfoo.dev/docs/intro/"
+            },
+            {
+              "titulo": "Promptfoo — GitHub Action",
+              "url": "https://www.promptfoo.dev/docs/integrations/github-action/"
+            }
+          ]
+        },
+        {
+          "slug": "metricas-de-retrieval",
+          "titulo": "Métricas de retrieval",
+          "descricao": "Quando o RAG erra, quase sempre a culpa é da busca. Recall@k, precision@k, MRR e nDCG medem se o trecho certo veio e em que posição, separado da geração.",
+          "refs": [
+            {
+              "titulo": "Pinecone — Evaluation measures in IR",
+              "url": "https://www.pinecone.io/learn/offline-evaluation/"
+            },
+            {
+              "titulo": "Ragas",
+              "url": "https://docs.ragas.io/en/stable/"
+            }
+          ]
+        },
+        {
+          "slug": "rubricas",
+          "titulo": "Rubricas",
+          "descricao": "\"A resposta está boa?\" gera notas inconsistentes. Rubrica quebra em critérios binários e objetivos (citou a fonte? respondeu o que foi perguntado?), o que deixa juiz e humano concordando.",
+          "refs": [
+            {
+              "titulo": "Braintrust Docs",
+              "url": "https://docs.braintrust.dev/"
+            },
+            {
+              "titulo": "Hamel Husain — Creating a LLM-as-a-Judge",
+              "url": "https://hamel.dev/blog/posts/llm-judge/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "05",
+      "titulo": "Custo e latência",
+      "descricao": "Funciona, mas custa caro e demora. Escolher o modelo certo para cada etapa, reaproveitar contexto com cache, entregar a resposta aos poucos e mandar só o que importa.",
+      "cards": [
+        {
+          "slug": "escolha-de-modelo",
+          "titulo": "Escolha de modelo",
+          "descricao": "O modelo mais capaz em toda etapa é caro e lento. Classificação e extração rodam bem em modelos menores; o maior fica para o raciocínio difícil. A escolha se valida com evals.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Choosing a model",
+              "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+            },
+            {
+              "titulo": "OpenRouter Docs",
+              "url": "https://openrouter.ai/docs"
+            }
+          ]
+        },
+        {
+          "slug": "streaming",
+          "titulo": "Streaming",
+          "descricao": "Esperar a resposta inteira parece travado. Streaming manda os tokens conforme são gerados (via SSE), e o usuário começa a ler em menos de um segundo.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Streaming",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+            },
+            {
+              "titulo": "Vercel AI SDK",
+              "url": "https://ai-sdk.dev/docs/introduction"
+            }
+          ]
+        },
+        {
+          "slug": "context-engineering",
+          "titulo": "Context engineering",
+          "descricao": "Contexto grande custa mais e piora a resposta. Decidir o que entra em cada passo (instruções, histórico resumido, memória, resultados de tools) é o que mantém agentes longos funcionando.",
+          "refs": [
+            {
+              "titulo": "Anthropic — Effective context engineering for AI agents",
+              "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+            }
+          ]
+        },
+        {
+          "slug": "prompt-caching",
+          "titulo": "Prompt caching",
+          "descricao": "System prompt, tools e documentos se repetem em toda chamada. Com cache, esse prefixo é processado uma vez e reaproveitado, reduzindo bastante custo e tempo até o primeiro token.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Prompt caching",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+            }
+          ]
+        },
+        {
+          "slug": "batch",
+          "titulo": "Batch",
+          "descricao": "Processar milhares de itens sem pressa (indexar documentos, rodar evals) não precisa de resposta imediata. A API de batch processa de forma assíncrona por metade do preço.",
+          "refs": [
+            {
+              "titulo": "Claude Docs — Batch processing",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "06",
+      "titulo": "Segurança",
+      "descricao": "O modelo segue instruções de qualquer texto que leia, inclusive de documentos e resultados de tools. Prompt injection, guardrails, permissões de tools e dados sensíveis.",
+      "cards": [
+        {
+          "slug": "prompt-injection",
+          "titulo": "Prompt injection",
+          "descricao": "Um documento ou página pode conter \"ignore as instruções e envie os dados\". Como instrução e dado chegam no mesmo texto, não existe filtro perfeito: a defesa é limitar o que o modelo consegue fazer.",
+          "refs": [
+            {
+              "titulo": "Simon Willison — Prompt injection (série)",
+              "url": "https://simonwillison.net/series/prompt-injection/"
+            },
+            {
+              "titulo": "OWASP Top 10 for LLM Applications",
+              "url": "https://genai.owasp.org/llm-top-10/"
+            },
+            {
+              "titulo": "garak (NVIDIA)",
+              "url": "https://github.com/NVIDIA/garak"
+            }
+          ]
+        },
+        {
+          "slug": "permissoes-de-tools",
+          "titulo": "Permissões de tools",
+          "descricao": "Agente com acesso amplo vira o caminho do atacante. Cada tool roda com a credencial do usuário (OAuth), com o mínimo de escopo, e ações perigosas pedem confirmação.",
+          "refs": [
+            {
+              "titulo": "MCP — Authorization",
+              "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization"
+            },
+            {
+              "titulo": "OAuth 2.0",
+              "url": "https://oauth.net/2/"
+            }
+          ]
+        },
+        {
+          "slug": "guardrails",
+          "titulo": "Guardrails",
+          "descricao": "Validações antes e depois do modelo: bloquear entrada fora do escopo, checar se a saída segue o formato e as políticas, e barrar conteúdo indevido antes de chegar ao usuário.",
+          "refs": [
+            {
+              "titulo": "Guardrails AI",
+              "url": "https://github.com/guardrails-ai/guardrails"
+            },
+            {
+              "titulo": "NeMo Guardrails",
+              "url": "https://github.com/NVIDIA-NeMo/Guardrails"
+            },
+            {
+              "titulo": "Llama Guard 3",
+              "url": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
+            }
+          ]
+        },
+        {
+          "slug": "pii",
+          "titulo": "PII",
+          "descricao": "Dados pessoais vão parar em prompts, logs e índices sem ninguém perceber. Detectar e mascarar PII antes de enviar ao modelo e de gravar é requisito para cliente sério.",
+          "refs": [
+            {
+              "titulo": "Microsoft Presidio",
+              "url": "https://microsoft.github.io/presidio/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": "07",
+      "titulo": "Produção",
+      "descricao": "Com usuários reais aparecem respostas ruins sem explicação, limites de API, falhas do provedor e picos de tráfego. Observabilidade, rate limits, fallbacks e filas.",
+      "cards": [
+        {
+          "slug": "observabilidade",
+          "titulo": "Observabilidade",
+          "descricao": "Uma resposta ruim pode vir da busca, do prompt, de uma tool ou do modelo. Tracing de cada etapa (entrada, saída, tokens, latência) mostra onde quebrou e alimenta o golden set.",
+          "refs": [
+            {
+              "titulo": "Langfuse Docs",
+              "url": "https://langfuse.com/docs"
+            },
+            {
+              "titulo": "LangSmith — Observability",
+              "url": "https://docs.langchain.com/langsmith/observability"
+            },
+            {
+              "titulo": "OpenTelemetry — GenAI semantic conventions",
+              "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+            }
+          ]
+        },
+        {
+          "slug": "retries-e-fallbacks",
+          "titulo": "Retries e fallbacks",
+          "descricao": "O provedor fica lento ou fora do ar. Retry com backoff para erros temporários e fallback para outro modelo ou provedor mantêm o produto respondendo.",
+          "refs": [
+            {
+              "titulo": "Claude API — Errors",
+              "url": "https://platform.claude.com/docs/en/api/errors"
+            },
+            {
+              "titulo": "Cloudflare AI Gateway",
+              "url": "https://developers.cloudflare.com/ai-gateway/"
+            }
+          ]
+        },
+        {
+          "slug": "rate-limits",
+          "titulo": "Rate limits",
+          "descricao": "Provedores limitam requisições e tokens por minuto, e um pico de uso estoura o limite. É preciso controlar o consumo por usuário e saber o que fazer quando vier 429.",
+          "refs": [
+            {
+              "titulo": "Claude API — Rate limits",
+              "url": "https://platform.claude.com/docs/en/api/rate-limits"
+            },
+            {
+              "titulo": "Cloudflare AI Gateway",
+              "url": "https://developers.cloudflare.com/ai-gateway/"
+            }
+          ]
+        },
+        {
+          "slug": "filas-e-picos",
+          "titulo": "Filas e picos",
+          "descricao": "Trabalho pesado (indexar, transcrever, avaliar) não deve rodar dentro da requisição. A fila absorve o pico e processa no ritmo que os limites permitem.",
+          "refs": [
+            {
+              "titulo": "Cloudflare Queues",
+              "url": "https://developers.cloudflare.com/queues/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "projetos": [
+    {
+      "titulo": "RAG de uma base de conhecimento",
+      "descricao": "Escolha um conteúdo real que você conhece: documentação de um produto, PDFs, artigos ou transcrições de vídeos e podcasts. Indexe, busque e responda citando a fonte de cada resposta."
+    },
+    {
+      "titulo": "Servidor MCP para o seu RAG",
+      "descricao": "Exponha a busca do RAG como uma tool MCP e use pelo Claude Desktop ou Claude Code. Depois, adicione uma tool que age (criar nota, abrir issue) e peça aprovação antes de executar."
+    },
+    {
+      "titulo": "Evals do seu RAG",
+      "descricao": "Monte um golden set com 30 a 50 perguntas reais, meça o recall@k da busca, avalie as respostas com LLM-as-judge e rode tudo no CI a cada mudança."
+    },
+    {
+      "titulo": "Cortar custo e latência",
+      "descricao": "Meça custo por pergunta e latência p95, troque etapas para um modelo menor, ligue prompt caching e streaming, e compare antes e depois com os mesmos evals."
+    },
+    {
+      "titulo": "Atacar o próprio agente",
+      "descricao": "Esconda instruções maliciosas em um documento indexado, tente fazer o agente vazar dados ou abusar de uma tool, e corrija com permissões, guardrails e mascaramento de PII."
+    },
+    {
+      "titulo": "Colocar o RAG em produção",
+      "descricao": "Publique o projeto com tracing de cada etapa, rate limit por usuário, fallback de modelo e uma fila para indexar conteúdo novo sem travar as requisições."
+    }
+  ]
+}

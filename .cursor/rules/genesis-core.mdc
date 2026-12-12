@@ -1,0 +1,49 @@
+---
+description: Regras globais do projeto Genesis (documentação de Engenharia de IA Aplicada). Idioma, didática, estrutura, comandos e limites de escopo.
+alwaysApply: true
+---
+
+# Genesis — regras centrais
+
+O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. Cada card do roadmap em `scripts/data/roadmap.yaml` (39 cards, 7 módulos; origem: https://ganeko-roadmap.yudiganeko.workers.dev/) vira um doc em `docs/<módulo>/<card>/`.
+
+## Idioma e tom
+
+- Escreva em **pt-BR**. Termos técnicos ficam em inglês quando esse é o nome usado na área (token, embedding, prompt), explicados na primeira aparição.
+- Tom direto, didático e sem exagero. Sem promessas vagas, sem adjetivos de marketing.
+- As regras de Ruby/Rails do usuário **não se aplicam** a este repositório (é só documentação, Python e Node de apoio).
+
+## Princípios (obrigatórios)
+
+1. **Prática antes da teoria:** comece por um problema real de engenharia, com exemplo concreto (números, código ou pseudocódigo curto), mostre o conceito resolvendo-o e só então formalize.
+2. **Zero jargão solto:** todo termo técnico, sigla ou conceito novo é explicado na primeira aparição, em **negrito**, na mesma frase. Negrito é reservado a termos novos; para ênfase use *itálico*.
+3. **Todo fato tem fonte:** afirmações factuais usam nota `[^n]` registrada em `sources.yaml`. Sem fonte lida e conferida nesta sessão, a afirmação não entra. Veja `sources-auditaveis.mdc`.
+4. **Um diagrama por conceito**, gerado por spec (`create-excalidraw-diagram`), sem omitir etapas críticas.
+5. **Uma tarefa por vez:** trabalhe em um único card até ele ser verificado; não avance para o próximo sem pedido explícito.
+
+## Estrutura e fontes de verdade
+
+- `scripts/data/roadmap.yaml`: cards, módulos, releases e pré-requisitos (fonte de verdade do escopo).
+- `docs/<módulo>/<card>/README.md` (front matter e texto), `sources.yaml`, `diagram.spec.yaml`: escritos à mão.
+- **Gerados, nunca edite à mão:** `GLOSSARY.md`, `diagram.excalidraw`, `diagram.svg`, `docs/<módulo>/diagram.*`, o bloco `<!-- auto:... -->` do README de módulo e a tabela de estado do `ROADMAP.md`. Para mudar, edite a fonte e rode `make build`.
+- PNGs de revisão visual ficam em `.cache/` (ignorado pelo git).
+
+## Comandos
+
+- `make setup` instala dependências (uv e npm).
+- `make build` gera tudo; `make check` = testes + ruff + mypy + `build --check` + lint (deve passar antes de concluir qualquer tarefa).
+- Código Python segue ruff (aspas simples, linha de até 120) e é tipado; `make format` aplica a formatação.
+- `make lint-online` confere links e trechos citados (obrigatório antes de marcar `fontes_ok` ou `verificado`).
+- `make seeds` reaudita as fontes-semente do site.
+
+## Fluxo por card
+
+Skills nesta ordem: `create-concept-doc` → `create-excalidraw-diagram` → `update-module-overview` → `verify-concept`. Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`; nunca pule etapas.
+
+## Limites
+
+Hooks em `.cursor/hooks/` aplicam estes limites: edição de arquivos gerados é bloqueada, e operações de histórico do git pedem aprovação. Após editar um doc, o hook devolve os erros do lint daquele doc; após editar Python, o ruff formata o arquivo.
+
+- Não faça commit, push nem altere o git sem pedido explícito do usuário.
+- Não modifique arquivos fora do escopo do card em andamento (exceto os gerados por `make build`).
+- Não copie texto longo de fontes: no máximo cerca de 25 palavras literais por trecho, o resto é paráfrase.

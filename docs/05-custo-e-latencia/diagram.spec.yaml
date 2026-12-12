@@ -1,0 +1,19 @@
+titulo: Custo e latência
+colunas: 4
+nos:
+- id: escolha-de-modelo
+  rotulo: Escolha de modelo
+  tipo: pendente
+- id: streaming
+  rotulo: Streaming
+  tipo: pendente
+- id: context-engineering
+  rotulo: Context engineering
+  tipo: pendente
+- id: prompt-caching
+  rotulo: Prompt caching
+  tipo: pendente
+- id: batch
+  rotulo: Batch
+  tipo: pendente
+arestas: []

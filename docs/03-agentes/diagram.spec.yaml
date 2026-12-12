@@ -1,0 +1,22 @@
+titulo: Agentes
+colunas: 4
+nos:
+- id: tool-use
+  rotulo: Tool use
+  tipo: pendente
+- id: agentes
+  rotulo: Agentes
+  tipo: pendente
+- id: multi-agente
+  rotulo: Multi-agente
+  tipo: pendente
+- id: mcp
+  rotulo: MCP
+  tipo: pendente
+- id: workflows
+  rotulo: Workflows
+  tipo: pendente
+- id: human-in-the-loop
+  rotulo: Human-in-the-loop
+  tipo: pendente
+arestas: []

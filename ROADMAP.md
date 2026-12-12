@@ -1,0 +1,78 @@
+# Roadmap do Genesis
+
+Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/) vira um documento em `docs/<módulo>/<card>/`. O roadmap do site define o escopo (7 módulos, 39 cards); as referências dele são apenas sementes de pesquisa, e cada doc cita as fontes que de fato leu.
+
+## Estado dos cards
+
+A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
+
+<!-- auto:estado:start -->
+Progresso: **0/39** cards verificados.
+
+| Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01-fundamentos | Tokens | R1 | — | a fazer | 2/3 ok (1 video) | — |
+| 01-fundamentos | Temperatura e top-p | R1 | tokens | a fazer | 1/2 ok (1 video) | sim |
+| 01-fundamentos | Prompting | R2 | tokens | a fazer | 2/2 ok | — |
+| 01-fundamentos | Fine-tuning | R3 | prompting | a fazer | 2/3 ok (1 paga_login) | — |
+| 01-fundamentos | Janela de contexto | R2 | tokens | a fazer | 1/2 ok (1 video) | — |
+| 01-fundamentos | Alucinação | R2 | janela-de-contexto, temperatura-e-top-p | a fazer | 2/2 ok | — |
+| 01-fundamentos | Structured output | R2 | prompting | a fazer | 2/2 ok | — |
+| 01-fundamentos | Embeddings | R1 | tokens | a fazer | 3/3 ok | — |
+| 02-rag | Chunking | R1 | embeddings | a fazer | 2/2 ok | — |
+| 02-rag | Vector database | R2 | busca-vetorial, chunking | a fazer | 2/2 ok | — |
+| 02-rag | Reranking | R2 | busca-vetorial | a fazer | 2/2 ok | — |
+| 02-rag | RAG multimodal | R3 | embeddings, chunking | a fazer | 3/3 ok | sim |
+| 02-rag | Busca vetorial | R1 | embeddings | a fazer | 2/2 ok | — |
+| 02-rag | Busca híbrida (BM25) | R2 | busca-vetorial | a fazer | 2/2 ok | — |
+| 02-rag | Citações | R2 | chunking, alucinacao | a fazer | 1/1 ok | sim |
+| 03-agentes | Tool use | R1 | tokens | a fazer | 1/1 ok | — |
+| 03-agentes | Agentes | R1 | tool-use | a fazer | 3/3 ok | — |
+| 03-agentes | Multi-agente | R3 | agentes, janela-de-contexto | a fazer | 2/2 ok | — |
+| 03-agentes | MCP | R2 | tool-use | a fazer | 1/3 ok (2 redirect) | — |
+| 03-agentes | Workflows | R2 | agentes | a fazer | 4/4 ok | — |
+| 03-agentes | Human-in-the-loop | R3 | workflows | a fazer | 1/1 ok | sim |
+| 04-evals | Golden set | R1 | — | a fazer | 2/2 ok | — |
+| 04-evals | LLM-as-judge | R1 | golden-set | a fazer | 3/3 ok | — |
+| 04-evals | Evals no CI | R3 | golden-set, llm-as-judge | a fazer | 2/2 ok | — |
+| 04-evals | Métricas de retrieval | R2 | busca-vetorial, golden-set | a fazer | 2/2 ok | — |
+| 04-evals | Rubricas | R3 | llm-as-judge | a fazer | 2/2 ok | — |
+| 05-custo-e-latencia | Escolha de modelo | R2 | golden-set | a fazer | 1/2 ok (1 redirect) | — |
+| 05-custo-e-latencia | Streaming | R1 | tokens | a fazer | 2/2 ok | — |
+| 05-custo-e-latencia | Context engineering | R3 | janela-de-contexto, agentes | a fazer | 1/1 ok | — |
+| 05-custo-e-latencia | Prompt caching | R2 | janela-de-contexto | a fazer | 1/1 ok | — |
+| 05-custo-e-latencia | Batch | R3 | tokens | a fazer | 1/1 ok | sim |
+| 06-seguranca | Prompt injection | R1 | tool-use | a fazer | 3/3 ok | — |
+| 06-seguranca | Permissões de tools | R3 | tool-use, prompt-injection, mcp | a fazer | 1/2 ok (1 redirect) | sim |
+| 06-seguranca | Guardrails | R2 | prompt-injection | a fazer | 3/3 ok | — |
+| 06-seguranca | PII | R3 | guardrails | a fazer | 1/1 ok | sim |
+| 07-producao | Observabilidade | R1 | tokens | a fazer | 2/3 ok (1 quebrada) | — |
+| 07-producao | Retries e fallbacks | R2 | — | a fazer | 2/2 ok | sim |
+| 07-producao | Rate limits | R3 | retries-e-fallbacks | a fazer | 2/2 ok | sim |
+| 07-producao | Filas e picos | R3 | rate-limits | a fazer | 1/1 ok | sim |
+<!-- auto:estado:end -->
+
+Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verificado. Um card só é `verificado` depois de `make check`, `make lint-online`, quiz sem erros e aprovação do autor.
+
+## Releases (ordem de prioridade)
+
+- **R1 Fundação e Piloto:** 12 cards; o primeiro é `tokens` (piloto do fluxo).
+- **R2 Core:** 15 cards.
+- **R3 Confiabilidade e Escala:** 12 cards.
+
+A ordem de execução respeita os pré-requisitos da tabela: um card só é escrito depois que os seus pré-requisitos existem.
+
+## Fontes-semente
+
+`make seeds` verifica as referências do site e grava `scripts/data/seeds-health.json`. Classes: `ok`, `redirect` (usar a URL final), `bloqueada`, `video` (só complementa, exige corroboração textual), `paga_login` e `quebrada`. A coluna "Fonte neutra extra" marca os cards que hoje só têm fontes de um fornecedor, um vídeo ou uma ferramenta e que precisam de ao menos uma fonte neutra (paper, especificação ou livro).
+
+## Projetos práticos (futuro)
+
+Fora do escopo atual. Previstos no roadmap do site:
+
+- RAG de uma base de conhecimento
+- Servidor MCP para o seu RAG
+- Evals do seu RAG
+- Cortar custo e latência
+- Atacar o próprio agente
+- Colocar o RAG em produção

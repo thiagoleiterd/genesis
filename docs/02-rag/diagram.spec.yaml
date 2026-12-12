@@ -1,0 +1,25 @@
+titulo: RAG
+colunas: 4
+nos:
+- id: chunking
+  rotulo: Chunking
+  tipo: pendente
+- id: vector-database
+  rotulo: Vector database
+  tipo: pendente
+- id: reranking
+  rotulo: Reranking
+  tipo: pendente
+- id: rag-multimodal
+  rotulo: RAG multimodal
+  tipo: pendente
+- id: busca-vetorial
+  rotulo: Busca vetorial
+  tipo: pendente
+- id: busca-hibrida-bm25
+  rotulo: Busca híbrida (BM25)
+  tipo: pendente
+- id: citacoes
+  rotulo: Citações
+  tipo: pendente
+arestas: []

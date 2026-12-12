@@ -1,0 +1,28 @@
+# Python (uv)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node (render dos diagramas)
+node_modules/
+npm-debug.log*
+
+# PNGs de revisão visual e artefatos temporários (o SVG é o artefato versionado)
+.cache/
+
+# Segredos locais
+.env
+.env.*
+!.env.example
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

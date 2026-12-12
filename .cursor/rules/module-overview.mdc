@@ -1,0 +1,36 @@
+---
+description: README e diagrama de módulo (docs/<módulo>/), gerados a partir dos docs de conceito.
+globs: docs/*/README.md,docs/*/diagram.*
+alwaysApply: false
+---
+
+# README e diagrama de módulo
+
+Cada pasta `docs/<módulo>/` tem um README com o resumo do módulo e um diagrama condensado com todo o contexto. Eles são atualizados a cada doc novo, por `make build`.
+
+## O que é gerado (não edite)
+
+- `docs/<módulo>/diagram.spec.yaml`, `diagram.excalidraw`, `diagram.svg`.
+- O bloco entre `<!-- auto:conceitos:start -->` e `<!-- auto:conceitos:end -->` do README: tabela com todos os cards do módulo, release, estado e `resumo_modulo`.
+
+## O que é escrito à mão
+
+- Título e escopo do módulo (vêm de `scripts/data/roadmap.yaml`).
+- A seção **Como os conceitos se conectam**, revisada a cada doc novo (skill `update-module-overview`).
+
+## Como o diagrama é montado
+
+- Um nó por card, na ordem do roadmap. Cards sem doc (ou em `todo`) aparecem como "a fazer" (cinza tracejado).
+- Rótulo e tipo do nó vêm do bloco `modulo:` do `diagram.spec.yaml` de cada conceito:
+
+```yaml
+modulo:
+  rotulo: Tokens              # rótulo curto
+  tipo: processamento         # entrada | processamento | decisao | saida | risco
+  alimenta: [janela-de-contexto, embeddings]   # slugs do MESMO módulo que dependem deste
+```
+
+- As setas vêm de `alimenta`. Relações com cards de outros módulos são descritas no texto, não no diagrama.
+- Prefira declarar relações entre cards vizinhos na ordem do roadmap; o gerador roteia as demais pelos corredores, mas diagramas ficam mais claros com poucas setas longas.
+
+Depois de editar qualquer doc de conceito, rode `make build`; `make build-check` falha se o módulo estiver defasado.

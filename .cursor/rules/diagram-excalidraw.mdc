@@ -1,0 +1,50 @@
+---
+description: Padrões para diagramas Excalidraw gerados por spec (diagram.spec.yaml), paleta, layout e revisão visual.
+globs: **/diagram.spec.yaml,**/*.excalidraw
+alwaysApply: false
+---
+
+# Diagramas Excalidraw
+
+Nunca escreva `.excalidraw` à mão. Escreva `diagram.spec.yaml`; `make build` gera `diagram.excalidraw` (válido e determinístico) e `diagram.svg`.
+
+## Spec
+
+```yaml
+titulo: Tokens
+colunas: 4                       # layout automático em grade (padrão 4); use linha/coluna para posicionar
+nos:
+  - {id: texto, rotulo: Texto, tipo: entrada}
+  - {id: tokenizador, rotulo: Tokenizador, tipo: processamento}
+  - {id: contagem, rotulo: "Contagem de tokens", tipo: saida, linha: 1, coluna: 3}   # linha/coluna opcionais
+arestas:
+  - {de: texto, para: tokenizador, rotulo: "divide em"}   # rotulo opcional; use aspas se tiver ?, : ou #
+modulo:                           # usado só pelo diagrama do módulo (veja module-overview.mdc)
+  rotulo: Tokens
+  tipo: processamento
+  alimenta: [janela-de-contexto]
+```
+
+## Paleta (significado fixo)
+
+| tipo | cor | uso |
+| --- | --- | --- |
+| `entrada` | azul | dados ou ator de entrada |
+| `processamento` | verde | etapa que transforma |
+| `decisao` | amarelo | escolha, limite, condição |
+| `saida` | violeta | resultado entregue |
+| `risco` | vermelho | falha, custo, ponto de perigo |
+| `pendente` | cinza tracejado | card ainda não escrito (só no módulo) |
+
+## Regras
+
+- No máximo 12 nós por diagrama; acima disso, divida o conceito.
+- Todo item de `etapas_criticas` do README aparece como rótulo de nó (o lint confere, ignorando acento e caixa).
+- Rótulos curtos (até cerca de 3 palavras); detalhes vão no texto do doc.
+- Layout: coloque nós ligados em células adjacentes (mesma linha ou coluna). Setas entre células não adjacentes são roteadas pelos corredores, mas são mais difíceis de ler.
+- Fluxo principal da esquerda para a direita; desvio, risco ou alternativa na linha de baixo.
+- Sem sobreposição de setas e textos: abra o PNG e confira antes de aprovar.
+
+## Revisão visual (obrigatória)
+
+`make build` salva o PNG em `.cache/<caminho com __>.png` (ex.: `.cache/docs__01-fundamentos__tokens__diagram.png`). Abra-o com a ferramenta de leitura de imagens e confira legibilidade, cruzamentos, setas com ponta visível e rótulos cortados. Ajuste a spec e rode `make build` de novo.

@@ -1,0 +1,54 @@
+---
+description: Política de fontes confiáveis e auditáveis e formato do sources.yaml de cada doc.
+globs: docs/**/sources.yaml,docs/**/README.md
+alwaysApply: false
+---
+
+# Fontes auditáveis
+
+Toda afirmação factual relevante precisa apontar para uma fonte que o agente **leu nesta sessão** (WebFetch ou leitura de arquivo). Nunca use conhecimento "de cabeça".
+
+## Níveis
+
+- **Nível 1:** documentação oficial, especificações, papers, livros (com capítulo ou página).
+- **Nível 2:** posts de praticantes de referência (por exemplo Hamel Husain, Eugene Yan, Simon Willison, Karpathy).
+
+## Regras
+
+- Mínimo de 2 fontes por doc, com ao menos 1 de Nível 1.
+- Se todas as fontes do card forem de um único fornecedor (ou só vídeo ou uma ferramenta), inclua ao menos 1 fonte neutra (paper, especificação, livro, padrão aberto) e marque no texto o que é comportamento específico de fornecedor. Cards marcados em `fonte_neutra_extra` no `roadmap.yaml` exigem isso.
+- **Números, limites, preços e nomes de API:** sempre com fonte e data de acesso, e marcados como sujeitos a mudança.
+- **Vídeo** só complementa: cite com timestamp (`localizador: "12:30"`), declare `tipo: video` na fonte e corrobore com fonte textual.
+- **Livros:** cite por capítulo ou página, sem reproduzir trechos longos.
+- Trecho literal: até cerca de 25 palavras (o lint falha acima de 30). O resto é paráfrase.
+- Link redirecionado: registre a URL final. Link bloqueado (403) ou pago: registre, avise o usuário e prefira uma alternativa oficial.
+- As fontes-semente do site estão em `scripts/data/roadmap-seeds.json` e a saúde delas em `scripts/data/seeds-health.json`. Elas são ponto de partida; o site do roadmap em si não é fonte técnica.
+
+## `sources.yaml` (ao lado do README do doc)
+
+```yaml
+fontes:
+  - id: claude-token-counting          # id curto e único
+    titulo: Token counting
+    autor: Anthropic                   # autor ou organização
+    url: https://platform.claude.com/docs/en/build-with-claude/token-counting
+    nivel: 1                           # 1 ou 2
+    tipo: doc                          # doc | paper | livro | post | video
+    acessado_em: 2026-12-12
+    sustenta: "Como contar tokens antes de enviar a requisição."
+afirmacoes:
+  - id: 1                              # corresponde a [^1] no README
+    fonte: claude-token-counting
+    localizador: "seção 'How to count message tokens'"   # seção, âncora, página, capítulo ou timestamp
+    tipo: parafrase                    # parafrase | citacao
+    trecho: "até ~25 palavras literais da fonte que sustentam a afirmação"
+    verificado_em: 2026-12-12
+```
+
+## Verificação
+
+1. `make lint`: consistência entre `[^n]` do texto e `sources.yaml`.
+2. `make lint-online`: URLs respondem e o `trecho` aparece na página (páginas dinâmicas ou bloqueadas viram aviso; confira manualmente).
+3. `verify-concept`: o agente relê as fontes de todas as afirmações numéricas e de pelo menos 3 afirmações centrais.
+
+Se uma afirmação não encontra suporte na fonte, corrija o texto ou remova-a; nunca ajuste o `trecho` para "caber".

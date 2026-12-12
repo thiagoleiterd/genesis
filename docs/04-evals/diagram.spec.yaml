@@ -1,0 +1,19 @@
+titulo: Evals
+colunas: 4
+nos:
+- id: golden-set
+  rotulo: Golden set
+  tipo: pendente
+- id: llm-as-judge
+  rotulo: LLM-as-judge
+  tipo: pendente
+- id: evals-no-ci
+  rotulo: Evals no CI
+  tipo: pendente
+- id: metricas-de-retrieval
+  rotulo: Métricas de retrieval
+  tipo: pendente
+- id: rubricas
+  rotulo: Rubricas
+  tipo: pendente
+arestas: []

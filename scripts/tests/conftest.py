@@ -32,10 +32,7 @@ ROADMAP = {
 }
 
 DOC = """---
-slug: alfa
 status: fontes_ok
-termos_novos:
-  Token: "Pedaço de texto que o modelo lê."
 etapas_criticas: [texto, contagem]
 resumo_modulo: "Resumo curto."
 revisar_em: 2999-01-01

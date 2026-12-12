@@ -114,6 +114,29 @@ def load_concepts(root: Path, roadmap: Roadmap) -> dict[str, ConceptDoc]:
     return found
 
 
+TERMS_SECTION = re.compile(r'^## Termos Novos[ \t]*\n(.*?)(?=^## |\Z)', re.S | re.M)
+TERM_ITEM = re.compile(r'^- \*\*([^*\n]+)\*\* — (\S.*)$')
+
+
+def parse_terms(body: str) -> tuple[dict[str, str], list[str]]:
+    """Termos definidos na seção "Termos Novos" (`- **Termo** — definição.`) e as linhas fora do formato."""
+    match = TERMS_SECTION.search(body)
+    terms: dict[str, str] = {}
+    invalid: list[str] = []
+    if match is None:
+        return terms, invalid
+    for raw in match.group(1).splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        item = TERM_ITEM.match(line)
+        if item is None:
+            invalid.append(line)
+        else:
+            terms[item.group(1).strip()] = item.group(2).strip()
+    return terms, invalid
+
+
 def replace_block(text: str, name: str, content: str) -> str:
     """Substitui o conteúdo entre <!-- auto:NAME:start --> e <!-- auto:NAME:end -->."""
     start, end = f'<!-- auto:{name}:start -->', f'<!-- auto:{name}:end -->'

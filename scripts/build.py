@@ -31,6 +31,7 @@ from common import (
     fold,
     load_concepts,
     load_roadmap,
+    parse_terms,
     replace_block,
 )
 from excalidraw_gen import SpecError, build_module_scene, build_scene, dumps_scene
@@ -50,15 +51,13 @@ def glossary_entries(root: Path, concepts: dict[str, ConceptDoc]) -> list[tuple[
     entries = []
     for slug in sorted(concepts):
         doc = concepts[slug]
-        terms = doc.meta.get('termos_novos') or {}
-        if not isinstance(terms, dict):
-            raise BuildError(f'{slug}: termos_novos deve ser um mapa termo -> definição')
+        terms, _ = parse_terms(doc.body)
         for term, definition in terms.items():
             key = fold(term)
             if key in seen:
                 raise BuildError(f"termo '{term}' definido em '{seen[key]}' e em '{slug}'")
             seen[key] = slug
-            entries.append((term, str(definition).strip(), doc))
+            entries.append((term, definition[:1].upper() + definition[1:], doc))
     return sorted(entries, key=lambda item: fold(item[0]))
 
 
@@ -67,7 +66,7 @@ def render_glossary(root: Path, concepts: dict[str, ConceptDoc]) -> str:
     lines = [
         '# Glossário',
         '',
-        '> Arquivo gerado por `make build` a partir do campo `termos_novos` de cada doc. Não edite à mão.',
+        '> Arquivo gerado por `make build` a partir da seção Termos Novos de cada doc. Não edite à mão.',
         '',
     ]
     if not entries:

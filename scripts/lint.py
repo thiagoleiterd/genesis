@@ -21,7 +21,7 @@ from typing import Any
 import yaml
 
 from build import svg_is_current
-from common import ROOT, STATUS_ORDER, ConceptDoc, Roadmap, fold, load_concepts, load_roadmap
+from common import ROOT, STATUS_ORDER, ConceptDoc, Roadmap, fold, load_concepts, load_roadmap, parse_terms
 
 SECTIONS = [
     'Definição',
@@ -32,7 +32,7 @@ SECTIONS = [
     'Termos Novos',
     'Referências',
 ]
-REQUIRED_META = ['slug', 'status', 'termos_novos', 'etapas_criticas', 'resumo_modulo', 'revisar_em', 'verificacao']
+REQUIRED_META = ['status', 'etapas_criticas', 'resumo_modulo', 'revisar_em', 'verificacao']
 MAX_QUOTE_WORDS = 30
 CITATION = re.compile(r'\[\[(\d+)\]\]\((https?://[^)\s]+)\)')
 FOOTNOTE = re.compile(r'\[\^[^\]\s]+\]')
@@ -320,20 +320,14 @@ def lint_concept(
     if rank(status) < 0:
         report.error(where, f'status inválido: {status!r} (use {STATUS_ORDER})')
         return
-    if meta.get('slug') != doc.slug:
-        report.error(where, f'slug do front matter ({meta.get("slug")!r}) difere da pasta ({doc.slug!r})')
     if rank(status) == 0:
         return
     for key in REQUIRED_META:
         if key not in meta:
             report.error(where, f'front matter sem "{key}"')
-    terms = meta.get('termos_novos') or {}
-    if not isinstance(terms, dict):
-        report.error(where, 'termos_novos deve ser um mapa termo -> definição')
-        terms = {}
-    for term, definition in terms.items():
-        if not str(definition).strip():
-            report.error(where, f'termo "{term}" sem definição')
+    terms, invalid = parse_terms(body)
+    for line in invalid:
+        report.error(where, f'item de Termos Novos fora do formato "- **Termo** — definição.": "{line[:50]}"')
     if not isinstance(meta.get('etapas_criticas') or [], list) or not meta.get('etapas_criticas'):
         report.error(where, 'etapas_criticas deve ser uma lista não vazia')
     review = as_date(meta.get('revisar_em'))
@@ -356,14 +350,10 @@ def lint_concept(
         term_keys = {fold(t) for t in terms}
         for item in sorted(bold - term_keys):
             report.error(
-                where, f'"{item}" está em negrito mas não está em termos_novos (negrito é só para termos novos)'
+                where, f'"{item}" está em negrito mas não está em Termos Novos (negrito é só para termos novos)'
             )
         for item in sorted(term_keys - bold):
             report.error(where, f'termo "{item}" nunca é introduzido em negrito nas seções 1 a 5')
-        glossary_section = fold(sections[names[5]])
-        for item in sorted(term_keys):
-            if item not in glossary_section:
-                report.error(where, f'termo "{item}" ausente da seção Termos Novos')
         if rank(status) >= 3 and (
             '](diagram.svg)' not in sections[names[3]] or 'diagram.excalidraw' not in sections[names[3]]
         ):

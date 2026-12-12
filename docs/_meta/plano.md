@@ -23,7 +23,7 @@ Releases são ordem de prioridade: R1 Fundação e Piloto (12 cards, começa por
 ```text
 docs/<módulo>/README.md                 # resumo do módulo (tabela gerada + parágrafo de conexão)
 docs/<módulo>/diagram.{spec.yaml,excalidraw,svg}   # agrupamento dos diagramas dos conceitos (gerado)
-docs/<módulo>/<card>/README.md          # doc do conceito (front matter + 6 seções)
+docs/<módulo>/<card>/README.md          # doc do conceito (front matter enxuto + 7 seções)
 docs/<módulo>/<card>/sources.yaml       # fontes e registro de afirmações
 docs/<módulo>/<card>/diagram.*          # spec (à mão) + excalidraw/svg (gerados)
 scripts/                                # lint, build, gerador e renderizador de diagramas, testes

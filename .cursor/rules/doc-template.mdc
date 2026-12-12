@@ -12,10 +12,7 @@ Aplica-se a `docs/<módulo>/<card>/README.md`. O `README.md` do módulo (`docs/<
 
 ```yaml
 ---
-slug: tokens                 # igual ao nome da pasta e ao slug em scripts/data/roadmap.yaml
 status: rascunho             # todo | rascunho | fontes_ok | diagrama_ok | verificado
-termos_novos:                # termo -> definição de 1 linha (alimenta o GLOSSARY.md)
-  Token: "Pedaço de texto que o modelo lê e a API cobra."
 etapas_criticas: [texto, tokenizador, tokens]   # cada uma deve ser rótulo de nó no diagrama
 resumo_modulo: "1 a 2 frases usadas na tabela do README do módulo."
 revisar_em: 2027-06-12       # data de acesso das fontes + 180 dias
@@ -23,7 +20,7 @@ verificacao: null            # preenchido pela skill verify-concept: {quiz: "3/3
 ---
 ```
 
-Release e pré-requisitos vivem em `scripts/data/roadmap.yaml`; não os repita no front matter.
+O slug é o nome da pasta, e release e pré-requisitos vivem em `scripts/data/roadmap.yaml`; não os repita no front matter. Os termos novos não ficam no front matter: o glossário é gerado da seção Termos Novos.
 
 ## Seções (exatamente estas, nível `##`, nesta ordem)
 
@@ -32,7 +29,7 @@ Release e pré-requisitos vivem em `scripts/data/roadmap.yaml`; não os repita n
 3. **Como Funciona na Prática:** a explicação do mecanismo, escrita como narrativa que retoma o cenário do exemplo: o que se tentou, onde falhou (com valores), por que falhou, o nome técnico da solução e como ela resolve. Termos novos em **negrito** na primeira aparição, explicados na mesma frase.
 4. **Diagrama:** `![descrição](diagram.svg)` e link `[Abrir no Excalidraw](diagram.excalidraw)`, mais uma frase por etapa crítica. Enquanto o diagrama não existe (antes de `diagrama_ok`), escreva só `_Diagrama pendente._`, sem links para arquivos inexistentes.
 5. **Trade-offs e Armadilhas Comuns:** quando não usar, custos, erros típicos.
-6. **Termos Novos:** lista `- **Termo** — definição.` com todos os termos de `termos_novos`.
+6. **Termos Novos:** lista `- **Termo** — definição.`, uma linha por termo, com todos os termos novos do doc. Esta seção é a fonte do `GLOSSARY.md` (a definição vai para o glossário com a inicial maiúscula).
 7. **Referências:** lista numerada, um item por afirmação rastreada (formato abaixo).
 
 ## Estilo de escrita
@@ -55,7 +52,7 @@ O doc é lido em visualizadores diferentes. Use só Markdown portátil: listas c
 ## Regras verificadas por `make lint`
 
 - Seções exatas e na ordem; `Definição` traz o termo em negrito; `Exemplo Real` contém número ou bloco de código.
-- Todo termo em negrito nas seções 1 a 5 está em `termos_novos`, e todo termo de `termos_novos` aparece em negrito ali e na seção Termos Novos.
+- Todo termo em negrito nas seções 1 a 5 está listado em Termos Novos, e todo termo de Termos Novos aparece em negrito nas seções 1 a 5; itens fora do formato `- **Termo** — definição.` são erro.
 - Marcadores `[[n]](URL)` com registro em `sources.yaml` e URL igual à da fonte; Referências é lista numerada consecutiva.
 - Nenhuma nota de rodapé `[^n]`; todo link ou imagem local aponta para arquivo existente.
 - A partir de `diagrama_ok`: spec, `.excalidraw` e `.svg` existem e estão em dia; cada etapa crítica é rótulo de nó.

@@ -25,7 +25,7 @@ Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-sk
 4. **Escrever `sources.yaml`** (formato em `sources-auditaveis`) e o `README.md` do doc em `docs/<módulo>/<card>/`, status `rascunho`.
    - Siga exatamente o template de `doc-template` (7 seções) e o estilo de escrita dele.
    - Abra com **Definição** (precisa, curta, com o termo em negrito) e só depois o **Exemplo Real**. Em "Como Funciona na Prática", conte o mecanismo retomando o cenário: o que se tentou, onde falhou (com valores), por que falhou, o nome técnico da solução e que parte do problema ela remove. Texto corrido e encadeado, sem rótulos mecânicos.
-   - Termos novos em **negrito** na primeira aparição, definidos na mesma frase, e listados em `termos_novos` (front matter) e na seção Termos Novos. Se o termo já pertence a um pré-requisito, faça link para o doc dele em vez de redefinir (o glossário não aceita definição duplicada).
+   - Termos novos em **negrito** na primeira aparição, definidos na mesma frase, e listados na seção Termos Novos (que alimenta o glossário). Se o termo já pertence a um pré-requisito, faça link para o doc dele em vez de redefinir (o glossário não aceita definição duplicada).
    - Toda afirmação factual com o marcador `[[n]](URL da fonte)` (nunca `[^n]`); Referências como lista numerada, um item por linha; números e limites com data e aviso de que podem mudar.
    - Antes do diagrama existir, a seção Diagrama diz só `_Diagrama pendente._` (nada de link para arquivo inexistente).
    - Defina `etapas_criticas` (as etapas do fluxo que o diagrama não pode omitir) e `resumo_modulo`.

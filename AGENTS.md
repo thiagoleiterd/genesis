@@ -31,7 +31,7 @@ Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`
 ## Convenções
 
 - Definição primeiro, exemplo realista em seguida, depois o mecanismo; texto narrativo e fluido, com um cenário que atravessa o doc.
-- Todo termo novo em **negrito**, explicado na primeira aparição e listado em `termos_novos`; negrito não serve para ênfase.
+- Todo termo novo em **negrito**, explicado na primeira aparição e listado na seção Termos Novos do doc; negrito não serve para ênfase.
 - Todo fato tem fonte lida nesta sessão, registrada em `sources.yaml` (trechos literais com no máximo ~25 palavras) e citada no texto com `[[n]](URL)`; nada de notas de rodapé `[^n]`.
 - Só Markdown portátil (confira a renderização) e nenhum link para arquivo inexistente.
 - Cada card entregue tem o diagrama dentro da própria pasta; o diagrama do módulo agrupa os diagramas dos conceitos.

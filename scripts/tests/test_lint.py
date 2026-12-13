@@ -231,7 +231,7 @@ def test_yaml_de_roadmap_carrega():
     report = Report()
     lint_roadmap(load_roadmap(ROOT), report)
     assert report.errors == []
-    assert len(load_roadmap(ROOT).cards) == 39
+    assert len(load_roadmap(ROOT).cards) == 44
 
 
 def test_trecho_ignora_espacos_deixados_por_tags_html():

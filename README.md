@@ -2,7 +2,7 @@
 
 Base de conhecimento prática e visual sobre Engenharia de IA Aplicada. Cada conceito parte de um problema real de engenharia, vem com um diagrama no estilo Excalidraw, termos novos explicados e fontes auditáveis (documentação oficial, especificações, papers e livros).
 
-O escopo segue o [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/): 7 módulos e 39 conceitos, cada um com seu próprio documento.
+O escopo segue o [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/): 8 módulos e 44 conceitos, cada um com seu próprio documento.
 
 ## Onde ler
 

@@ -1,0 +1,19 @@
+titulo: Harness
+colunas: 2
+conceitos:
+- id: anatomia-do-harness
+  rotulo: Anatomia do harness
+  estado: pendente
+- id: instrucoes-e-skills
+  rotulo: Instruções e skills
+  estado: pendente
+- id: memoria-e-estado
+  rotulo: Memória e estado
+  estado: pendente
+- id: sandbox-e-ambiente
+  rotulo: Sandbox e ambiente
+  estado: pendente
+- id: verificacao-e-hooks
+  rotulo: Verificação e hooks
+  estado: pendente
+arestas: []

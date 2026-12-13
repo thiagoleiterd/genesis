@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Genesis — regras centrais
 
-O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. Cada card do roadmap em `scripts/data/roadmap.yaml` (39 cards, 7 módulos; origem: https://ganeko-roadmap.yudiganeko.workers.dev/) vira um doc em `docs/<módulo>/<card>/`.
+O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. Cada card do roadmap em `scripts/data/roadmap.yaml` (44 cards, 8 módulos; origem: https://ganeko-roadmap.yudiganeko.workers.dev/) vira um doc em `docs/<módulo>/<card>/`.
 
 ## Idioma e tom
 

@@ -1,13 +1,13 @@
 # Roadmap do Genesis
 
-Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/) vira um documento em `docs/<módulo>/<card>/`. O roadmap do site define o escopo (7 módulos, 39 cards); as referências dele são apenas sementes de pesquisa, e cada doc cita as fontes que de fato leu.
+Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/) vira um documento em `docs/<módulo>/<card>/`. O roadmap do site define o escopo (7 módulos, 39 cards, mais o módulo Harness, acrescentado depois, com 5 cards); as referências dele são apenas sementes de pesquisa, e cada doc cita as fontes que de fato leu.
 
 ## Estado dos cards
 
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **9/39** cards verificados.
+Progresso: **9/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,6 +50,11 @@ Progresso: **9/39** cards verificados.
 | 07-producao | Retries e fallbacks | R2 | — | a fazer | 2/2 ok | sim |
 | 07-producao | Rate limits | R3 | retries-e-fallbacks | a fazer | 2/2 ok | sim |
 | 07-producao | Filas e picos | R3 | rate-limits | a fazer | 1/1 ok | sim |
+| 08-harness | Anatomia do harness | R2 | agentes, tool-use, janela-de-contexto | a fazer | — | sim |
+| 08-harness | Instruções e skills | R2 | anatomia-do-harness | a fazer | — | sim |
+| 08-harness | Memória e estado | R3 | anatomia-do-harness, janela-de-contexto | a fazer | — | sim |
+| 08-harness | Sandbox e ambiente | R3 | anatomia-do-harness, permissoes-de-tools | a fazer | — | sim |
+| 08-harness | Verificação e hooks | R3 | anatomia-do-harness, golden-set | a fazer | — | sim |
 <!-- auto:estado:end -->
 
 Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verificado. Um card só é `verificado` depois de `make check`, `make lint-online`, auditoria das fontes e do quiz de 3 perguntas, respondido pela IA e gravado no doc. A revisão do autor (texto e diagrama) vem em seguida e ajustes repetem essas verificações.
@@ -57,8 +62,8 @@ Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verifi
 ## Releases (ordem de prioridade)
 
 - **R1 Fundação e Piloto:** 12 cards; o primeiro é `tokens` (piloto do fluxo).
-- **R2 Core:** 15 cards.
-- **R3 Confiabilidade e Escala:** 12 cards.
+- **R2 Core:** 17 cards.
+- **R3 Confiabilidade e Escala:** 15 cards.
 
 A ordem de execução respeita os pré-requisitos da tabela: um card só é escrito depois que os seus pré-requisitos existem.
 

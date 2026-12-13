@@ -276,6 +276,47 @@ modulos:
     prerequisitos:
     - rate-limits
     fonte_neutra_extra: true
+- dir: 08-harness
+  titulo: Harness
+  escopo: 'Tudo que cerca o modelo num agente e decide se ele funciona de verdade: o loop e as ferramentas,
+    as instruções do projeto, a memória entre sessões, o ambiente isolado de execução e a verificação
+    automática do que o agente fez.'
+  cards:
+  - slug: anatomia-do-harness
+    titulo: Anatomia do harness
+    release: R2
+    prerequisitos:
+    - agentes
+    - tool-use
+    - janela-de-contexto
+    fonte_neutra_extra: true
+  - slug: instrucoes-e-skills
+    titulo: Instruções e skills
+    release: R2
+    prerequisitos:
+    - anatomia-do-harness
+    fonte_neutra_extra: true
+  - slug: memoria-e-estado
+    titulo: Memória e estado
+    release: R3
+    prerequisitos:
+    - anatomia-do-harness
+    - janela-de-contexto
+    fonte_neutra_extra: true
+  - slug: sandbox-e-ambiente
+    titulo: Sandbox e ambiente
+    release: R3
+    prerequisitos:
+    - anatomia-do-harness
+    - permissoes-de-tools
+    fonte_neutra_extra: true
+  - slug: verificacao-e-hooks
+    titulo: Verificação e hooks
+    release: R3
+    prerequisitos:
+    - anatomia-do-harness
+    - golden-set
+    fonte_neutra_extra: true
 projetos_futuros:
 - RAG de uma base de conhecimento
 - Servidor MCP para o seu RAG

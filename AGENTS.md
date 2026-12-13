@@ -1,6 +1,6 @@
 # Genesis — instruções para agentes
 
-Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR. Cada um dos 39 cards do roadmap (7 módulos) vira um documento próprio, com diagrama Excalidraw, termos novos explicados e fontes auditáveis. Este arquivo é o mapa; as regras completas estão em `.cursor/rules/` e os fluxos em `.cursor/skills/`.
+Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR. Cada um dos 44 cards do roadmap (8 módulos) vira um documento próprio, com diagrama Excalidraw, termos novos explicados e fontes auditáveis. Este arquivo é o mapa; as regras completas estão em `.cursor/rules/` e os fluxos em `.cursor/skills/`.
 
 ## Estrutura
 

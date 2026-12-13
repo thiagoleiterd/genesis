@@ -1,0 +1,162 @@
+fontes:
+- id: pinecone-vector-search
+  titulo: What is Vector Search? 2024 Guide for Developers
+  autor: Greg Kogan (Pinecone)
+  url: https://www.pinecone.io/learn/vector-search-basics/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-13'
+  sustenta: O que é um índice de vetores, o parâmetro top_k como k vizinhos mais próximos e a pontuação devolvida. Texto de um fornecedor de vector database.
+- id: pinecone-vector-indexes
+  titulo: Nearest Neighbor Indexes for Similarity Search
+  autor: Pinecone
+  url: https://www.pinecone.io/learn/series/faiss/vector-indexes/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-13'
+  sustenta: Busca exata (flat), seu custo, quando a velocidade é irrelevante e por que reduzir vetores ou escopo leva à busca aproximada, com o compromisso entre velocidade e qualidade. Texto de um fornecedor de vector database.
+- id: pinecone-hnsw
+  titulo: Hierarchical Navigable Small Worlds (HNSW)
+  autor: Pinecone
+  url: https://www.pinecone.io/learn/series/faiss/hnsw/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-13'
+  sustenta: Estrutura em camadas do HNSW, como a busca navega, parâmetros M e ef, efeito no recall e no tempo e uso de memória. Texto de um fornecedor de vector database.
+- id: malkov-hnsw-2016
+  titulo: Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs
+  autor: Yu. A. Malkov e D. A. Yashunin
+  url: https://arxiv.org/abs/1603.09320
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-13'
+  sustenta: "O paper que propôs o HNSW (resumo): camadas sorteadas com probabilidade exponencialmente decrescente e escala logarítmica (fonte neutra, independente de fornecedor)."
+- id: cloudflare-vectorize-limits
+  titulo: Vectorize, Limits
+  autor: Cloudflare
+  url: https://developers.cloudflare.com/vectorize/platform/limits/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: Limites de dimensões por vetor e de vetores por índice do Cloudflare Vectorize. Valores de um fornecedor, sujeitos a mudança.
+afirmacoes:
+- id: 1
+  fonte: pinecone-vector-search
+  localizador: seção What to do with your vector embeddings
+  tipo: parafrase
+  trecho: You store vector embeddings with IDs that tie your data back to the objects they represent
+  verificado_em: '2026-12-13'
+- id: 2
+  fonte: pinecone-vector-search
+  localizador: seção What to do with your vector embeddings (top_k)
+  tipo: parafrase
+  trecho: is a reference to the k-nearest neighbors to any given vector
+  verificado_em: '2026-12-13'
+- id: 3
+  fonte: pinecone-vector-search
+  localizador: seção What to do with your vector embeddings (resultado da consulta)
+  tipo: parafrase
+  trecho: Pinecone will return IDs that match. It also returns a score
+  verificado_em: '2026-12-13'
+- id: 4
+  fonte: pinecone-vector-indexes
+  localizador: seção Flat And Accurate
+  tipo: parafrase
+  trecho: we will return the nearest k of those as our nearest matches
+  verificado_em: '2026-12-13'
+- id: 5
+  fonte: pinecone-vector-indexes
+  localizador: seção Flat And Accurate
+  tipo: parafrase
+  trecho: Flat indexes come with perfect search-quality at the cost of slow search speeds.
+  verificado_em: '2026-12-13'
+- id: 6
+  fonte: pinecone-vector-indexes
+  localizador: seção Flat And Accurate, When To Use
+  tipo: parafrase
+  trecho: Search speed can be an irrelevant factor for smaller datasets
+  verificado_em: '2026-12-13'
+- id: 7
+  fonte: pinecone-vector-indexes
+  localizador: seção Indexes in Search, Indexes For Efficient Search
+  tipo: parafrase
+  trecho: one, in particular, is called Faiss (Facebook AI Similarity Search)
+  verificado_em: '2026-12-13'
+- id: 8
+  fonte: pinecone-vector-indexes
+  localizador: introdução
+  tipo: parafrase
+  trecho: in sub-second timescales for billion+ size datasets
+  verificado_em: '2026-12-13'
+- id: 9
+  fonte: pinecone-vector-indexes
+  localizador: seção Balancing Search Time (duas abordagens para acelerar)
+  tipo: parafrase
+  trecho: we are no longer performing an exhaustive nearest-neighbors search but an approximate nearest-neighbors (ANN) search
+  verificado_em: '2026-12-13'
+- id: 10
+  fonte: pinecone-vector-indexes
+  localizador: seção Balancing Search Time
+  tipo: parafrase
+  trecho: In similarity search, there is always a trade-off between search-speed and search-quality (accuracy).
+  verificado_em: '2026-12-13'
+- id: 11
+  fonte: pinecone-hnsw
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Hierarchical Navigable Small World (HNSW) graphs are among the top-performing indexes for vector similarity search
+  verificado_em: '2026-12-13'
+- id: 12
+  fonte: pinecone-hnsw
+  localizador: seção Foundations of HNSW (Probability Skip List), Creating HNSW e Implementation of HNSW
+  tipo: parafrase
+  trecho: longer edges in the highest layers (for fast search) and shorter edges in the lower layers (for accurate search)
+  verificado_em: '2026-12-13'
+- id: 13
+  fonte: malkov-hnsw-2016
+  localizador: resumo
+  tipo: parafrase
+  trecho: The maximum layer in which an element is present is selected randomly with an exponentially decaying probability distribution.
+  verificado_em: '2026-12-13'
+- id: 14
+  fonte: pinecone-hnsw
+  localizador: seção Creating HNSW
+  tipo: parafrase
+  trecho: greedily moving to the nearest vertex until we find a local minimum
+  verificado_em: '2026-12-13'
+- id: 15
+  fonte: malkov-hnsw-2016
+  localizador: resumo
+  tipo: parafrase
+  trecho: allows a logarithmic complexity scaling
+  verificado_em: '2026-12-13'
+- id: 16
+  fonte: pinecone-hnsw
+  localizador: seção Implementation of HNSW
+  tipo: parafrase
+  trecho: the number of neighbors we add to each vertex on insertion
+  verificado_em: '2026-12-13'
+- id: 17
+  fonte: pinecone-hnsw
+  localizador: seção HNSW Performance
+  tipo: parafrase
+  trecho: Although higher parameter values provide us with better recall, the effect on search times can be dramatic.
+  verificado_em: '2026-12-13'
+- id: 18
+  fonte: pinecone-hnsw
+  localizador: seção Improving Memory Usage and Search Speeds
+  tipo: parafrase
+  trecho: HNSW is not the best index in terms of memory utilization.
+  verificado_em: '2026-12-13'
+- id: 19
+  fonte: cloudflare-vectorize-limits
+  localizador: tabela de limites, Maximum dimensions per vector
+  tipo: parafrase
+  trecho: 1536 dimensions, 32 bits precision
+  verificado_em: '2026-12-13'
+- id: 20
+  fonte: cloudflare-vectorize-limits
+  localizador: tabela de limites, Maximum vectors per index
+  tipo: parafrase
+  trecho: Maximum vectors per index 20,000,000
+  verificado_em: '2026-12-13'

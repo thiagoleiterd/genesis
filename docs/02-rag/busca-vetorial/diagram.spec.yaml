@@ -1,0 +1,25 @@
+titulo: Busca vetorial
+colunas: 6
+nos:
+  - {id: pergunta, rotulo: "Pergunta do cliente", tipo: entrada, linha: 1, coluna: 0}
+  - {id: embedding, rotulo: "Embedding da pergunta", tipo: processamento, linha: 1, coluna: 1}
+  - {id: indice, rotulo: "Índice de vetores", tipo: processamento, linha: 1, coluna: 2}
+  - {id: metodo, rotulo: "Exata ou HNSW", tipo: decisao, linha: 1, coluna: 3}
+  - {id: vizinhos, rotulo: "k vizinhos", tipo: processamento, linha: 1, coluna: 4}
+  - {id: chunks, rotulo: "Chunks no prompt", tipo: saida, linha: 1, coluna: 5}
+  - {id: outromodelo, rotulo: "Outro modelo, sem erro", tipo: risco, linha: 2, coluna: 1}
+  - {id: custo, rotulo: "Exata cresce com a base", tipo: risco, linha: 0, coluna: 3}
+  - {id: recall, rotulo: "HNSW perde recall", tipo: risco, linha: 2, coluna: 3}
+  - {id: kpequeno, rotulo: "k pequeno demais", tipo: risco, linha: 2, coluna: 4}
+arestas:
+  - {de: pergunta, para: embedding, rotulo: "vira vetor"}
+  - {de: embedding, para: indice, rotulo: "compara"}
+  - {de: indice, para: metodo, rotulo: "como buscar"}
+  - {de: metodo, para: vizinhos, rotulo: "mais próximos"}
+  - {de: vizinhos, para: chunks, rotulo: "ids viram texto"}
+  - {de: embedding, para: outromodelo, rotulo: "modelo trocado"}
+  - {de: metodo, para: custo, rotulo: "varre tudo"}
+  - {de: metodo, para: recall, rotulo: "atalho"}
+  - {de: vizinhos, para: kpequeno, rotulo: "k = 1"}
+modulo:
+  alimenta: [vector-database, reranking, busca-hibrida-bm25]

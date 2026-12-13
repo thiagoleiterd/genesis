@@ -15,7 +15,7 @@ conceitos:
   estado: pendente
 - id: busca-vetorial
   rotulo: Busca vetorial
-  estado: pendente
+  estado: escrito
 - id: busca-hibrida-bm25
   rotulo: Busca híbrida (BM25)
   estado: pendente
@@ -29,3 +29,9 @@ arestas:
   para: rag-multimodal
 - de: chunking
   para: citacoes
+- de: busca-vetorial
+  para: vector-database
+- de: busca-vetorial
+  para: reranking
+- de: busca-vetorial
+  para: busca-hibrida-bm25

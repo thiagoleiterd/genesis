@@ -16,8 +16,11 @@
 ## B
 
 - **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Busca aproximada** — Busca (ANN, *approximate nearest neighbors*) que não olha todos os vetores e por isso pode deixar de devolver algum dos vizinhos verdadeiros. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+- **Busca exata** — Busca que compara a pergunta com todos os vetores do índice e sempre devolve os vizinhos verdadeiros, ao custo de olhar cada vetor. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Busca por palavras** — Busca que só encontra textos que contêm as palavras da consulta. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Busca semântica** — Busca que ranqueia os textos pela proximidade de significado com a consulta, comparando embeddings. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **Busca vetorial** — Etapa que converte a pergunta em embedding e devolve os vetores mais próximos dela num índice. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 
 ## C
 
@@ -39,6 +42,7 @@
 
 ## E
 
+- **efSearch** — Parâmetro de consulta do HNSW que troca velocidade por recall: valores maiores deixam a busca mais lenta e mais próxima da exata. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Embedding** — Representação numérica de um texto, na prática um vetor produzido por um modelo, em que textos de significado parecido ficam próximos. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Enum** — Lista fechada de valores permitidos para um campo. [structured-output](docs/01-fundamentos/structured-output/README.md)
@@ -49,6 +53,14 @@
 
 - **Few-shot** — Uso do modelo com alguns exemplos da tarefa dentro do próprio prompt, sem alterar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Fine-tuning** — Continuar o treinamento de um modelo já pré-treinado com exemplos da sua tarefa, o que muda os pesos dele. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+
+## H
+
+- **HNSW** — Índice aproximado em forma de grafo com várias camadas, em que a busca desce das ligações longas do topo para as curtas da base. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+
+## I
+
+- **Índice de vetores** — Armazém dos vetores dos chunks, cada um guardado com um identificador que leva de volta ao texto. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 
 ## J
 
@@ -87,6 +99,7 @@
 ## R
 
 - **RAG** — *retrieval-augmented generation*: método que busca informação relevante numa base de conhecimento e a anexa ao prompt do usuário. [chunking](docs/02-rag/chunking/README.md)
+- **Recall** — Fração dos vizinhos verdadeiros (os da busca exata) que a busca aproximada também devolveu. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Recusa** — Resposta em que o modelo se recusa a atender o pedido por motivo de segurança, e que pode não seguir o schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
 ## S
@@ -108,6 +121,7 @@
 ## V
 
 - **Vetor** — Lista de números de ponto flutuante; no embedding, de tamanho fixo para cada modelo. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **Vizinhos mais próximos** — Os vetores do índice que estão mais perto do vetor da pergunta; o número deles é o parâmetro `k`. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Vocabulário** — Tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico. [tokens](docs/01-fundamentos/tokens/README.md)
 
 ## Z

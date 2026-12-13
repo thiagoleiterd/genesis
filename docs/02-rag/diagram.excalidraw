@@ -1526,7 +1526,7 @@
     {
       "id": "quadro-vector-database",
       "type": "rectangle",
-      "x": 1868.0,
+      "x": 2210.0,
       "y": 0.0,
       "width": 520.0,
       "height": 200.0,
@@ -1551,6 +1551,10 @@
         {
           "id": "relacao-0-chunking-vector-database",
           "type": "arrow"
+        },
+        {
+          "id": "relacao-3-busca-vetorial-vector-database",
+          "type": "arrow"
         }
       ],
       "updated": 1,
@@ -1560,7 +1564,7 @@
     {
       "id": "quadro-vector-database-titulo",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 20.0,
       "width": 440.0,
       "height": 32.5,
@@ -1596,7 +1600,7 @@
     {
       "id": "quadro-vector-database-pendente",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 100.0,
       "width": 440.0,
       "height": 25.0,
@@ -1653,7 +1657,12 @@
       "version": 1,
       "versionNonce": 1300376774,
       "isDeleted": false,
-      "boundElements": [],
+      "boundElements": [
+        {
+          "id": "relacao-4-busca-vetorial-reranking",
+          "type": "arrow"
+        }
+      ],
       "updated": 1,
       "link": null,
       "locked": false
@@ -1733,7 +1742,7 @@
     {
       "id": "quadro-rag-multimodal",
       "type": "rectangle",
-      "x": 1868.0,
+      "x": 2210.0,
       "y": 707.0,
       "width": 520.0,
       "height": 200.0,
@@ -1767,7 +1776,7 @@
     {
       "id": "quadro-rag-multimodal-titulo",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 727.0,
       "width": 440.0,
       "height": 32.5,
@@ -1803,7 +1812,7 @@
     {
       "id": "quadro-rag-multimodal-pendente",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 807.0,
       "width": 440.0,
       "height": 25.0,
@@ -1841,14 +1850,14 @@
       "type": "rectangle",
       "x": 0.0,
       "y": 1047.0,
-      "width": 520.0,
-      "height": 200.0,
+      "width": 2050,
+      "height": 567.0,
       "angle": 0,
       "strokeColor": "#868e96",
-      "backgroundColor": "#f1f3f5",
+      "backgroundColor": "#f8f9fa",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
+      "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
       "groupIds": [],
@@ -1860,7 +1869,20 @@
       "version": 1,
       "versionNonce": 73526991,
       "isDeleted": false,
-      "boundElements": [],
+      "boundElements": [
+        {
+          "id": "relacao-3-busca-vetorial-vector-database",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-4-busca-vetorial-reranking",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+          "type": "arrow"
+        }
+      ],
       "updated": 1,
       "link": null,
       "locked": false
@@ -1870,7 +1892,7 @@
       "type": "text",
       "x": 40.0,
       "y": 1067.0,
-      "width": 440.0,
+      "width": 1970,
       "height": 32.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1902,14 +1924,52 @@
       "lineHeight": 1.25
     },
     {
-      "id": "quadro-busca-vetorial-pendente",
-      "type": "text",
+      "id": "busca-vetorial--no-pergunta",
+      "type": "rectangle",
       "x": 40.0,
-      "y": 1147.0,
-      "width": 440.0,
-      "height": 25.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
       "angle": 0,
-      "strokeColor": "#868e96",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#a5d8ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1920953077,
+      "version": 1,
+      "versionNonce": 181858072,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-pergunta-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-0-pergunta-embedding",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-pergunta-texto",
+      "type": "text",
+      "x": 50.0,
+      "y": 1337.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1919,17 +1979,1516 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1400253701,
+      "seed": 1428684692,
       "version": 1,
-      "versionNonce": 1993505695,
+      "versionNonce": 1985344877,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "a fazer",
-      "originalText": "a fazer",
+      "text": "Pergunta do\ncliente",
+      "originalText": "Pergunta do\ncliente",
       "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-pergunta",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-embedding",
+      "type": "rectangle",
+      "x": 390.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1913532795,
+      "version": 1,
+      "versionNonce": 1399804624,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-embedding-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-0-pergunta-embedding",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-1-embedding-indice",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-5-embedding-outromodelo",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-embedding-texto",
+      "type": "text",
+      "x": 400.0,
+      "y": 1337.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 216574111,
+      "version": 1,
+      "versionNonce": 1622061374,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Embedding da\npergunta",
+      "originalText": "Embedding da\npergunta",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-embedding",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-indice",
+      "type": "rectangle",
+      "x": 740.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 535240543,
+      "version": 1,
+      "versionNonce": 2119291728,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-indice-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-1-embedding-indice",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-2-indice-metodo",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-indice-texto",
+      "type": "text",
+      "x": 750.0,
+      "y": 1350.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 89925659,
+      "version": 1,
+      "versionNonce": 1392076517,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Índice de vetores",
+      "originalText": "Índice de vetores",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-indice",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-metodo",
+      "type": "rectangle",
+      "x": 1090.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffec99",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 145111212,
+      "version": 1,
+      "versionNonce": 1691009796,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-metodo-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-2-indice-metodo",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-3-metodo-vizinhos",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-6-metodo-custo",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-7-metodo-recall",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-metodo-texto",
+      "type": "text",
+      "x": 1100.0,
+      "y": 1350.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1601845781,
+      "version": 1,
+      "versionNonce": 1069801477,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Exata ou HNSW",
+      "originalText": "Exata ou HNSW",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-metodo",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-vizinhos",
+      "type": "rectangle",
+      "x": 1440.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2043225076,
+      "version": 1,
+      "versionNonce": 483241179,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-vizinhos-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-3-metodo-vizinhos",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-4-vizinhos-chunks",
+          "type": "arrow"
+        },
+        {
+          "id": "busca-vetorial--seta-8-vizinhos-kpequeno",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-vizinhos-texto",
+      "type": "text",
+      "x": 1450.0,
+      "y": 1350.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 518124334,
+      "version": 1,
+      "versionNonce": 1640608946,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "k vizinhos",
+      "originalText": "k vizinhos",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-vizinhos",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-chunks",
+      "type": "rectangle",
+      "x": 1790.0,
+      "y": 1322.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d0bfff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1625018559,
+      "version": 1,
+      "versionNonce": 737411233,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-chunks-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-4-vizinhos-chunks",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-chunks-texto",
+      "type": "text",
+      "x": 1800.0,
+      "y": 1350.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2084061031,
+      "version": 1,
+      "versionNonce": 1386261692,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Chunks no prompt",
+      "originalText": "Chunks no prompt",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-chunks",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-outromodelo",
+      "type": "rectangle",
+      "x": 390.0,
+      "y": 1493.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1904920157,
+      "version": 1,
+      "versionNonce": 862500303,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-outromodelo-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-5-embedding-outromodelo",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-outromodelo-texto",
+      "type": "text",
+      "x": 400.0,
+      "y": 1508.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1198808524,
+      "version": 1,
+      "versionNonce": 1022358182,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Outro modelo, sem\nerro",
+      "originalText": "Outro modelo, sem\nerro",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-outromodelo",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-custo",
+      "type": "rectangle",
+      "x": 1090.0,
+      "y": 1151.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 283974765,
+      "version": 1,
+      "versionNonce": 170449297,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-custo-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-6-metodo-custo",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-custo-texto",
+      "type": "text",
+      "x": 1100.0,
+      "y": 1166.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1873761076,
+      "version": 1,
+      "versionNonce": 120757455,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Exata cresce com a\nbase",
+      "originalText": "Exata cresce com a\nbase",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-custo",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-recall",
+      "type": "rectangle",
+      "x": 1090.0,
+      "y": 1493.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1822822780,
+      "version": 1,
+      "versionNonce": 658569847,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-recall-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-7-metodo-recall",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-recall-texto",
+      "type": "text",
+      "x": 1100.0,
+      "y": 1521.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1313540275,
+      "version": 1,
+      "versionNonce": 256457691,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "HNSW perde recall",
+      "originalText": "HNSW perde recall",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-recall",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--no-kpequeno",
+      "type": "rectangle",
+      "x": 1440.0,
+      "y": 1493.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1291558109,
+      "version": 1,
+      "versionNonce": 55945247,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "busca-vetorial--no-kpequeno-texto",
+          "type": "text"
+        },
+        {
+          "id": "busca-vetorial--seta-8-vizinhos-kpequeno",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "busca-vetorial--no-kpequeno-texto",
+      "type": "text",
+      "x": 1450.0,
+      "y": 1521.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1414999876,
+      "version": 1,
+      "versionNonce": 1908302806,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "k pequeno demais",
+      "originalText": "k pequeno demais",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "busca-vetorial--no-kpequeno",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-0-pergunta-embedding",
+      "type": "arrow",
+      "x": 260.0,
+      "y": 1362.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 158674352,
+      "version": 1,
+      "versionNonce": 1868626785,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-pergunta",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-embedding",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-1-embedding-indice",
+      "type": "arrow",
+      "x": 610.0,
+      "y": 1362.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 2048897797,
+      "version": 1,
+      "versionNonce": 1634069685,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-embedding",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-indice",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-2-indice-metodo",
+      "type": "arrow",
+      "x": 960.0,
+      "y": 1362.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 882410708,
+      "version": 1,
+      "versionNonce": 1106998115,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-indice",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-metodo",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-3-metodo-vizinhos",
+      "type": "arrow",
+      "x": 1310.0,
+      "y": 1362.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 2067365934,
+      "version": 1,
+      "versionNonce": 684028396,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-metodo",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-4-vizinhos-chunks",
+      "type": "arrow",
+      "x": 1660.0,
+      "y": 1362.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 148953360,
+      "version": 1,
+      "versionNonce": 2075652120,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-chunks",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-5-embedding-outromodelo",
+      "type": "arrow",
+      "x": 500.0,
+      "y": 1403.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 664120211,
+      "version": 1,
+      "versionNonce": 1427277045,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-embedding",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-outromodelo",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-6-metodo-custo",
+      "type": "arrow",
+      "x": 1200.0,
+      "y": 1322.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 190374857,
+      "version": 1,
+      "versionNonce": 1833030724,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-metodo",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-custo",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-7-metodo-recall",
+      "type": "arrow",
+      "x": 1200.0,
+      "y": 1403.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 75307162,
+      "version": 1,
+      "versionNonce": 1454931554,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-metodo",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-recall",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-8-vizinhos-kpequeno",
+      "type": "arrow",
+      "x": 1550.0,
+      "y": 1403.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 2087812099,
+      "version": 1,
+      "versionNonce": 1021579900,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "busca-vetorial--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "busca-vetorial--no-kpequeno",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "busca-vetorial--seta-0-pergunta-embedding-rotulo",
+      "type": "text",
+      "x": 278.5,
+      "y": 1336.5,
+      "width": 93.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1988673824,
+      "version": 1,
+      "versionNonce": 933077205,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "vira vetor",
+      "originalText": "vira vetor",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-1-embedding-indice-rotulo",
+      "type": "text",
+      "x": 641.25,
+      "y": 1336.5,
+      "width": 67.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1693974705,
+      "version": 1,
+      "versionNonce": 866450392,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "compara",
+      "originalText": "compara",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-2-indice-metodo-rotulo",
+      "type": "text",
+      "x": 974.25,
+      "y": 1336.5,
+      "width": 101.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1701300962,
+      "version": 1,
+      "versionNonce": 1501781886,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "como buscar",
+      "originalText": "como buscar",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-3-metodo-vizinhos-rotulo",
+      "type": "text",
+      "x": 1315.75,
+      "y": 1336.5,
+      "width": 118.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1569826069,
+      "version": 1,
+      "versionNonce": 1601399867,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "mais próximos",
+      "originalText": "mais próximos",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-4-vizinhos-chunks-rotulo",
+      "type": "text",
+      "x": 1657.25,
+      "y": 1336.5,
+      "width": 135.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1931686015,
+      "version": 1,
+      "versionNonce": 1074046575,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ids viram texto",
+      "originalText": "ids viram texto",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-5-embedding-outromodelo-rotulo",
+      "type": "text",
+      "x": 508.0,
+      "y": 1438.0,
+      "width": 127.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 671943222,
+      "version": 1,
+      "versionNonce": 666063039,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "modelo trocado",
+      "originalText": "modelo trocado",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-6-metodo-custo-rotulo",
+      "type": "text",
+      "x": 1208.0,
+      "y": 1267.0,
+      "width": 93.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 935462946,
+      "version": 1,
+      "versionNonce": 1729329417,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "varre tudo",
+      "originalText": "varre tudo",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-7-metodo-recall-rotulo",
+      "type": "text",
+      "x": 1208.0,
+      "y": 1438.0,
+      "width": 59.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1722881227,
+      "version": 1,
+      "versionNonce": 2091826320,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "atalho",
+      "originalText": "atalho",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "busca-vetorial--seta-8-vizinhos-kpequeno-rotulo",
+      "type": "text",
+      "x": 1558.0,
+      "y": 1438.0,
+      "width": 50.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 161921313,
+      "version": 1,
+      "versionNonce": 1884821428,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "k = 1",
+      "originalText": "k = 1",
+      "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
       "verticalAlign": "top",
@@ -1940,7 +3499,7 @@
     {
       "id": "quadro-busca-hibrida-bm25",
       "type": "rectangle",
-      "x": 1868.0,
+      "x": 2210.0,
       "y": 1047.0,
       "width": 520.0,
       "height": 200.0,
@@ -1961,7 +3520,12 @@
       "version": 1,
       "versionNonce": 399525446,
       "isDeleted": false,
-      "boundElements": [],
+      "boundElements": [
+        {
+          "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+          "type": "arrow"
+        }
+      ],
       "updated": 1,
       "link": null,
       "locked": false
@@ -1969,7 +3533,7 @@
     {
       "id": "quadro-busca-hibrida-bm25-titulo",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 1067.0,
       "width": 440.0,
       "height": 32.5,
@@ -2005,7 +3569,7 @@
     {
       "id": "quadro-busca-hibrida-bm25-pendente",
       "type": "text",
-      "x": 1908.0,
+      "x": 2250.0,
       "y": 1147.0,
       "width": 440.0,
       "height": 25.0,
@@ -2042,7 +3606,7 @@
       "id": "quadro-citacoes",
       "type": "rectangle",
       "x": 0.0,
-      "y": 1387.0,
+      "y": 1754.0,
       "width": 520.0,
       "height": 200.0,
       "angle": 0,
@@ -2076,7 +3640,7 @@
       "id": "quadro-citacoes-titulo",
       "type": "text",
       "x": 40.0,
-      "y": 1407.0,
+      "y": 1774.0,
       "width": 440.0,
       "height": 32.5,
       "angle": 0,
@@ -2112,7 +3676,7 @@
       "id": "quadro-citacoes-pendente",
       "type": "text",
       "x": 40.0,
-      "y": 1487.0,
+      "y": 1854.0,
       "width": 440.0,
       "height": 25.0,
       "angle": 0,
@@ -2149,7 +3713,7 @@
       "type": "arrow",
       "x": 1708.0,
       "y": 100.0,
-      "width": 160.0,
+      "width": 502.0,
       "height": 0.0,
       "angle": 0,
       "strokeColor": "#495057",
@@ -2178,7 +3742,7 @@
           0.0
         ],
         [
-          160.0,
+          502.0,
           0.0
         ]
       ],
@@ -2202,7 +3766,7 @@
       "type": "arrow",
       "x": 854.0,
       "y": 567.0,
-      "width": 1014.0,
+      "width": 1356.0,
       "height": 240.0,
       "angle": 0,
       "strokeColor": "#495057",
@@ -2233,15 +3797,15 @@
           70.0
         ],
         [
-          934.0,
+          1276.0,
           70.0
         ],
         [
-          934.0,
+          1276.0,
           240.0
         ],
         [
-          1014.0,
+          1356.0,
           240.0
         ]
       ],
@@ -2266,7 +3830,7 @@
       "x": 878.0,
       "y": 567.0,
       "width": 958.0,
-      "height": 920.0,
+      "height": 1287.0,
       "angle": 0,
       "strokeColor": "#495057",
       "backgroundColor": "transparent",
@@ -2301,11 +3865,11 @@
         ],
         [
           -958.0,
-          920.0
+          1287.0
         ],
         [
           -878.0,
-          920.0
+          1287.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -2319,6 +3883,175 @@
       },
       "endBinding": {
         "elementId": "quadro-citacoes",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "relacao-3-busca-vetorial-vector-database",
+      "type": "arrow",
+      "x": 1025.0,
+      "y": 1047.0,
+      "width": 1185.0,
+      "height": 947.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1273368418,
+      "version": 1,
+      "versionNonce": 151969675,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -70.0
+        ],
+        [
+          1117.0,
+          -70.0
+        ],
+        [
+          1117.0,
+          -947.0
+        ],
+        [
+          1185.0,
+          -947.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "quadro-busca-vetorial",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "quadro-vector-database",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "relacao-4-busca-vetorial-reranking",
+      "type": "arrow",
+      "x": 260.0,
+      "y": 1047.0,
+      "width": 0.0,
+      "height": 140.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 895299817,
+      "version": 1,
+      "versionNonce": 1730137485,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -140.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "quadro-busca-vetorial",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "quadro-reranking",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+      "type": "arrow",
+      "x": 2050.0,
+      "y": 1147.0,
+      "width": 160.0,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1916734553,
+      "version": 1,
+      "versionNonce": 750115024,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          160.0,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "quadro-busca-vetorial",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "quadro-busca-hibrida-bm25",
         "focus": 0,
         "gap": 1
       }

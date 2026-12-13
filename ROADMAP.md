@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **5/39** cards verificados.
+Progresso: **6/39** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Progresso: **5/39** cards verificados.
 | 01-fundamentos | Alucinação | R2 | janela-de-contexto, temperatura-e-top-p | a fazer | 2/2 ok | — |
 | 01-fundamentos | Structured output | R2 | prompting | a fazer | 2/2 ok | — |
 | 01-fundamentos | [Embeddings](docs/01-fundamentos/embeddings/README.md) | R1 | tokens | verificado | 3/3 ok | — |
-| 02-rag | Chunking | R1 | embeddings | a fazer | 2/2 ok | — |
+| 02-rag | [Chunking](docs/02-rag/chunking/README.md) | R1 | embeddings | verificado | 2/2 ok | — |
 | 02-rag | Vector database | R2 | busca-vetorial, chunking | a fazer | 2/2 ok | — |
 | 02-rag | Reranking | R2 | busca-vetorial | a fazer | 2/2 ok | — |
 | 02-rag | RAG multimodal | R3 | embeddings, chunking | a fazer | 3/3 ok | sim |

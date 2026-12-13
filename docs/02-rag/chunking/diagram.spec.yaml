@@ -1,0 +1,23 @@
+titulo: Chunking
+colunas: 5
+nos:
+  - {id: documento, rotulo: Documento, tipo: entrada, linha: 1, coluna: 0}
+  - {id: chunks, rotulo: Chunks, tipo: processamento, linha: 1, coluna: 1}
+  - {id: contexto, rotulo: "Prefixo de contexto", tipo: decisao, linha: 1, coluna: 2}
+  - {id: embedding, rotulo: Embedding, tipo: processamento, linha: 1, coluna: 3}
+  - {id: indice, rotulo: "Índice de vetores", tipo: processamento, linha: 1, coluna: 4}
+  - {id: consulta, rotulo: Consulta, tipo: entrada, linha: 0, coluna: 4}
+  - {id: resultado, rotulo: "Chunk devolvido", tipo: saida, linha: 2, coluna: 4}
+  - {id: corte, rotulo: "Corte no meio da resposta", tipo: risco, linha: 2, coluna: 1}
+  - {id: confusao, rotulo: "Chunks parecidos se confundem", tipo: risco, linha: 2, coluna: 2}
+arestas:
+  - {de: documento, para: chunks, rotulo: "divide em"}
+  - {de: chunks, para: contexto, rotulo: "+ título"}
+  - {de: contexto, para: embedding, rotulo: indexa}
+  - {de: embedding, para: indice, rotulo: "1 vetor cada"}
+  - {de: consulta, para: indice, rotulo: busca}
+  - {de: indice, para: resultado, rotulo: "mais próximo"}
+  - {de: chunks, para: corte, rotulo: "tamanho fixo"}
+  - {de: contexto, para: confusao, rotulo: "sem ele"}
+modulo:
+  alimenta: [vector-database, rag-multimodal, citacoes]

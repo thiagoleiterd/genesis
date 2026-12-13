@@ -19,6 +19,10 @@
 ## C
 
 - **Cauda** — Conjunto de tokens individualmente improváveis que, somados, acabam pesando demais na distribuição. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Chunk** — Cada pedaço resultante da divisão de um texto, que vira o seu próprio vetor no índice. [chunking](docs/02-rag/chunking/README.md)
+- **Chunking** — Processo de dividir um texto grande em segmentos menores antes de gerar os embeddings. [chunking](docs/02-rag/chunking/README.md)
+- **Chunking de tamanho fixo** — Divisão do texto a cada N tokens, sem olhar o conteúdo. [chunking](docs/02-rag/chunking/README.md)
+- **Chunking por estrutura** — Divisão do texto onde o próprio documento já divide (seções, parágrafos, títulos). [chunking](docs/02-rag/chunking/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 
@@ -31,6 +35,7 @@
 - **Embedding** — Representação numérica de um texto, na prática um vetor produzido por um modelo, em que textos de significado parecido ficam próximos. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Época** — Uma passada completa do treino por todos os exemplos do conjunto de treino. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Expansão de chunks** — Pós-processamento que, para cada chunk encontrado, traz também os vizinhos dentro de uma janela. [chunking](docs/02-rag/chunking/README.md)
 
 ## F
 
@@ -57,14 +62,20 @@
 - **PEFT** — Família de técnicas de fine-tuning que treina só uma pequena parte de parâmetros, em vez do modelo todo (*parameter-efficient fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Pesos** — Números aprendidos (os parâmetros) que determinam o comportamento do modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Prefill** — Técnica de começar a resposta do modelo por você, dando um trecho inicial para ele continuar. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Prefixo de contexto** — Texto que identifica de onde o chunk vem (documento, seção), colocado na frente do chunk só no momento de gerar o embedding. [chunking](docs/02-rag/chunking/README.md)
 - **Produto escalar** — Conta que multiplica dois vetores número a número e soma os resultados. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Prompt** — Texto entregue ao modelo para dizer o que fazer; funciona como a especificação da tarefa (instrução, contexto, exemplos e formato da resposta). [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prompt de sistema** — Instruções fixas da conversa (papel, regras, formato), enviadas separadas da mensagem do usuário. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prompting** — Prática de escrever e ajustar o prompt até o modelo fazer a tarefa de forma confiável, sem retreinar o modelo. [prompting](docs/01-fundamentos/prompting/README.md)
 
+## R
+
+- **RAG** — *retrieval-augmented generation*: método que busca informação relevante numa base de conhecimento e a anexa ao prompt do usuário. [chunking](docs/02-rag/chunking/README.md)
+
 ## S
 
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 
 ## T

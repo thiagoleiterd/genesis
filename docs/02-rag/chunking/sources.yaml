@@ -1,0 +1,158 @@
+fontes:
+- id: pinecone-chunking
+  titulo: Chunking Strategies for LLM Applications
+  autor: Roie Schwaber-Cohen e Arjun Patel (Pinecone)
+  url: https://www.pinecone.io/learn/chunking-strategies/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-12'
+  sustenta: Definição de chunking, por que chunkear, métodos (tamanho fixo, por estrutura, semântico, contextual), expansão de chunks e como testar tamanhos. Texto de um fornecedor de vector database.
+- id: anthropic-contextual-retrieval
+  titulo: Introducing Contextual Retrieval
+  autor: Anthropic
+  url: https://www.anthropic.com/research/contextual-retrieval
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-12'
+  sustenta: Etapas de um RAG tradicional, o problema de chunks sem contexto e a técnica Contextual Retrieval, com os resultados medidos pela própria Anthropic. Comportamento e números específicos de um fornecedor.
+- id: lewis-rag-2020
+  titulo: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+  autor: Patrick Lewis et al.
+  url: https://arxiv.org/html/2005.11401
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-12'
+  sustenta: O paper que propôs o RAG e como ele dividiu a Wikipedia em chunks de 100 palavras (fonte neutra, independente de fornecedor).
+afirmacoes:
+- id: 1
+  fonte: pinecone-chunking
+  localizador: seção What is chunking?
+  tipo: parafrase
+  trecho: chunking is the process of breaking down large text into smaller segments called chunks
+  verificado_em: '2026-12-12'
+- id: 2
+  fonte: anthropic-contextual-retrieval
+  localizador: introdução
+  tipo: parafrase
+  trecho: RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt
+  verificado_em: '2026-12-12'
+- id: 3
+  fonte: pinecone-chunking
+  localizador: seção Why do we need chunking for our applications?
+  tipo: parafrase
+  trecho: the excess tokens are truncated, or thrown away, before being processed into a vector
+  verificado_em: '2026-12-12'
+- id: 4
+  fonte: lewis-rag-2020
+  localizador: seção 3 (Experiments)
+  tipo: parafrase
+  trecho: split into disjoint 100-word chunks, to make a total of 21M documents
+  verificado_em: '2026-12-12'
+- id: 5
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG
+  tipo: parafrase
+  trecho: usually no more than a few hundred tokens
+  verificado_em: '2026-12-12'
+- id: 6
+  fonte: pinecone-chunking
+  localizador: seção What should we think about when choosing a chunking strategy?
+  tipo: parafrase
+  trecho: Small documents may not need to be chunked at all
+  verificado_em: '2026-12-12'
+- id: 7
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A note on simply using a longer prompt
+  tipo: parafrase
+  trecho: you can just include the entire knowledge base in the prompt that you give the model
+  verificado_em: '2026-12-12'
+- id: 8
+  fonte: pinecone-chunking
+  localizador: seção Embedding short and long content
+  tipo: parafrase
+  trecho: may introduce noise or dilute the significance of individual sentences or phrases
+  verificado_em: '2026-12-12'
+- id: 9
+  fonte: pinecone-chunking
+  localizador: seção Chunking methods, Fixed-size chunking
+  tipo: parafrase
+  trecho: we recommend starting here and iterating only after determining it insufficient
+  verificado_em: '2026-12-12'
+- id: 10
+  fonte: pinecone-chunking
+  localizador: seção Chunking methods, Fixed-size chunking
+  tipo: parafrase
+  trecho: different embedding models may tokenize text differently
+  verificado_em: '2026-12-12'
+- id: 11
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Implementation considerations, Chunk boundaries
+  tipo: parafrase
+  trecho: The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance
+  verificado_em: '2026-12-12'
+- id: 12
+  fonte: pinecone-chunking
+  localizador: seção Chunking methods, Content-aware chunking
+  tipo: parafrase
+  trecho: Content-aware chunking refers to strategies that adhere to structure to help inform the meaning of our chunks
+  verificado_em: '2026-12-12'
+- id: 13
+  fonte: anthropic-contextual-retrieval
+  localizador: seção The context conundrum in traditional RAG
+  tipo: parafrase
+  trecho: this chunk on its own doesn't specify which company it's referring to or the relevant time period
+  verificado_em: '2026-12-12'
+- id: 14
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Introducing Contextual Retrieval
+  tipo: parafrase
+  trecho: prepending chunk-specific explanatory context to each chunk before embedding
+  verificado_em: '2026-12-12'
+- id: 15
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Implementing Contextual Retrieval
+  tipo: parafrase
+  trecho: The resulting contextual text, usually 50-100 tokens, is prepended to the chunk before embedding it
+  verificado_em: '2026-12-12'
+- id: 16
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Performance improvements (Contextual Embeddings)
+  tipo: parafrase
+  trecho: Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35% (5.7% → 3.7%)
+  verificado_em: '2026-12-12'
+- id: 17
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Performance improvements (Contextual Embeddings e BM25)
+  tipo: parafrase
+  trecho: reduced the top-20-chunk retrieval failure rate by 49% (5.7% → 2.9%)
+  verificado_em: '2026-12-12'
+- id: 18
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Further boosting performance with Reranking
+  tipo: parafrase
+  trecho: reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%)
+  verificado_em: '2026-12-12'
+- id: 19
+  fonte: pinecone-chunking
+  localizador: seção Post-processing chunks with chunk expansion
+  tipo: parafrase
+  trecho: retrieving neighboring chunks within a window for each chunk in a retrieved set of chunks
+  verificado_em: '2026-12-12'
+- id: 20
+  fonte: pinecone-chunking
+  localizador: seção Figuring out the best chunking strategy, Selecting a Range of Chunk Sizes
+  tipo: parafrase
+  trecho: Start by exploring a variety of chunk sizes, including smaller chunks (e.g., 128 or 256 tokens)
+  verificado_em: '2026-12-12'
+- id: 21
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Using Prompt Caching to reduce the costs of Contextual Retrieval
+  tipo: parafrase
+  trecho: the one-time cost to generate contextualized chunks is $1.02 per million document tokens
+  verificado_em: '2026-12-12'
+- id: 22
+  fonte: pinecone-chunking
+  localizador: seção Wrapping up
+  tipo: parafrase
+  trecho: no one-size-fits-all solution to chunking
+  verificado_em: '2026-12-12'

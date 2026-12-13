@@ -3,7 +3,7 @@ colunas: 2
 conceitos:
 - id: chunking
   rotulo: Chunking
-  estado: pendente
+  estado: escrito
 - id: vector-database
   rotulo: Vector database
   estado: pendente
@@ -22,4 +22,10 @@ conceitos:
 - id: citacoes
   rotulo: Citações
   estado: pendente
-arestas: []
+arestas:
+- de: chunking
+  para: vector-database
+- de: chunking
+  para: rag-multimodal
+- de: chunking
+  para: citacoes

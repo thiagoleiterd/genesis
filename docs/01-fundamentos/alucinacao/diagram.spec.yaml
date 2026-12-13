@@ -1,0 +1,23 @@
+titulo: Alucinação
+colunas: 5
+nos:
+  - {id: contexto, rotulo: "Contexto (artigos)", tipo: entrada, linha: 0, coluna: 0}
+  - {id: nao_sei, rotulo: "Não sei", tipo: saida, linha: 0, coluna: 2}
+  - {id: pergunta, rotulo: Pergunta, tipo: entrada, linha: 1, coluna: 0}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 1}
+  - {id: fato, rotulo: "Tem o fato", tipo: decisao, linha: 1, coluna: 2}
+  - {id: citacao, rotulo: "Resposta com citação", tipo: saida, linha: 1, coluna: 3}
+  - {id: conferir, rotulo: "Conferir citação", tipo: processamento, linha: 1, coluna: 4}
+  - {id: chute, rotulo: "Chute plausível", tipo: risco, linha: 2, coluna: 2}
+  - {id: placar, rotulo: "Placar só acurácia", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: pergunta, para: modelo, rotulo: envia}
+  - {de: contexto, para: modelo, rotulo: fonte}
+  - {de: modelo, para: fato, rotulo: busca}
+  - {de: fato, para: citacao, rotulo: "sim: cita"}
+  - {de: fato, para: nao_sei, rotulo: "não: diz"}
+  - {de: fato, para: chute, rotulo: "não: chuta"}
+  - {de: placar, para: chute, rotulo: premia}
+  - {de: citacao, para: conferir, rotulo: "existe?"}
+modulo:
+  alimenta: []

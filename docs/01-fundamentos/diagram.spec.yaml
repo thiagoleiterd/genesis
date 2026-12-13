@@ -18,7 +18,7 @@ conceitos:
   estado: escrito
 - id: alucinacao
   rotulo: Alucinação
-  estado: pendente
+  estado: escrito
 - id: structured-output
   rotulo: Structured output
   estado: pendente

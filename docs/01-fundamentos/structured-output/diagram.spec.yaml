@@ -1,0 +1,25 @@
+titulo: Structured output
+colunas: 6
+nos:
+  - {id: schema, rotulo: "Schema (JSON)", tipo: entrada, linha: 0, coluna: 2}
+  - {id: ticket, rotulo: Ticket, tipo: entrada, linha: 1, coluna: 0}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 1}
+  - {id: decod, rotulo: "Decodificação restrita", tipo: decisao, linha: 1, coluna: 2}
+  - {id: json, rotulo: "JSON válido", tipo: saida, linha: 1, coluna: 3}
+  - {id: validar, rotulo: "Validar no código", tipo: processamento, linha: 1, coluna: 4}
+  - {id: fila, rotulo: "Fila do sistema", tipo: saida, linha: 1, coluna: 5}
+  - {id: livre, rotulo: "Texto livre quebra", tipo: risco, linha: 2, coluna: 1}
+  - {id: recusa, rotulo: "Recusa ou corte", tipo: risco, linha: 2, coluna: 2}
+  - {id: errado, rotulo: "Válido, mas errado", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: ticket, para: modelo, rotulo: entra}
+  - {de: schema, para: decod, rotulo: "só estas formas"}
+  - {de: modelo, para: decod, rotulo: "sorteia tokens"}
+  - {de: decod, para: json, rotulo: "forma ok"}
+  - {de: json, para: validar, rotulo: lê}
+  - {de: validar, para: fila, rotulo: aceita}
+  - {de: modelo, para: livre, rotulo: "sem schema"}
+  - {de: decod, para: recusa, rotulo: "pode fugir"}
+  - {de: json, para: errado, rotulo: "forma não é verdade"}
+modulo:
+  alimenta: []

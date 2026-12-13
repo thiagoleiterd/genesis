@@ -1,0 +1,164 @@
+fontes:
+- id: claude-structured-outputs
+  titulo: Structured outputs
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que a feature faz, como é enviada, custos, limites do schema e casos em que a saída pode não seguir o schema. Comportamento específico de um fornecedor.
+- id: openai-structured-outputs
+  titulo: Structured model outputs
+  autor: OpenAI
+  url: https://platform.openai.com/docs/guides/structured-outputs
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Diferença entre JSON mode e Structured Outputs, o que o schema não garante e quando usar function calling. Comportamento específico de um fornecedor.
+- id: json-schema-org
+  titulo: JSON Schema
+  autor: JSON Schema (comunidade e especificação)
+  url: https://json-schema.org/
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que é JSON Schema e para que serve a validação, independente de fornecedor (fonte neutra).
+afirmacoes:
+- id: 1
+  fonte: claude-structured-outputs
+  localizador: abertura da página
+  tipo: parafrase
+  trecho: ensuring valid, parseable output for downstream processing
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: openai-structured-outputs
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: JSON is one of the most widely used formats in the world for applications to exchange data.
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: json-schema-org
+  localizador: seção Why JSON Schema?
+  tipo: parafrase
+  trecho: JSON Schema is the vocabulary that enables JSON data consistency, validity, and interoperability at scale.
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: claude-structured-outputs
+  localizador: seção Why use structured outputs
+  tipo: parafrase
+  trecho: Claude can generate malformed JSON responses or invalid tool inputs that break your applications
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: claude-structured-outputs
+  localizador: seção Why use structured outputs
+  tipo: parafrase
+  trecho: Structured outputs guarantee schema-compliant responses through constrained decoding
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: claude-structured-outputs
+  localizador: seção How it works, passo 2
+  tipo: parafrase
+  trecho: The request carries the schema in
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: openai-structured-outputs
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: validate any business rules that the schema does not express
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: openai-structured-outputs
+  localizador: seção Structured Outputs vs JSON mode
+  tipo: parafrase
+  trecho: While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence.
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: openai-structured-outputs
+  localizador: seção Structured Outputs vs JSON mode
+  tipo: parafrase
+  trecho: We recommend always using Structured Outputs instead of JSON mode when possible.
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: claude-structured-outputs
+  localizador: seção Grammar compilation and caching
+  tipo: parafrase
+  trecho: The first time you use a specific schema, there is additional latency while the grammar compiles.
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: claude-structured-outputs
+  localizador: seção Grammar compilation and caching
+  tipo: parafrase
+  trecho: Compiled grammars are cached for 24 hours from last use
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: claude-structured-outputs
+  localizador: seção Prompt modification and token costs
+  tipo: parafrase
+  trecho: Claude automatically receives an additional system prompt explaining the expected output format.
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: claude-structured-outputs
+  localizador: seção JSON Schema limitations, Not supported
+  tipo: parafrase
+  trecho: Recursive schemas
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: claude-structured-outputs
+  localizador: seção JSON Schema limitations, Not supported
+  tipo: parafrase
+  trecho: Numerical constraints (such as
+  verificado_em: 2026-12-12
+- id: 15
+  fonte: claude-structured-outputs
+  localizador: seção Tips for reducing schema complexity
+  tipo: parafrase
+  trecho: Each optional parameter roughly doubles a portion of the grammar
+  verificado_em: 2026-12-12
+- id: 16
+  fonte: claude-structured-outputs
+  localizador: seção Schema complexity limits, Explicit limits (tabela, linha Optional parameters)
+  tipo: parafrase
+  trecho: Total optional parameters across all strict tool schemas and JSON output schemas.
+  verificado_em: 2026-12-12
+- id: 17
+  fonte: claude-structured-outputs
+  localizador: seção Invalid outputs, Refusals
+  tipo: parafrase
+  trecho: the refusal message takes precedence over schema constraints
+  verificado_em: 2026-12-12
+- id: 18
+  fonte: claude-structured-outputs
+  localizador: seção Invalid outputs, Token limit reached
+  tipo: parafrase
+  trecho: The output might be incomplete and not match your schema.
+  verificado_em: 2026-12-12
+- id: 19
+  fonte: claude-structured-outputs
+  localizador: seção Invalid outputs, Enum value casing
+  tipo: parafrase
+  trecho: Compare enum values case-insensitively
+  verificado_em: 2026-12-12
+- id: 20
+  fonte: json-schema-org
+  localizador: seção Why JSON Schema?, Streamline testing and validation
+  tipo: parafrase
+  trecho: Define constraints for your data structures to catch and prevent errors, inconsistencies, and invalid data.
+  verificado_em: 2026-12-12
+- id: 21
+  fonte: claude-structured-outputs
+  localizador: seção Feature compatibility, Incompatible with
+  tipo: parafrase
+  trecho: Citations require interleaving citation blocks with text, which conflicts with strict JSON schema constraints.
+  verificado_em: 2026-12-12
+- id: 22
+  fonte: claude-structured-outputs
+  localizador: seção Feature compatibility, Incompatible with
+  tipo: parafrase
+  trecho: Prefilling is incompatible with JSON outputs.
+  verificado_em: 2026-12-12
+- id: 23
+  fonte: openai-structured-outputs
+  localizador: seção When to use Structured Outputs via function calling vs via text.format
+  tipo: parafrase
+  trecho: If you are connecting the model to tools, functions, data, etc. in your system, then you should use function calling
+  verificado_em: 2026-12-12

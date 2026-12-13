@@ -21,7 +21,7 @@ conceitos:
   estado: escrito
 - id: structured-output
   rotulo: Structured output
-  estado: pendente
+  estado: escrito
 - id: embeddings
   rotulo: Embeddings
   estado: escrito

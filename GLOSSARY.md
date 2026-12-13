@@ -34,12 +34,14 @@
 
 ## D
 
+- **Decodificação restrita** — Geração em que, a cada passo, só tokens que mantêm a resposta dentro do schema podem ser sorteados (*constrained decoding*). [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Dimensão** — Cada posição (cada número) de um vetor; o número de dimensões é o tamanho do vetor. [embeddings](docs/01-fundamentos/embeddings/README.md)
 
 ## E
 
 - **Embedding** — Representação numérica de um texto, na prática um vetor produzido por um modelo, em que textos de significado parecido ficam próximos. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Enum** — Lista fechada de valores permitidos para um campo. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Época** — Uma passada completa do treino por todos os exemplos do conjunto de treino. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Expansão de chunks** — Pós-processamento que, para cada chunk encontrado, traz também os vizinhos dentro de uma janela. [chunking](docs/02-rag/chunking/README.md)
 
@@ -51,6 +53,9 @@
 ## J
 
 - **Janela de contexto** — Todo o texto que o modelo consegue consultar numa chamada, incluindo a resposta que ele gera, com tamanho máximo medido em tokens. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
+- **JSON** — Formato de texto, muito usado para aplicações trocarem dados, com objetos de pares chave-valor, listas, textos, números e booleanos. [structured-output](docs/01-fundamentos/structured-output/README.md)
+- **JSON mode** — Modo mais antigo que garante apenas JSON válido, sem garantir que ele siga um schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
+- **JSON Schema** — Padrão para descrever a estrutura de dados em JSON e validá-los. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
 ## L
 
@@ -82,12 +87,15 @@
 ## R
 
 - **RAG** — *retrieval-augmented generation*: método que busca informação relevante numa base de conhecimento e a anexa ao prompt do usuário. [chunking](docs/02-rag/chunking/README.md)
+- **Recusa** — Resposta em que o modelo se recusa a atender o pedido por motivo de segurança, e que pode não seguir o schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
 ## S
 
+- **Schema** — Descrição formal da estrutura esperada de um dado: campos, tipos e valores permitidos. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Structured output** — Recurso de API que restringe a resposta do modelo a um schema, para que o resultado seja válido e analisável pelo código. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
 ## T
 

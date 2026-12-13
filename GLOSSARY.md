@@ -12,6 +12,7 @@
 - **Amostragem** — Passo em que o modelo sorteia o próximo token de acordo com as probabilidades que calculou, em vez de pegar sempre o mais provável. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Ancoragem** — Basear a resposta em trechos do texto fornecido (*grounding*), de modo que cada afirmação possa ser conferida na fonte. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
 - **Aprendizado em contexto** — Capacidade do modelo de se adaptar a uma tarefa só com o que está no prompt (instruções e exemplos), sem atualizar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Argumentos** — Valores que o modelo escolhe para os parâmetros da tool numa tool call. [tool-use](docs/03-agentes/tool-use/README.md)
 
 ## B
 
@@ -115,6 +116,11 @@
 - **Temperatura** — Número que reformata as probabilidades antes do sorteio: valores baixos concentram a escolha nos tokens mais prováveis. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Token** — Pedaço de texto (palavra, subpalavra ou símbolo) que o modelo lê e gera, e que a API conta e cobra. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Tokenizador** — Programa que converte texto em uma lista de ids de tokens e converte de volta. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Tool** — Operação que o desenvolvedor define para o modelo, com nome, descrição e schema dos parâmetros. [tool-use](docs/03-agentes/tool-use/README.md)
+- **Tool call** — Pedido que o modelo emite para usar uma tool, com o nome dela e os argumentos escolhidos. [tool-use](docs/03-agentes/tool-use/README.md)
+- **Tool result** — Resposta que o código devolve ao modelo depois de executar a tool, incluindo mensagens de erro. [tool-use](docs/03-agentes/tool-use/README.md)
+- **Tool use** — Contrato em que o modelo devolve o pedido estruturado de uma operação (nome da tool e argumentos), o código executa e o resultado volta à conversa; também chamado de function calling. [tool-use](docs/03-agentes/tool-use/README.md)
+- **tool_choice** — Parâmetro da API que permite exigir que o modelo chame uma tool, em vez de deixar a escolha para ele; nem todo modelo aceita. [tool-use](docs/03-agentes/tool-use/README.md)
 - **Top-p** — Limiar de probabilidade acumulada: só os tokens mais prováveis cuja soma alcança o limiar entram no sorteio. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Truncamento** — Corte do texto que passa do limite de entrada do modelo, que passa a considerar só o início. [embeddings](docs/01-fundamentos/embeddings/README.md)
 

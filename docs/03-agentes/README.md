@@ -9,7 +9,7 @@ Como o modelo passa de responder a agir: chamar ferramentas, decidir passos em l
 <!-- auto:conceitos:start -->
 | Conceito | Release | Estado | Resumo |
 | --- | --- | --- | --- |
-| Tool use | R1 | a fazer | — |
+| [Tool use](tool-use/README.md) | R1 | verificado | Como o modelo passa de escrever texto a pedir ações: ele devolve qual tool chamar e com quais argumentos, o código valida, executa e devolve o resultado. Mostra o laço de ida e volta, por que o modelo às vezes só promete chamar, como tratar chamadas inválidas e o custo em tokens de cada tool. |
 | Agentes | R1 | a fazer | — |
 | Multi-agente | R3 | a fazer | — |
 | MCP | R2 | a fazer | — |

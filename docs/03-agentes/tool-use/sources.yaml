@@ -1,0 +1,210 @@
+fontes:
+- id: claude-how-tool-use-works
+  titulo: How tool use works
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: O contrato de tool use (o modelo nunca executa nada), o laço agêntico, quando usar e quando não usar tools. Comportamento descrito para a API da Anthropic.
+- id: claude-handle-tool-calls
+  titulo: Handle tool calls
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: Formato de tool_use e tool_result, ids, ordem das mensagens, tratamento de erros e chamadas inválidas. Comportamento descrito para a API da Anthropic.
+- id: claude-define-tools
+  titulo: Define tools
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: Partes de uma definição de tool (nome, descrição, schema) e boas práticas para descrições. Comportamento descrito para a API da Anthropic.
+- id: claude-tool-use-overview
+  titulo: Tool use with Claude
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: Quando o modelo chama uma tool, como orientar isso pelo prompt de sistema e por tool_choice, parâmetros faltando e custo em tokens (valores sujeitos a mudança).
+- id: openai-function-calling
+  titulo: Function calling
+  autor: OpenAI
+  url: https://platform.openai.com/docs/guides/function-calling
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: 'Mesmo conceito em outro fornecedor: fluxo em cinco passos, limites de chamadas, boas práticas de definição, custo em tokens e chamadas em paralelo.'
+afirmacoes:
+- id: 1
+  fonte: claude-how-tool-use-works
+  localizador: seção The tool-use contract
+  tipo: parafrase
+  trecho: The model never runs anything on its own. It emits a structured request
+  verificado_em: '2026-12-13'
+- id: 2
+  fonte: openai-function-calling
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Function calling (also known as tool calling) provides a powerful and flexible way for OpenAI models to interface with external systems
+  verificado_em: '2026-12-13'
+- id: 3
+  fonte: claude-define-tools
+  localizador: seção Specifying client tools (tabela de parâmetros)
+  tipo: parafrase
+  trecho: A JSON Schema object defining the expected parameters for the tool.
+  verificado_em: '2026-12-13'
+- id: 4
+  fonte: claude-how-tool-use-works
+  localizador: seção The agentic loop (client tools)
+  tipo: parafrase
+  trecho: 'every tool call is a round trip: the model asks, you execute, you report back, the model continues'
+  verificado_em: '2026-12-13'
+- id: 5
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling results from client tools
+  tipo: parafrase
+  trecho: This is used to match up the tool results later.
+  verificado_em: '2026-12-13'
+- id: 6
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling results from client tools (requisitos de formato)
+  tipo: parafrase
+  trecho: must immediately follow their corresponding tool use blocks
+  verificado_em: '2026-12-13'
+- id: 7
+  fonte: claude-how-tool-use-works
+  localizador: seção The agentic loop (client tools)
+  tipo: parafrase
+  trecho: The loop exits on any other stop reason
+  verificado_em: '2026-12-13'
+- id: 8
+  fonte: claude-tool-use-overview
+  localizador: seção When Claude uses tools
+  tipo: parafrase
+  trecho: whether to call a tool or respond directly
+  verificado_em: '2026-12-13'
+- id: 9
+  fonte: claude-tool-use-overview
+  localizador: seção When Claude uses tools
+  tipo: parafrase
+  trecho: This boundary is steerable through your system prompt.
+  verificado_em: '2026-12-13'
+- id: 10
+  fonte: claude-tool-use-overview
+  localizador: seção When Claude uses tools
+  tipo: parafrase
+  trecho: To require a tool call rather than rely on prompting, set
+  verificado_em: '2026-12-13'
+- id: 11
+  fonte: claude-define-tools
+  localizador: seção Controlling Claude’s output (Forcing tool use, tabela de restrições)
+  tipo: parafrase
+  trecho: Not every model and setting supports forced tool use.
+  verificado_em: '2026-12-13'
+- id: 12
+  fonte: claude-tool-use-overview
+  localizador: seção When required parameters are missing
+  tipo: parafrase
+  trecho: Claude Opus is much more likely to recognize that a parameter is missing and ask for it
+  verificado_em: '2026-12-13'
+- id: 13
+  fonte: claude-define-tools
+  localizador: seção Best practices for tool definitions
+  tipo: parafrase
+  trecho: This is by far the most important factor in tool performance.
+  verificado_em: '2026-12-13'
+- id: 14
+  fonte: openai-function-calling
+  localizador: seção Best practices for defining functions, item 3
+  tipo: parafrase
+  trecho: Offload the burden from the model and use code where possible.
+  verificado_em: '2026-12-13'
+- id: 15
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling errors with is_error, Invalid tool call
+  tipo: parafrase
+  trecho: try the request again with more-detailed
+  verificado_em: '2026-12-13'
+- id: 16
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling errors with is_error, Invalid tool call
+  tipo: parafrase
+  trecho: To eliminate invalid tool calls entirely, use strict tool use
+  verificado_em: '2026-12-13'
+- id: 17
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling errors with is_error
+  tipo: parafrase
+  trecho: so limit how many retries your loop allows
+  verificado_em: '2026-12-13'
+- id: 18
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling errors with is_error, Tool execution error
+  tipo: parafrase
+  trecho: Write instructive error messages.
+  verificado_em: '2026-12-13'
+- id: 19
+  fonte: openai-function-calling
+  localizador: seção The tool calling flow
+  tipo: parafrase
+  trecho: Set a deadline and a maximum number of function calls for the whole task.
+  verificado_em: '2026-12-13'
+- id: 20
+  fonte: openai-function-calling
+  localizador: seção Token Usage
+  tipo: parafrase
+  trecho: callable function definitions count against
+  verificado_em: '2026-12-13'
+- id: 21
+  fonte: claude-tool-use-overview
+  localizador: seção Pricing
+  tipo: parafrase
+  trecho: the API also automatically includes a special system prompt for the model that enables tool use
+  verificado_em: '2026-12-13'
+- id: 22
+  fonte: claude-tool-use-overview
+  localizador: seção Pricing (tabela, Claude Opus 5.5, tool choice auto ou none)
+  tipo: parafrase
+  trecho: 286 tokens
+  verificado_em: '2026-12-13'
+- id: 23
+  fonte: openai-function-calling
+  localizador: seção Best practices for defining functions, item 4
+  tipo: parafrase
+  trecho: Aim for fewer than 20 functions available at the start of a turn
+  verificado_em: '2026-12-13'
+- id: 24
+  fonte: claude-how-tool-use-works
+  localizador: seção When to use tools (and when not to)
+  tipo: parafrase
+  trecho: Actions with side effects. Sending an email, writing a file, updating a record.
+  verificado_em: '2026-12-13'
+- id: 25
+  fonte: claude-how-tool-use-works
+  localizador: seção When to use tools (and when not to)
+  tipo: parafrase
+  trecho: Tool-calling latency would dominate a trivial response
+  verificado_em: '2026-12-13'
+- id: 26
+  fonte: claude-how-tool-use-works
+  localizador: seção When to use tools (and when not to)
+  tipo: parafrase
+  trecho: The model can answer from training alone
+  verificado_em: '2026-12-13'
+- id: 27
+  fonte: claude-handle-tool-calls
+  localizador: seção Handling results from client tools
+  tipo: parafrase
+  trecho: Tool results often carry content from sources outside your control
+  verificado_em: '2026-12-13'
+- id: 28
+  fonte: openai-function-calling
+  localizador: seção Parallel function calling
+  tipo: parafrase
+  trecho: The model may choose to call multiple functions in a single turn
+  verificado_em: '2026-12-13'

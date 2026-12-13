@@ -3,7 +3,7 @@ colunas: 2
 conceitos:
 - id: tool-use
   rotulo: Tool use
-  estado: pendente
+  estado: escrito
 - id: agentes
   rotulo: Agentes
   estado: pendente
@@ -19,4 +19,8 @@ conceitos:
 - id: human-in-the-loop
   rotulo: Human-in-the-loop
   estado: pendente
-arestas: []
+arestas:
+- de: tool-use
+  para: agentes
+- de: tool-use
+  para: mcp

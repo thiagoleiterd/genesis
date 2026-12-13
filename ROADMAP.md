@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **6/39** cards verificados.
+Progresso: **7/39** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Progresso: **6/39** cards verificados.
 | 01-fundamentos | [Temperatura e top-p](docs/01-fundamentos/temperatura-e-top-p/README.md) | R1 | tokens | verificado | 1/2 ok (1 video) | sim |
 | 01-fundamentos | [Prompting](docs/01-fundamentos/prompting/README.md) | R2 | tokens | verificado | 2/2 ok | — |
 | 01-fundamentos | [Fine-tuning](docs/01-fundamentos/fine-tuning/README.md) | R3 | prompting | verificado | 2/3 ok (1 paga_login) | — |
-| 01-fundamentos | Janela de contexto | R2 | tokens | a fazer | 1/2 ok (1 video) | — |
+| 01-fundamentos | [Janela de contexto](docs/01-fundamentos/janela-de-contexto/README.md) | R2 | tokens | verificado | 1/2 ok (1 video) | — |
 | 01-fundamentos | Alucinação | R2 | janela-de-contexto, temperatura-e-top-p | a fazer | 2/2 ok | — |
 | 01-fundamentos | Structured output | R2 | prompting | a fazer | 2/2 ok | — |
 | 01-fundamentos | [Embeddings](docs/01-fundamentos/embeddings/README.md) | R1 | tokens | verificado | 3/3 ok | — |

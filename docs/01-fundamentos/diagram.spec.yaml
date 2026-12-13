@@ -15,7 +15,7 @@ conceitos:
   estado: escrito
 - id: janela-de-contexto
   rotulo: Janela de contexto
-  estado: pendente
+  estado: escrito
 - id: alucinacao
   rotulo: Alucinação
   estado: pendente
@@ -40,3 +40,5 @@ arestas:
   para: fine-tuning
 - de: prompting
   para: structured-output
+- de: janela-de-contexto
+  para: alucinacao

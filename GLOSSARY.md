@@ -23,8 +23,11 @@
 - **Chunking** — Processo de dividir um texto grande em segmentos menores antes de gerar os embeddings. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking de tamanho fixo** — Divisão do texto a cada N tokens, sem olhar o conteúdo. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking por estrutura** — Divisão do texto onde o próprio documento já divide (seções, parágrafos, títulos). [chunking](docs/02-rag/chunking/README.md)
+- **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Context rot** — Perda de precisão e de lembrança do modelo à medida que o contexto cresce, mesmo antes de a janela encher. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
+- **Curva em U** — Padrão de desempenho em que o modelo aproveita melhor a informação do começo e do fim do contexto e pior a do meio. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 
 ## D
 
@@ -42,6 +45,10 @@
 - **Few-shot** — Uso do modelo com alguns exemplos da tarefa dentro do próprio prompt, sem alterar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Fine-tuning** — Continuar o treinamento de um modelo já pré-treinado com exemplos da sua tarefa, o que muda os pesos dele. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 
+## J
+
+- **Janela de contexto** — Todo o texto que o modelo consegue consultar numa chamada, incluindo a resposta que ele gera, com tamanho máximo medido em tokens. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
+
 ## L
 
 - **Logits** — Pontuações brutas que o modelo calcula para cada token, antes de virarem probabilidades. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
@@ -49,6 +56,7 @@
 
 ## M
 
+- **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Modelo base** — Modelo de linguagem já pré-treinado em muito texto, antes de ser especializado numa tarefa. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Modelo de embedding** — Rede neural treinada para transformar um texto em um vetor que preserva o significado como distância. [embeddings](docs/01-fundamentos/embeddings/README.md)
 

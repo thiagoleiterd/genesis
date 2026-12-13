@@ -1,0 +1,25 @@
+titulo: Janela de contexto
+colunas: 5
+nos:
+  - {id: compactacao, rotulo: Compactação, tipo: processamento, linha: 0, coluna: 0}
+  - {id: limite, rotulo: "Limite estourado", tipo: risco, linha: 0, coluna: 1}
+  - {id: meio, rotulo: "Meio se perde", tipo: risco, linha: 0, coluna: 2}
+  - {id: sistema, rotulo: "Prompt de sistema", tipo: entrada, linha: 1, coluna: 0}
+  - {id: janela, rotulo: "Janela de contexto", tipo: decisao, linha: 1, coluna: 1}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 2}
+  - {id: resposta, rotulo: Resposta, tipo: saida, linha: 1, coluna: 3}
+  - {id: documentos, rotulo: Documentos, tipo: entrada, linha: 2, coluna: 0}
+  - {id: historico, rotulo: "Histórico", tipo: entrada, linha: 2, coluna: 1}
+arestas:
+  - {de: sistema, para: janela, rotulo: regras}
+  - {de: documentos, para: janela, rotulo: fatos}
+  - {de: historico, para: janela, rotulo: "turnos anteriores"}
+  - {de: janela, para: modelo, rotulo: "tudo junto"}
+  - {de: modelo, para: resposta, rotulo: gera}
+  - {de: resposta, para: historico, rotulo: "volta no próximo turno"}
+  - {de: janela, para: limite, rotulo: "não cabe"}
+  - {de: modelo, para: meio, rotulo: "lê pior"}
+  - {de: limite, para: compactacao, rotulo: "resume o antigo"}
+  - {de: compactacao, para: janela, rotulo: "cabe de novo"}
+modulo:
+  alimenta: [alucinacao]

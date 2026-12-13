@@ -1,0 +1,162 @@
+fontes:
+- id: claude-context-windows
+  titulo: Context windows
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que a janela de contexto contém, como o histórico se acumula a cada turno, tamanhos por modelo, comportamento ao estourar, compactação e context rot. Comportamento específico de um fornecedor.
+- id: liu-lost-in-the-middle-2023
+  titulo: 'Lost in the Middle: How Language Models Use Long Contexts'
+  autor: Nelson F. Liu et al.
+  url: https://arxiv.org/html/2307.03172
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: Medição independente de fornecedor de como a posição da informação relevante dentro de um contexto longo muda a precisão do modelo (curva em U), com modelos de 2023.
+afirmacoes:
+- id: 1
+  fonte: claude-context-windows
+  localizador: seção How the context window works, primeiro parágrafo
+  tipo: parafrase
+  trecho: all the text a language model can reference when generating a response, including the response itself
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: claude-context-windows
+  localizador: seção How the context window works, primeiro parágrafo
+  tipo: parafrase
+  trecho: This is different from the large corpus of data the language model was trained on
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: claude-context-windows
+  localizador: seção How the context window works, parágrafo após a lista de etapas
+  tipo: parafrase
+  trecho: Everything in the request counts toward the context window
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: claude-context-windows
+  localizador: seção How the context window works, parágrafo após a lista de etapas
+  tipo: parafrase
+  trecho: The output Claude generates for the turn, including its extended thinking, counts too.
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: claude-context-windows
+  localizador: seção How the context window works, último parágrafo
+  tipo: parafrase
+  trecho: To estimate a request before you send it, use the token counting API.
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: claude-context-windows
+  localizador: seção How the context window works, lista Progressive token accumulation
+  tipo: parafrase
+  trecho: each user message and assistant response accumulates within the context window, and previous turns are preserved completely
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: claude-context-windows
+  localizador: seção Manage context with compaction, último parágrafo
+  tipo: parafrase
+  trecho: prompt caching changes what you pay for those tokens, not whether they count
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: claude-context-windows
+  localizador: seção Context window sizes by model
+  tipo: parafrase
+  trecho: These models have a 1M-token context window
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: claude-context-windows
+  localizador: seção Context window sizes by model
+  tipo: parafrase
+  trecho: Other Claude models have a 200k-token context window.
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: claude-context-windows
+  localizador: seção Context window sizes by model
+  tipo: parafrase
+  trecho: can generate up to 128k output tokens
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: claude-context-windows
+  localizador: seção Context window overflow behavior
+  tipo: parafrase
+  trecho: the API returns a 400
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: claude-context-windows
+  localizador: seção Context window overflow behavior
+  tipo: parafrase
+  trecho: If generation then reaches the context window limit, it stops with
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: claude-context-windows
+  localizador: seção Manage context with compaction
+  tipo: parafrase
+  trecho: Compaction automatically summarizes earlier parts of the conversation on the server
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: claude-context-windows
+  localizador: seção Manage context with compaction
+  tipo: parafrase
+  trecho: It is available in beta for Claude 4.6 and later models
+  verificado_em: 2026-12-12
+- id: 15
+  fonte: claude-context-windows
+  localizador: seção Manage context with compaction, lista de estratégias de context editing
+  tipo: parafrase
+  trecho: 'Tool result clearing: Clear old tool results in agentic workflows'
+  verificado_em: 2026-12-12
+- id: 16
+  fonte: claude-context-windows
+  localizador: seção How the context window works, primeiro parágrafo
+  tipo: parafrase
+  trecho: As token count grows, accuracy and recall degrade, a phenomenon known as context rot.
+  verificado_em: 2026-12-12
+- id: 17
+  fonte: claude-context-windows
+  localizador: seção How the context window works, primeiro parágrafo
+  tipo: parafrase
+  trecho: just as important as how much space is available
+  verificado_em: 2026-12-12
+- id: 18
+  fonte: liu-lost-in-the-middle-2023
+  localizador: Abstract
+  tipo: parafrase
+  trecho: performance is often highest when relevant information occurs at the beginning or end of the input context
+  verificado_em: 2026-12-12
+- id: 19
+  fonte: liu-lost-in-the-middle-2023
+  localizador: seção 2.3, primeiro parágrafo após o gráfico
+  tipo: parafrase
+  trecho: multi-document QA performance can drop by more than 20%
+  verificado_em: 2026-12-12
+- id: 20
+  fonte: liu-lost-in-the-middle-2023
+  localizador: seção 2.3, primeiro parágrafo após o gráfico
+  tipo: parafrase
+  trecho: performance in 20- and 30-document settings is lower than performance without any input documents
+  verificado_em: 2026-12-12
+- id: 21
+  fonte: liu-lost-in-the-middle-2023
+  localizador: seção 1 (Introduction), parágrafo sobre multi-document QA
+  tipo: parafrase
+  trecho: extended-context models are not necessarily better at using their input context
+  verificado_em: 2026-12-12
+- id: 22
+  fonte: liu-lost-in-the-middle-2023
+  localizador: seção 1 (Introduction), parágrafo sobre o estudo de caso de retriever-reader
+  tipo: parafrase
+  trecho: using 50 documents instead of 20 retrieved documents only marginally improves performance
+  verificado_em: 2026-12-12
+- id: 23
+  fonte: liu-lost-in-the-middle-2023
+  localizador: seção 3, legenda da Figura 7
+  tipo: parafrase
+  trecho: some models show perfect accuracy on this synthetic task
+  verificado_em: 2026-12-12
+- id: 24
+  fonte: claude-context-windows
+  localizador: seção Context window sizes by model
+  tipo: parafrase
+  trecho: on Claude Haiku 5.5, where prompts over 100,000 tokens cost more
+  verificado_em: 2026-12-12

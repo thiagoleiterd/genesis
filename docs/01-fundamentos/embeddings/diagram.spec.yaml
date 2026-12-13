@@ -1,0 +1,21 @@
+titulo: Embeddings
+colunas: 5
+nos:
+  - {id: documento, rotulo: Documento, tipo: entrada, linha: 0, coluna: 1}
+  - {id: consulta, rotulo: Consulta, tipo: entrada, linha: 2, coluna: 1}
+  - {id: modelo, rotulo: "Modelo de embedding", tipo: processamento, linha: 1, coluna: 1}
+  - {id: vetor, rotulo: "Vetor (384 números)", tipo: processamento, linha: 1, coluna: 2}
+  - {id: similaridade, rotulo: "Similaridade (cosseno)", tipo: decisao, linha: 1, coluna: 3}
+  - {id: ranking, rotulo: Ranking, tipo: saida, linha: 1, coluna: 4}
+  - {id: corte, rotulo: "Texto cortado no limite", tipo: risco, linha: 1, coluna: 0}
+  - {id: errado, rotulo: "Vizinho errado", tipo: risco, linha: 2, coluna: 4}
+arestas:
+  - {de: documento, para: modelo, rotulo: "uma vez por documento"}
+  - {de: consulta, para: modelo, rotulo: "a cada busca"}
+  - {de: modelo, para: vetor, rotulo: gera}
+  - {de: modelo, para: corte, rotulo: excede}
+  - {de: vetor, para: similaridade, rotulo: compara}
+  - {de: similaridade, para: ranking, rotulo: ordena}
+  - {de: ranking, para: errado, rotulo: "1º pode errar"}
+modulo:
+  alimenta: []

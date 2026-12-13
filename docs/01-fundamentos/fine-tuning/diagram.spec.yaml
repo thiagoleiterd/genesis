@@ -1,0 +1,21 @@
+titulo: Fine-tuning
+colunas: 5
+nos:
+  - {id: prompt, rotulo: "Prompt (baseline)", tipo: entrada, linha: 1, coluna: 0}
+  - {id: dados, rotulo: "Dados de treino", tipo: processamento, linha: 1, coluna: 1}
+  - {id: treino, rotulo: "Treino LoRA", tipo: processamento, linha: 1, coluna: 2}
+  - {id: adaptador, rotulo: Adaptador, tipo: saida, linha: 1, coluna: 3}
+  - {id: avaliacao, rotulo: "Avaliação", tipo: decisao, linha: 1, coluna: 4}
+  - {id: base, rotulo: "Modelo base", tipo: entrada, linha: 0, coluna: 2}
+  - {id: dependencia, rotulo: "Depende do modelo base", tipo: risco, linha: 0, coluna: 3}
+  - {id: fatos, rotulo: "Fatos que mudam", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: prompt, para: dados, rotulo: "casos de falha"}
+  - {de: dados, para: treino, rotulo: "entrada e saída"}
+  - {de: base, para: treino, rotulo: "pesos congelados"}
+  - {de: treino, para: adaptador, rotulo: "matrizes A e B"}
+  - {de: adaptador, para: avaliacao, rotulo: "mede no teste"}
+  - {de: adaptador, para: dependencia, rotulo: "só soma ao base"}
+  - {de: adaptador, para: fatos, rotulo: "não acompanha"}
+modulo:
+  alimenta: []

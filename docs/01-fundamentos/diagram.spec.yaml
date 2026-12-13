@@ -12,7 +12,7 @@ conceitos:
   estado: escrito
 - id: fine-tuning
   rotulo: Fine-tuning
-  estado: pendente
+  estado: escrito
 - id: janela-de-contexto
   rotulo: Janela de contexto
   estado: pendente
@@ -24,7 +24,7 @@ conceitos:
   estado: pendente
 - id: embeddings
   rotulo: Embeddings
-  estado: pendente
+  estado: escrito
 arestas:
 - de: tokens
   para: temperatura-e-top-p

@@ -1,0 +1,154 @@
+fontes:
+- id: claude-embeddings
+  titulo: Embeddings
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/embeddings
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: O que é um embedding, o fato de a Anthropic não ter modelo próprio e o comportamento dos modelos da Voyage AI (dimensões, normalização, input_type, quantização, truncamento de vetores). Comportamento
+    específico de um fornecedor.
+- id: openai-embeddings
+  titulo: Vector embeddings
+  autor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/embeddings
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Definição de embedding como vetor, similaridade de cosseno, tamanhos de vetor, limite de entrada, cobrança por token e redução de dimensões nos modelos text-embedding-3. Comportamento específico
+    de um fornecedor.
+- id: reimers-sbert-2019
+  titulo: 'Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks'
+  autor: Nils Reimers e Iryna Gurevych
+  url: https://arxiv.org/html/1908.10084
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: Por que comparar textos par a par com um modelo de linguagem é inviável em escala e como vetores de tamanho fixo comparados por cosseno resolvem isso (fonte neutra, independente de fornecedor).
+afirmacoes:
+- id: 1
+  fonte: claude-embeddings
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Text embeddings are numerical representations of text that let you measure semantic similarity.
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: openai-embeddings
+  localizador: seção What are embeddings?
+  tipo: parafrase
+  trecho: An embedding is a vector (list) of floating point numbers. The distance between two vectors measures their relatedness.
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: reimers-sbert-2019
+  localizador: seção 1 (Introduction), nota sobre "semantically meaningful"
+  tipo: parafrase
+  trecho: semantically similar sentences are close in vector space
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: reimers-sbert-2019
+  localizador: seção 1 (Introduction), parágrafo sobre a arquitetura siamesa
+  tipo: parafrase
+  trecho: fixed-sized vectors for input sentences can be derived
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: openai-embeddings
+  localizador: seção How to get embeddings, parágrafo após a resposta de exemplo
+  tipo: parafrase
+  trecho: the length of the embedding vector is 1536 for text-embedding-3-small or 3072 for text-embedding-3-large
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: claude-embeddings
+  localizador: seção Available models, tabela de modelos de última geração (voyage-4)
+  tipo: parafrase
+  trecho: 1024 (default), 256, 512, 2048
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: openai-embeddings
+  localizador: seção FAQ, Which distance function should I use?
+  tipo: parafrase
+  trecho: We recommend cosine similarity. OpenAI embeddings have unit length, so you can compute cosine similarity with a dot product.
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: claude-embeddings
+  localizador: seção FAQ, Which similarity function should I use?
+  tipo: parafrase
+  trecho: Cosine similarity is equivalent to dot-product similarity, although the latter can be computed more quickly.
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: reimers-sbert-2019
+  localizador: Abstract
+  tipo: parafrase
+  trecho: Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: reimers-sbert-2019
+  localizador: Abstract
+  tipo: parafrase
+  trecho: This reduces the effort for finding the most similar pair from 65 hours with BERT / RoBERTa to about 5 seconds with SBERT
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: openai-embeddings
+  localizador: seção Embedding models, tabela (coluna Max input)
+  tipo: parafrase
+  trecho: Max input
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: claude-embeddings
+  localizador: seção Available models, tabela de modelos de última geração (coluna Context length)
+  tipo: parafrase
+  trecho: Context length
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: claude-embeddings
+  localizador: seção How to get embeddings with Anthropic
+  tipo: parafrase
+  trecho: Anthropic does not offer its own embedding model.
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: claude-embeddings
+  localizador: seção FAQ, When and how should I use the input_type parameter?
+  tipo: parafrase
+  trecho: Specifying whether input text is a query or document can create better dense vector representations for retrieval
+  verificado_em: 2026-12-12
+- id: 15
+  fonte: openai-embeddings
+  localizador: seção Reducing embedding dimensions
+  tipo: parafrase
+  trecho: When you change the dimension manually, you need to be sure to normalize the dimensions of the embedding
+  verificado_em: 2026-12-12
+- id: 16
+  fonte: openai-embeddings
+  localizador: seção What are embeddings?, último parágrafo
+  tipo: parafrase
+  trecho: Requests are billed based on the number of tokens in the input.
+  verificado_em: 2026-12-12
+- id: 17
+  fonte: openai-embeddings
+  localizador: seção Embedding models, texto antes da tabela
+  tipo: parafrase
+  trecho: assuming ~800 tokens per page
+  verificado_em: 2026-12-12
+- id: 18
+  fonte: claude-embeddings
+  localizador: seção FAQ, What quantization options are available? (opção float)
+  tipo: parafrase
+  trecho: Each returned embedding is a list of 32-bit (4-byte) single-precision floating-point numbers.
+  verificado_em: 2026-12-12
+- id: 19
+  fonte: claude-embeddings
+  localizador: seção FAQ, What quantization options are available?
+  tipo: parafrase
+  trecho: reducing storage, memory, and costs by 4x and 32x, respectively
+  verificado_em: 2026-12-12
+- id: 20
+  fonte: openai-embeddings
+  localizador: seção Reducing embedding dimensions
+  tipo: parafrase
+  trecho: developers can shorten embeddings (that is, remove some numbers from the end of the sequence)
+  verificado_em: 2026-12-12
+- id: 21
+  fonte: openai-embeddings
+  localizador: seção FAQ, Do V3 embedding models know about recent events?
+  tipo: parafrase
+  trecho: lack knowledge of events that occurred after September 2021
+  verificado_em: 2026-12-12

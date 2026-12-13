@@ -1,0 +1,211 @@
+fontes:
+- id: openai-model-optimization
+  titulo: Model optimization
+  autor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/model-optimization
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Definição de fine-tuning, vantagens e momento de usar (depois de avaliações e de prompt), e o encerramento da plataforma
+    de fine-tuning. Comportamento específico de um fornecedor.
+- id: openai-supervised-fine-tuning
+  titulo: Supervised fine-tuning
+  autor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Como montar os dados (JSONL, quantidade de exemplos), a recomendação de avaliar antes de ajustar e o cronograma de
+    desativação de modelos. Comportamento específico de um fornecedor.
+- id: hu-lora-2021
+  titulo: "LoRA: Low-Rank Adaptation of Large Language Models"
+  autor: Edward J. Hu et al. (Microsoft)
+  url: https://arxiv.org/html/2106.09685
+  nivel: 1
+  tipo: paper
+  acessado_em: 2026-12-12
+  sustenta: O que é o fine-tuning completo, o método LoRA (pesos congelados e matrizes de baixo posto treináveis), a redução de parâmetros
+    treináveis e a ausência de latência extra na inferência (fonte neutra, independente de fornecedor).
+- id: hf-peft
+  titulo: PEFT
+  autor: Hugging Face
+  url: https://huggingface.co/docs/peft/index
+  nivel: 1
+  tipo: doc
+  acessado_em: 2026-12-12
+  sustenta: Definição de PEFT (ajuste eficiente em parâmetros) e da biblioteca de código aberto usada no exemplo (fonte neutra).
+afirmacoes:
+- id: 1
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model
+  tipo: parafrase
+  trecho: provide the kinds of inputs and outputs you expect in your application, and get a model that excels in the tasks
+  verificado_em: 2026-12-12
+- id: 2
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: full fine-tuning, which retrains all model parameters
+  verificado_em: 2026-12-12
+- id: 3
+  fonte: hu-lora-2021
+  localizador: seção 1 (Introduction), primeiro parágrafo
+  tipo: parafrase
+  trecho: The major downside of fine-tuning is that the new model contains as many parameters as in the original model
+  verificado_em: 2026-12-12
+- id: 4
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, lista de vantagens
+  tipo: parafrase
+  trecho: You can use shorter prompts with fewer examples and context data, which saves on token costs at scale and can be lower latency
+  verificado_em: 2026-12-12
+- id: 5
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, lista de vantagens
+  tipo: parafrase
+  trecho: You can train a smaller, cheaper, faster model to excel at a particular task where a larger model is not cost-effective
+  verificado_em: 2026-12-12
+- id: 6
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, lista de vantagens
+  tipo: parafrase
+  trecho: You can provide more example inputs and outputs than could fit within the context window of a single request
+  verificado_em: 2026-12-12
+- id: 7
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, segundo parágrafo
+  tipo: parafrase
+  trecho: it can also enable a model to consistently format responses in a certain way or handle novel inputs
+  verificado_em: 2026-12-12
+- id: 8
+  fonte: openai-model-optimization
+  localizador: seção Fine-tuning methods, linha Supervised fine-tuning (SFT)
+  tipo: parafrase
+  trecho: Provide examples of correct responses to prompts to guide the model
+  verificado_em: 2026-12-12
+- id: 9
+  fonte: openai-supervised-fine-tuning
+  localizador: seção Build your dataset, subseção Formatting your data
+  tipo: parafrase
+  trecho: Use JSONL format, with one complete JSON structure on every line of the training data file
+  verificado_em: 2026-12-12
+- id: 10
+  fonte: openai-supervised-fine-tuning
+  localizador: seção Build your dataset, subseção Right number of examples
+  tipo: parafrase
+  trecho: The minimum number of examples you can provide for fine-tuning is 10
+  verificado_em: 2026-12-12
+- id: 11
+  fonte: openai-supervised-fine-tuning
+  localizador: seção Build your dataset, subseção Right number of examples
+  tipo: parafrase
+  trecho: We recommend starting with 50 well-crafted demonstrations and evaluating the results
+  verificado_em: 2026-12-12
+- id: 12
+  fonte: openai-supervised-fine-tuning
+  localizador: seção Build your dataset, subseção Right number of examples
+  tipo: parafrase
+  trecho: If 50 examples have no impact, rethink your task or prompt before adding training data
+  verificado_em: 2026-12-12
+- id: 13
+  fonte: openai-supervised-fine-tuning
+  localizador: seção Overview
+  tipo: parafrase
+  trecho: Only invest in fine-tuning after setting up evals
+  verificado_em: 2026-12-12
+- id: 14
+  fonte: hf-peft
+  localizador: página inicial, primeiro parágrafo
+  tipo: parafrase
+  trecho: PEFT methods only fine-tune a small number of (extra) model parameters
+  verificado_em: 2026-12-12
+- id: 15
+  fonte: hf-peft
+  localizador: página inicial, primeiro parágrafo
+  tipo: parafrase
+  trecho: while yielding performance comparable to a fully fine-tuned model
+  verificado_em: 2026-12-12
+- id: 16
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture
+  verificado_em: 2026-12-12
+- id: 17
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times
+  verificado_em: 2026-12-12
+- id: 18
+  fonte: hu-lora-2021
+  localizador: seção 1 (Introduction), lista de vantagens do LoRA
+  tipo: parafrase
+  trecho: freeze the shared model and efficiently switch tasks by replacing the matrices
+  verificado_em: 2026-12-12
+- id: 19
+  fonte: hu-lora-2021
+  localizador: seção 1 (Introduction), lista de vantagens do LoRA
+  tipo: parafrase
+  trecho: introducing no inference latency compared to a fully fine-tuned model, by construction
+  verificado_em: 2026-12-12
+- id: 20
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: LoRA performs on-par or better than fine-tuning in model quality
+  verificado_em: 2026-12-12
+- id: 21
+  fonte: openai-model-optimization
+  localizador: seção Write effective prompts
+  tipo: parafrase
+  trecho: The prompt engineering process may be all you need in order to get great results for your use case
+  verificado_em: 2026-12-12
+- id: 22
+  fonte: openai-model-optimization
+  localizador: seção Write effective prompts, item Include relevant context
+  tipo: parafrase
+  trecho: This could include data from private databases or current, up-to-the-minute information
+  verificado_em: 2026-12-12
+- id: 23
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, último parágrafo antes de Fine-tuning methods
+  tipo: parafrase
+  trecho: Visit our pricing page to learn more about how fine-tuned model training and usage are billed
+  verificado_em: 2026-12-12
+- id: 24
+  fonte: openai-model-optimization
+  localizador: seção Fine-tune a model, aviso de abertura
+  tipo: parafrase
+  trecho: Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available
+  verificado_em: 2026-12-12
+- id: 25
+  fonte: openai-supervised-fine-tuning
+  localizador: aviso de abertura (wind-down)
+  tipo: parafrase
+  trecho: Fine-tuned models remain available for inference until their base model shuts down
+  verificado_em: 2026-12-12
+- id: 26
+  fonte: openai-supervised-fine-tuning
+  localizador: aviso de abertura (wind-down)
+  tipo: parafrase
+  trecho: and their fine-tuned versions shut down on January 14, 2027
+  verificado_em: 2026-12-12
+- id: 27
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: large-scale pre-training on general domain data and adaptation to particular tasks or domains
+  verificado_em: 2026-12-12
+- id: 28
+  fonte: hu-lora-2021
+  localizador: Abstract
+  tipo: parafrase
+  trecho: As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible
+  verificado_em: 2026-12-12
+- id: 29
+  fonte: hu-lora-2021
+  localizador: seção 1 (Introduction)
+  tipo: parafrase
+  trecho: the change in weights during model adaptation also has a low
+  verificado_em: 2026-12-12

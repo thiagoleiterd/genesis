@@ -1,0 +1,78 @@
+fontes:
+- id: pinecone-offline-ir
+  titulo: Evaluation Measures in Information Retrieval
+  autor: Laura Carnevali (Pinecone)
+  url: https://www.pinecone.io/learn/offline-evaluation/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Definicoes de Recall@K, Precision@K, MRR e offline vs online.
+- id: ragas-context-precision
+  titulo: Context Precision (Ragas)
+  autor: Ragas
+  url: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Context Precision mede se chunks relevantes aparecem no topo do ranking recuperado.
+afirmacoes:
+- id: 1
+  fonte: pinecone-offline-ir
+  localizador: seção Metrics in Information Retrieval
+  tipo: parafrase
+  trecho: Offline metrics are measured in an isolated environment before deploying
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: pinecone-offline-ir
+  localizador: seção Recall@K
+  tipo: parafrase
+  trecho: how many relevant items were returned
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: pinecone-offline-ir
+  localizador: seção Recall@K Pros and Cons
+  tipo: parafrase
+  trecho: order-unaware metric
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: pinecone-offline-ir
+  localizador: seção Mean Reciprocal Rank
+  tipo: parafrase
+  trecho: order-aware metric
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: pinecone-offline-ir
+  localizador: seção Mean Reciprocal Rank formula
+  tipo: parafrase
+  trecho: rank of the first
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: pinecone-offline-ir
+  localizador: seção Mean Average Precision
+  tipo: parafrase
+  trecho: Precision@K
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: ragas-context-precision
+  localizador: introdução
+  tipo: parafrase
+  trecho: evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: ragas-context-precision
+  localizador: seção Context Utilization nota
+  tipo: parafrase
+  trecho: if this irrelevant chunk is placed at the first position, context precision reduces
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: pinecone-offline-ir
+  localizador: fechamento
+  tipo: parafrase
+  trecho: best supported with online metrics during A/B testing
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: ragas-context-precision
+  localizador: ID Based Context Precision
+  tipo: parafrase
+  trecho: comparing the IDs of retrieved contexts with reference context IDs
+  verificado_em: '2026-12-14'

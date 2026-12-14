@@ -1,0 +1,23 @@
+titulo: Metricas de retrieval
+colunas: 4
+nos:
+  - {id: consulta, rotulo: "Consulta", tipo: entrada, linha: 1, coluna: 0}
+  - {id: busca, rotulo: "Chunks ranqueados", tipo: processamento, linha: 1, coluna: 1}
+  - {id: rotulo, rotulo: "Relevancia rotulada", tipo: processamento, linha: 1, coluna: 2}
+  - {id: prec, rotulo: "Precision@k", tipo: saida, linha: 2, coluna: 0}
+  - {id: rec, rotulo: "Recall@k", tipo: saida, linha: 2, coluna: 1}
+  - {id: mrr, rotulo: "MRR", tipo: saida, linha: 2, coluna: 2}
+  - {id: gen, rotulo: "Geracao separada", tipo: processamento, linha: 1, coluna: 3}
+  - {id: recallc, rotulo: "Recall so com k alto", tipo: risco, linha: 3, coluna: 1}
+arestas:
+  - {de: consulta, para: busca, rotulo: "embedding"}
+  - {de: busca, para: prec, rotulo: "top-k"}
+  - {de: busca, para: rec, rotulo: "top-k"}
+  - {de: busca, para: mrr, rotulo: "primeiro hit"}
+  - {de: rotulo, para: prec, rotulo: "ids relevantes"}
+  - {de: rotulo, para: rec, rotulo: "ids relevantes"}
+  - {de: rotulo, para: mrr, rotulo: "ids relevantes"}
+  - {de: busca, para: gen, rotulo: "contexto"}
+  - {de: rec, para: recallc, rotulo: "k grande"}
+modulo:
+  alimenta: [evals-no-ci]

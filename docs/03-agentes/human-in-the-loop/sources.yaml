@@ -1,0 +1,56 @@
+fontes:
+  - id: anthropic-effective-agents
+    titulo: Building effective agents
+    autor: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Agentes podem pausar para feedback humano em checkpoints.
+  - id: eu-ai-act-art14
+    titulo: 'EU AI Act — Article 14: Human Oversight'
+    autor: European Union
+    url: https://artificialintelligenceact.eu/article/14/
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Supervisão humana efetiva em sistemas de alto risco.
+  - id: mcp-tools-hitl
+    titulo: MCP Tools — User Interaction Model
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Humano no loop para negar invocações de tools.
+afirmacoes:
+  - id: 1
+    fonte: anthropic-effective-agents
+    localizador: Agents section — human feedback
+    tipo: parafrase
+    trecho: Agents can then pause for human feedback at checkpoints
+    verificado_em: '2026-12-14'
+  - id: 2
+    fonte: anthropic-effective-agents
+    localizador: Agents section — stopping conditions
+    tipo: parafrase
+    trecho: stopping conditions (such as a maximum number of iterations)
+    verificado_em: '2026-12-14'
+  - id: 3
+    fonte: eu-ai-act-art14
+    localizador: paragraph 1
+    tipo: parafrase
+    trecho: they can be effectively overseen by natural persons during the period in which they are in use
+    verificado_em: '2026-12-14'
+  - id: 4
+    fonte: eu-ai-act-art14
+    localizador: paragraph 4(d)
+    tipo: parafrase
+    trecho: to decide, in any particular situation, not to use the high-risk AI system
+    verificado_em: '2026-12-14'
+  - id: 5
+    fonte: mcp-tools-hitl
+    localizador: User Interaction Model
+    tipo: parafrase
+    trecho: there SHOULD always be a human in the loop with the ability to deny tool invocations
+    verificado_em: '2026-12-14'

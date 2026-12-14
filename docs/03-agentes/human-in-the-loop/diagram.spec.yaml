@@ -1,0 +1,20 @@
+titulo: Human-in-the-loop
+colunas: 6
+nos:
+  - {id: proposta, rotulo: Proposta de ação, tipo: entrada, linha: 1, coluna: 0}
+  - {id: checkpoint, rotulo: Checkpoint, tipo: processamento, linha: 1, coluna: 1}
+  - {id: revisao, rotulo: Revisão humana, tipo: decisao, linha: 1, coluna: 2}
+  - {id: decisao, rotulo: Aprovar ou rejeitar, tipo: decisao, linha: 1, coluna: 3}
+  - {id: efeito, rotulo: Executar ou abortar, tipo: processamento, linha: 1, coluna: 4}
+  - {id: registro, rotulo: Registro, tipo: saida, linha: 1, coluna: 5}
+  - {id: fadiga, rotulo: Aprovação automática, tipo: risco, linha: 0, coluna: 2}
+arestas:
+  - {de: proposta, para: checkpoint, rotulo: pausa}
+  - {de: checkpoint, para: revisao, rotulo: mostra dados}
+  - {de: revisao, para: decisao, rotulo: operador}
+  - {de: decisao, para: efeito, rotulo: approve}
+  - {de: decisao, para: registro, rotulo: reject}
+  - {de: efeito, para: registro, rotulo: audita}
+  - {de: revisao, para: fadiga, rotulo: sem UI}
+modulo:
+  alimenta: []

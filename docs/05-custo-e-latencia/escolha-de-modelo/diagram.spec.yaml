@@ -1,0 +1,21 @@
+titulo: "Escolha de modelo"
+colunas: 4
+nos:
+  - {id: tarefa, rotulo: Tarefa, tipo: entrada}
+  - {id: golden, rotulo: "Golden set", tipo: decisao}
+  - {id: candidatos, rotulo: Candidatos, tipo: processamento}
+  - {id: metricas, rotulo: "Métricas", tipo: processamento}
+  - {id: decisao, rotulo: Decisão, tipo: decisao}
+  - {id: producao, rotulo: Produção, tipo: saida}
+  - {id: custo_alto, rotulo: "Só Opus", tipo: risco, linha: 2, coluna: 1}
+  - {id: qualidade_baixa, rotulo: "Só Haiku", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: tarefa, para: golden, rotulo: avalia}
+  - {de: golden, para: candidatos, rotulo: filtra}
+  - {de: candidatos, para: metricas, rotulo: "custo/latência"}
+  - {de: metricas, para: decisao, rotulo: compara}
+  - {de: decisao, para: producao, rotulo: roteia}
+  - {de: candidatos, para: custo_alto, rotulo: "se padrão"}
+  - {de: candidatos, para: qualidade_baixa, rotulo: "se barato"}
+modulo:
+  alimenta: []

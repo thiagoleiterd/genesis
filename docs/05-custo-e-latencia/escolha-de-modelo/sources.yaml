@@ -1,0 +1,80 @@
+fontes:
+  - id: claude-choosing-model
+    titulo: Choosing the right model
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Critérios e fluxo para escolher modelo por capacidade, velocidade e custo."
+  - id: claude-models-overview
+    titulo: Models overview
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/about-claude/models/overview
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Preços e latência comparativa da família Claude 5.5."
+  - id: openrouter-quickstart
+    titulo: Quick Start
+    autor: OpenRouter
+    url: https://openrouter.ai/docs/quickstart
+    nivel: 2
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Gateway único para centenas de modelos com fallbacks e opção custo-efetiva."
+afirmacoes:
+  - id: 1
+    fonte: claude-choosing-model
+    localizador: "Establish key criteria"
+    tipo: citacao
+    trecho: balancing capabilities, speed, and cost
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-choosing-model
+    localizador: "Decide whether to upgrade"
+    tipo: citacao
+    trecho: Create benchmark tests specific to your use case
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-choosing-model
+    localizador: "Option 1 efficiency-first"
+    tipo: citacao
+    trecho: faster, more cost-effective model such as Claude Haiku 5.5
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-choosing-model
+    localizador: "Combine models"
+    tipo: citacao
+    trecho: pair a lower-cost model with a frontier model
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-models-overview
+    localizador: "Latest models, tabela Claude Haiku 5.5"
+    tipo: citacao
+    trecho: From $0.10 / input MTok
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: claude-models-overview
+    localizador: "Latest models, tabela Claude Sonnet 5.5"
+    tipo: citacao
+    trecho: $2 / input MTok
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: claude-models-overview
+    localizador: "Latest models, tabela Claude Opus 5.5"
+    tipo: citacao
+    trecho: $4 / input MTok
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: claude-models-overview
+    localizador: "Latest models, coluna Comparative latency"
+    tipo: citacao
+    trecho: Fastest
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: openrouter-quickstart
+    localizador: "introdução"
+    tipo: citacao
+    trecho: picks the most cost-effective option for each request
+    verificado_em: 2026-12-14

@@ -1,0 +1,30 @@
+titulo: RAG multimodal
+colunas: 6
+nos:
+  - {id: pagina, rotulo: "Página do manual", tipo: entrada, linha: 1, coluna: 0}
+  - {id: ocr, rotulo: "Texto extraído", tipo: processamento, linha: 0, coluna: 1}
+  - {id: legenda, rotulo: "Legenda da figura", tipo: processamento, linha: 0, coluna: 2}
+  - {id: indicetexto, rotulo: "Índice de texto", tipo: processamento, linha: 0, coluna: 3}
+  - {id: embedding, rotulo: "Embedding multimodal", tipo: processamento, linha: 2, coluna: 2}
+  - {id: indicecomp, rotulo: "Índice compartilhado", tipo: processamento, linha: 2, coluna: 3}
+  - {id: busca, rotulo: "Busca", tipo: decisao, linha: 1, coluna: 4}
+  - {id: promptdetexto, rotulo: "Texto no prompt", tipo: saida, linha: 0, coluna: 5}
+  - {id: promptimagem, rotulo: "Imagem no prompt", tipo: saida, linha: 2, coluna: 5}
+  - {id: legendapobre, rotulo: "Legenda sem o detalhe", tipo: risco, linha: 1, coluna: 2}
+  - {id: textoimagem, rotulo: "Não lê o texto da figura", tipo: risco, linha: 3, coluna: 2}
+  - {id: custotokens, rotulo: "Custo em tokens visuais", tipo: risco, linha: 3, coluna: 5}
+arestas:
+  - {de: pagina, para: ocr, rotulo: "OCR lê as letras"}
+  - {de: ocr, para: legenda, rotulo: "figura sobra"}
+  - {de: legenda, para: indicetexto, rotulo: "indexa"}
+  - {de: pagina, para: embedding, rotulo: "figura e texto"}
+  - {de: embedding, para: indicecomp, rotulo: "vetor"}
+  - {de: indicetexto, para: busca, rotulo: "pergunta em texto"}
+  - {de: indicecomp, para: busca, rotulo: "pergunta em texto"}
+  - {de: busca, para: promptdetexto, rotulo: "devolve a legenda"}
+  - {de: busca, para: promptimagem, rotulo: "devolve a figura"}
+  - {de: legenda, para: legendapobre, rotulo: "omite o detalhe"}
+  - {de: embedding, para: textoimagem, rotulo: "só vê formas"}
+  - {de: promptimagem, para: custotokens, rotulo: "28x28 px cada"}
+modulo:
+  alimenta: []

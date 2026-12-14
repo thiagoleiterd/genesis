@@ -1,0 +1,184 @@
+fontes:
+- id: colpali-2024
+  titulo: 'ColPali: Efficient Document Retrieval with Vision Language Models'
+  autor: Manuel Faysse, Hugues Sibille, Tony Wu e outros (Illuin Technology, CentraleSupélec)
+  url: https://arxiv.org/html/2407.01449
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: Como as pipelines de busca em documentos tratam figuras e tabelas (OCR, legenda, layout), o que um benchmark de busca de páginas mediu, a alternativa de indexar a imagem da página com vários vetores e os custos de latência e armazenamento (fonte neutra, independente de fornecedor; resultados de 2024 num benchmark específico).
+- id: clip-2021
+  titulo: Learning Transferable Visual Models From Natural Language Supervision
+  autor: Alec Radford, Jong Wook Kim, Chris Hallacy e outros (OpenAI)
+  url: https://arxiv.org/html/2103.00020
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: O paper do CLIP, que treina um codificador de imagem e um de texto por aprendizado contrastivo para obter um espaço de embedding compartilhado, e seus limites ao ler texto dentro de imagens (fonte neutra, independente de fornecedor).
+- id: whisper-2022
+  titulo: Robust Speech Recognition via Large-Scale Weak Supervision
+  autor: Alec Radford, Jong Wook Kim, Tao Xu e outros (OpenAI)
+  url: https://arxiv.org/html/2212.04356
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: O paper do Whisper, com o limite de 30 segundos por janela de áudio e a transcrição de áudios longos por janelas deslocadas pelos timestamps (fonte neutra, independente de fornecedor).
+- id: claude-vision
+  titulo: Vision
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/vision
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Como a API da Anthropic conta o custo de uma imagem em tokens visuais, o redimensionamento de imagens grandes e as limitações de interpretação. Valores e limites de um fornecedor, sujeitos a mudança.
+afirmacoes:
+- id: 1
+  fonte: colpali-2024
+  localizador: resumo (abstract)
+  tipo: parafrase
+  trecho: modern retrieval systems mainly rely on the textual information they extract from document pages
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: clip-2021
+  localizador: seção 2.3 (Selecting an Efficient Pre-Training Method)
+  tipo: parafrase
+  trecho: CLIP learns a multi-modal embedding space by jointly training an image encoder and text encoder
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: colpali-2024
+  localizador: seção 1 (Introduction), segundo parágrafo
+  tipo: parafrase
+  trecho: modern retrieval setups may even integrate a captioning step to describe visually rich elements in a natural language form
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: colpali-2024
+  localizador: seção 1 (Introduction), segundo parágrafo
+  tipo: parafrase
+  trecho: optimizing the ingestion pipeline yields much better performance on visually rich document retrieval than optimizing the text embedding model
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: colpali-2024
+  localizador: seção 3.2 (Assessing Current Systems), parágrafo Results
+  tipo: parafrase
+  trecho: best results are obtained by combining the Unstructured parser with visual information
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: colpali-2024
+  localizador: apêndice B.4, Tabela 5 (latência por página em GPU NVIDIA L4) e sua legenda
+  tipo: parafrase
+  trecho: SigLIP and ColPali are much faster than Unstructured
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: clip-2021
+  localizador: seção 2.3 (Selecting an Efficient Pre-Training Method)
+  tipo: parafrase
+  trecho: CLIP is trained to predict which of the
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: clip-2021
+  localizador: resumo (abstract)
+  tipo: parafrase
+  trecho: 400 million (image, text) pairs collected from the internet
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: claude-vision
+  localizador: seção Image limits and costs, Resolution and token cost
+  tipo: parafrase
+  trecho: Claude processes images in patches instead of pixels.
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: claude-vision
+  localizador: seção Image limits and costs, Resolution and token cost (fórmula do custo)
+  tipo: parafrase
+  trecho: An image, therefore, costs
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: claude-vision
+  localizador: "seção Image limits and costs, Resolution and token cost (limites por nível, tabela de tiers com 1.568 e 4.784 tokens visuais) e Image quality guidance (texto menos legível após redimensionar)"
+  tipo: parafrase
+  trecho: Images larger than either limit are downscaled before processing
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: claude-vision
+  localizador: seção Limitations, item Accuracy
+  tipo: parafrase
+  trecho: Claude might hallucinate or make mistakes when interpreting low-quality, rotated, or very small images
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: clip-2021
+  localizador: seção 6 (Limitations)
+  tipo: parafrase
+  trecho: CLIP only achieves 88% accuracy on the handwritten digits of MNIST
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: clip-2021
+  localizador: seção 6 (Limitations)
+  tipo: parafrase
+  trecho: performs well on digitally rendered text, which is common in its pre-training dataset
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: colpali-2024
+  localizador: seção 3.2 (Assessing Current Systems), parágrafo Results
+  tipo: parafrase
+  trecho: Contrastive VLMs lag behind
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: colpali-2024
+  localizador: resumo (abstract)
+  tipo: parafrase
+  trecho: doing document retrieval by directly embedding the images of the document pages
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: colpali-2024
+  localizador: seção 5.1 (Performance), parágrafo ColPali
+  tipo: parafrase
+  trecho: construct one embedding per image patch token
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: colpali-2024
+  localizador: seção 5.2 (Latencies & Memory Footprint), parágrafo Storage Footprint
+  tipo: parafrase
+  trecho: Our method requires storing a vector per image patch
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: colpali-2024
+  localizador: apêndice B.3 (Embedding size), Tabela 4 (BGE-M3 8,60 KB e ColPali 257,5 KB por página)
+  tipo: parafrase
+  trecho: Comparison of the embedding sizes for the DocVQA test set
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: colpali-2024
+  localizador: seção 5.1 (Performance), parágrafo ColPali
+  tipo: parafrase
+  trecho: our ColPali model also largely outperforms the strong baselines based on Unstructured and captioning
+  verificado_em: '2026-12-14'
+- id: 21
+  fonte: whisper-2022
+  localizador: seção 3.8 (Long-form Transcription)
+  tipo: parafrase
+  trecho: Whisper models are trained on 30-second audio chunks and cannot consume longer audio inputs at once
+  verificado_em: '2026-12-14'
+- id: 22
+  fonte: whisper-2022
+  localizador: seção 3.8 (Long-form Transcription)
+  tipo: parafrase
+  trecho: consecutively transcribing 30-second segments of audio and shifting the window according to the timestamps predicted by the model
+  verificado_em: '2026-12-14'
+- id: 23
+  fonte: colpali-2024
+  localizador: seção 4.1 (Architecture), parágrafo Late Interaction e equação 1
+  tipo: parafrase
+  trecho: is the sum over all query vectors
+  verificado_em: '2026-12-14'
+- id: 24
+  fonte: colpali-2024
+  localizador: seção 5.3 (Interpretability)
+  tipo: parafrase
+  trecho: ColPali exhibits strong OCR capabilities
+  verificado_em: '2026-12-14'
+- id: 25
+  fonte: colpali-2024
+  localizador: seção 3.2 (Assessing Current Systems), parágrafo Unstructured + X
+  tipo: parafrase
+  trecho: a strong proprietary Vision Language Model
+  verificado_em: '2026-12-14'

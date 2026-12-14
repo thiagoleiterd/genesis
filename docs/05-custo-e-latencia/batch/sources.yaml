@@ -1,0 +1,54 @@
+fontes:
+  - id: claude-batch
+    titulo: Batch processing
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "API de mensagens em lote assíncrona com desconto."
+  - id: k8s-job
+    titulo: "Kubernetes Job"
+    autor: Kubernetes
+    url: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Padrão neutro de trabalho em lote até conclusão."
+afirmacoes:
+  - id: 1
+    fonte: claude-batch
+    localizador: "Message Batches API"
+    tipo: citacao
+    trecho: reducing costs by 50 percent and increasing throughput
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-batch
+    localizador: "processing time"
+    tipo: citacao
+    trecho: most batches completing within 1 hour
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-batch
+    localizador: "expiration"
+    tipo: citacao
+    trecho: Batches expire if processing does not complete within 24 hours
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-batch
+    localizador: "async pattern"
+    tipo: citacao
+    trecho: submit multiple requests together for asynchronous processing
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: k8s-job
+    localizador: "Job concept"
+    tipo: citacao
+    trecho: will continue to retry execution of the Pods until a specified number
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: k8s-job
+    localizador: "parallel Jobs"
+    tipo: citacao
+    trecho: use a Job to run multiple Pods in parallel
+    verificado_em: 2026-12-14

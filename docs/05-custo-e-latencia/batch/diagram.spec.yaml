@@ -1,0 +1,22 @@
+titulo: Batch
+colunas: 4
+nos:
+  - {id: fila, rotulo: Fila, tipo: entrada}
+  - {id: lote, rotulo: Lote, tipo: processamento}
+  - {id: processamento, rotulo: Processamento, tipo: processamento}
+  - {id: resultados, rotulo: Resultados, tipo: saida}
+  - {id: polling, rotulo: Polling, tipo: processamento}
+  - {id: custo, rotulo: Custo, tipo: saida, linha: 1, coluna: 3}
+  - {id: prazo, rotulo: "Prazo 24h", tipo: risco, linha: 2, coluna: 2}
+  - {id: latencia, rotulo: "Sem tempo real", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: fila, para: lote, rotulo: agrupa}
+  - {de: lote, para: processamento, rotulo: assíncrono}
+  - {de: processamento, para: resultados, rotulo: grava}
+  - {de: lote, para: polling, rotulo: status}
+  - {de: polling, para: resultados, rotulo: baixa}
+  - {de: processamento, para: custo, rotulo: desconto}
+  - {de: processamento, para: prazo, rotulo: expira}
+  - {de: fila, para: latencia, rotulo: "não usar UI"}
+modulo:
+  alimenta: []

@@ -3,7 +3,7 @@ colunas: 2
 conceitos:
 - id: golden-set
   rotulo: Golden set
-  estado: pendente
+  estado: escrito
 - id: llm-as-judge
   rotulo: LLM-as-judge
   estado: pendente
@@ -16,4 +16,8 @@ conceitos:
 - id: rubricas
   rotulo: Rubricas
   estado: pendente
-arestas: []
+arestas:
+- de: golden-set
+  para: llm-as-judge
+- de: golden-set
+  para: metricas-de-retrieval

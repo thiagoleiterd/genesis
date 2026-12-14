@@ -1,0 +1,27 @@
+titulo: Golden set
+colunas: 4
+nos:
+  - {id: mensagem, rotulo: "Mensagem real", tipo: entrada, linha: 1, coluna: 0}
+  - {id: caso, rotulo: "Caso de teste", tipo: processamento, linha: 1, coluna: 1}
+  - {id: esperado, rotulo: "Resultado esperado", tipo: processamento, linha: 1, coluna: 2}
+  - {id: umlado, rotulo: "Conjunto de um lado só", tipo: risco, linha: 1, coluna: 3}
+  - {id: rodar, rotulo: "Rodar a versão", tipo: processamento, linha: 2, coluna: 1}
+  - {id: corretor, rotulo: "Corretor", tipo: decisao, linha: 2, coluna: 2}
+  - {id: texto, rotulo: "Só o texto não basta", tipo: risco, linha: 2, coluna: 3}
+  - {id: falha, rotulo: "Nova falha vira caso", tipo: processamento, linha: 3, coluna: 0}
+  - {id: comparar, rotulo: "Comparar versões", tipo: saida, linha: 3, coluna: 2}
+  - {id: trocas, rotulo: "Trocas escondidas", tipo: risco, linha: 3, coluna: 3}
+arestas:
+  - {de: mensagem, para: caso, rotulo: "vira"}
+  - {de: caso, para: esperado, rotulo: "ganha"}
+  - {de: caso, para: rodar, rotulo: "mensagem"}
+  - {de: rodar, para: corretor, rotulo: "estado final"}
+  - {de: esperado, para: corretor, rotulo: "compara"}
+  - {de: corretor, para: comparar, rotulo: "veredito"}
+  - {de: comparar, para: falha, rotulo: "falha nova"}
+  - {de: falha, para: mensagem, rotulo: "entra no arquivo"}
+  - {de: esperado, para: umlado, rotulo: "um sentido"}
+  - {de: corretor, para: texto, rotulo: "só texto"}
+  - {de: comparar, para: trocas, rotulo: "mesmo total"}
+modulo:
+  alimenta: [llm-as-judge, metricas-de-retrieval]

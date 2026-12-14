@@ -1,0 +1,258 @@
+fontes:
+- id: anthropic-demystifying-evals
+  titulo: Demystifying evals for AI agents
+  autor: Anthropic
+  url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+  nivel: 1
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Definições de eval, caso de teste (task), corretor (grader), estado final e tentativa (trial); como montar o conjunto inicial (20 a 50 tarefas de falhas reais, tarefas sem ambiguidade, casos nos dois sentidos), escolher corretores, ler as execuções e manter a suíte. Texto de janeiro de 2026.
+- id: claude-develop-tests
+  titulo: Define success criteria and build evaluations
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Comparação entre correção por código, por pessoa e por modelo.
+- id: ai-engineering-golden-dataset
+  titulo: What is a golden dataset in LLM evaluation?
+  autor: The AI Engineering
+  url: https://theaiengineering.com/glossary/golden-dataset
+  nivel: 2
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Definição de golden dataset (também golden set), como é montado, versionado e por que envelhece. Verbete de glossário, atualizado em novembro de 2026.
+- id: openai-evaluation-best-practices
+  titulo: Evaluation best practices
+  autor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Antipadrões de avaliação (por impressão, conjunto que não reproduz o tráfego real), tipos de dados de teste e crescimento contínuo do conjunto. Recomendações do fornecedor.
+- id: hamel-evals
+  titulo: Your AI Product Needs Evals
+  autor: Hamel Husain
+  url: https://hamel.dev/blog/posts/evals/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Por que conferir no olho não basta, como os testes crescem com as falhas observadas, taxa de aprovação como decisão de produto e os níveis de avaliação. Texto de março de 2024.
+afirmacoes:
+- id: 1
+  fonte: ai-engineering-golden-dataset
+  localizador: seção Definition
+  tipo: parafrase
+  trecho: The same cases run before and after every prompt edit, model swap, or retrieval change
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: anthropic-demystifying-evals
+  localizador: seção The structure of an evaluation (definições)
+  tipo: parafrase
+  trecho: A task (a.k.a problem or test case) is a single test with defined inputs and success criteria.
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: anthropic-demystifying-evals
+  localizador: seção The structure of an evaluation
+  tipo: parafrase
+  trecho: give an AI an input, then apply grading logic to its output to measure success
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: anthropic-demystifying-evals
+  localizador: seção The structure of an evaluation (definições)
+  tipo: parafrase
+  trecho: A grader is logic that scores some aspect of the
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: ai-engineering-golden-dataset
+  localizador: seção How a golden dataset is built
+  tipo: parafrase
+  trecho: label each case with an expected output or a rubric that domain experts would apply the same way
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: hamel-evals
+  localizador: seção Motivation
+  tipo: parafrase
+  trecho: measure success beyond vibe checks (which are useful, but not enough)
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: openai-evaluation-best-practices
+  localizador: seção Evals tips (Anti-patterns, Vibe-based evals)
+  tipo: parafrase
+  trecho: or waiting until you ship before implementing any evals
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: hamel-evals
+  localizador: seção Case Study (sintomas do plateau)
+  tipo: parafrase
+  trecho: Addressing one failure mode led to the emergence of others, resembling a game of whack-a-mole.
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: anthropic-demystifying-evals
+  localizador: seção Why build evaluations?
+  tipo: parafrase
+  trecho: no way to verify except to guess and check
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 2
+  tipo: parafrase
+  trecho: A good task is one where two domain experts would independently reach the same pass/fail verdict.
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: anthropic-demystifying-evals
+  localizador: seção Why build evaluations?
+  tipo: parafrase
+  trecho: An eval suite resolves this ambiguity.
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: anthropic-demystifying-evals
+  localizador: seção The structure of an evaluation (definição de outcome)
+  tipo: parafrase
+  trecho: the outcome is whether a reservation exists in the environment
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: claude-develop-tests
+  localizador: seção Grade your evaluations (Code-based grading)
+  tipo: parafrase
+  trecho: Fastest and most reliable, extremely scalable, but also lacks nuance for more complex judgments
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 5
+  tipo: parafrase
+  trecho: grade what the agent produced, not the path it took
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 3
+  tipo: parafrase
+  trecho: One-sided evals create one-sided optimization.
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 1
+  tipo: parafrase
+  trecho: Converting user-reported failures into test cases ensures your suite reflects actual usage
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 7
+  tipo: parafrase
+  trecho: we do not take eval scores at face value until someone digs into the details of the eval
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: hamel-evals
+  localizador: seção Level 1, Step 2 Create Test Cases
+  tipo: parafrase
+  trecho: Your pass rate is a product decision, depending on the failures you are willing to tolerate.
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 0
+  tipo: parafrase
+  trecho: 20-50 simple tasks drawn from real failures is a great start
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: openai-evaluation-best-practices
+  localizador: seção Design your eval process (Q&A over docs)
+  tipo: parafrase
+  trecho: Ensure your test data includes typical cases, edge cases, and adversarial cases. Use human expert labellers.
+  verificado_em: '2026-12-14'
+- id: 21
+  fonte: anthropic-demystifying-evals
+  localizador: seção Capability vs. regression evals
+  tipo: parafrase
+  trecho: should start at a low pass rate, targeting tasks the agent struggles with
+  verificado_em: '2026-12-14'
+- id: 22
+  fonte: anthropic-demystifying-evals
+  localizador: seção Capability vs. regression evals
+  tipo: parafrase
+  trecho: should have a nearly 100% pass rate
+  verificado_em: '2026-12-14'
+- id: 23
+  fonte: ai-engineering-golden-dataset
+  localizador: seção How a golden dataset is built
+  tipo: parafrase
+  trecho: Version the dataset like code, record which version produced each score
+  verificado_em: '2026-12-14'
+- id: 24
+  fonte: anthropic-demystifying-evals
+  localizador: seção The structure of an evaluation (definições)
+  tipo: parafrase
+  trecho: Each attempt at a task is a trial.
+  verificado_em: '2026-12-14'
+- id: 25
+  fonte: hamel-evals
+  localizador: seção Level 1, Step 1 Write Scoped Tests
+  tipo: parafrase
+  trecho: We continuously update them based on new failures we observe in the data
+  verificado_em: '2026-12-14'
+- id: 26
+  fonte: openai-evaluation-best-practices
+  localizador: seção Design your eval process (5. Continuously evaluate)
+  tipo: parafrase
+  trecho: and grow the eval set over time
+  verificado_em: '2026-12-14'
+- id: 27
+  fonte: ai-engineering-golden-dataset
+  localizador: seção Why golden datasets go stale
+  tipo: parafrase
+  trecho: A golden dataset goes stale when it stops resembling the traffic it represents
+  verificado_em: '2026-12-14'
+- id: 28
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 5 (CORE-Bench)
+  tipo: parafrase
+  trecho: Opus 4.5 initially scored 42% on CORE-Bench, until an Anthropic researcher found multiple issues
+  verificado_em: '2026-12-14'
+- id: 29
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 6
+  tipo: parafrase
+  trecho: the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution
+  verificado_em: '2026-12-14'
+- id: 30
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 7
+  tipo: parafrase
+  trecho: An eval at 100% tracks regressions but provides no signal for improvement.
+  verificado_em: '2026-12-14'
+- id: 31
+  fonte: ai-engineering-golden-dataset
+  localizador: seção Definition
+  tipo: parafrase
+  trecho: an exact expected output, labeled fields, a reference answer, or a rubric
+  verificado_em: '2026-12-14'
+- id: 32
+  fonte: hamel-evals
+  localizador: seção Motivation
+  tipo: parafrase
+  trecho: which measure something different from general model benchmarks
+  verificado_em: '2026-12-14'
+- id: 33
+  fonte: hamel-evals
+  localizador: seção The Types Of Evaluation
+  tipo: parafrase
+  trecho: I often run Level 1 evals on every code change, Level 2 on a set cadence and Level 3 only after significant product changes.
+  verificado_em: '2026-12-14'
+- id: 34
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 0
+  tipo: parafrase
+  trecho: Wait too long and you're reverse-engineering success criteria from a live system.
+  verificado_em: '2026-12-14'
+- id: 35
+  fonte: openai-evaluation-best-practices
+  localizador: seção Evals tips (Anti-patterns, Biased design)
+  tipo: parafrase
+  trecho: faithfully reproduce production traffic patterns
+  verificado_em: '2026-12-14'
+- id: 36
+  fonte: anthropic-demystifying-evals
+  localizador: seção Going from zero to one, Step 5 (CORE-Bench)
+  tipo: parafrase
+  trecho: After fixing bugs and using a less constrained scaffold
+  verificado_em: '2026-12-14'

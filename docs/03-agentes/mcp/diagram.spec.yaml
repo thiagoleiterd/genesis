@@ -1,0 +1,28 @@
+titulo: MCP
+colunas: 7
+nos:
+  - {id: host, rotulo: Host, tipo: entrada, linha: 1, coluna: 0}
+  - {id: cliente, rotulo: Cliente MCP, tipo: processamento, linha: 1, coluna: 1}
+  - {id: handshake, rotulo: Handshake, tipo: decisao, linha: 1, coluna: 2}
+  - {id: listar, rotulo: tools/list, tipo: processamento, linha: 1, coluna: 3}
+  - {id: mapear, rotulo: Mapear schema, tipo: processamento, linha: 1, coluna: 4}
+  - {id: modelo, rotulo: Modelo escolhe tool, tipo: decisao, linha: 1, coluna: 5}
+  - {id: chamar, rotulo: tools/call, tipo: processamento, linha: 1, coluna: 6}
+  - {id: resultado, rotulo: Resultado ao modelo, tipo: saida, linha: 2, coluna: 5}
+  - {id: versao, rotulo: Versão incompatível, tipo: risco, linha: 0, coluna: 2}
+  - {id: confiar, rotulo: Servidor não confiável, tipo: risco, linha: 2, coluna: 6}
+  - {id: servidor, rotulo: Servidor MCP, tipo: processamento, linha: 2, coluna: 3}
+arestas:
+  - {de: host, para: cliente, rotulo: orquestra}
+  - {de: cliente, para: handshake, rotulo: JSON-RPC}
+  - {de: handshake, para: listar, rotulo: sessão pronta}
+  - {de: listar, para: servidor, rotulo: pede tools}
+  - {de: servidor, para: mapear, rotulo: inputSchema}
+  - {de: mapear, para: modelo, rotulo: prompt}
+  - {de: modelo, para: chamar, rotulo: tool call}
+  - {de: chamar, para: servidor, rotulo: executa}
+  - {de: servidor, para: resultado, rotulo: content}
+  - {de: handshake, para: versao, rotulo: falha}
+  - {de: chamar, para: confiar, rotulo: código arbitrário}
+modulo:
+  alimenta: [permissoes-de-tools]

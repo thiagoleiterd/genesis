@@ -33,6 +33,7 @@
 - **Candidatos** — Os resultados preliminares de uma busca (por exemplo, os N vizinhos mais próximos), que o reranker reordena. [reranking](docs/02-rag/reranking/README.md)
 - **Caso de teste** — Um teste isolado, com entradas definidas e critérios de sucesso. [golden-set](docs/04-evals/golden-set/README.md)
 - **Cauda** — Conjunto de tokens individualmente improváveis que, somados, acabam pesando demais na distribuição. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Checkpoint** — Ponto em que o fluxo salva estado e pausa até entrada externa. [human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md)
 - **Chunk** — Cada pedaço resultante da divisão de um texto, que vira o seu próprio vetor no índice. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking** — Processo de dividir um texto grande em segmentos menores antes de gerar os embeddings. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking de tamanho fixo** — Divisão do texto a cada N tokens, sem olhar o conteúdo. [chunking](docs/02-rag/chunking/README.md)
@@ -40,12 +41,14 @@
 - **Citação** — Ligação entre uma afirmação da resposta e o trecho da fonte que a sustenta, formada por um ponteiro e, em geral, pelo trecho citado. [citacoes](docs/02-rag/citacoes/README.md)
 - **Citação nativa** — Recurso da API de um fornecedor que devolve as citações em campos próprios, com ponteiros e trechos já estruturados; o formato depende do fornecedor. [citacoes](docs/02-rag/citacoes/README.md)
 - **Citação por prompt** — Jeito de obter citações em que o prompt pede ao modelo marcadores e trechos no texto da resposta, que o código da aplicação lê e confere. [citacoes](docs/02-rag/citacoes/README.md)
+- **Cliente MCP** — Componente dentro do host que fala o protocolo com um servidor MCP. [mcp](docs/03-agentes/mcp/README.md)
 - **Coleção** — Conjunto de pontos de um banco de vetores, dentro do qual a busca por similaridade acontece. [vector-database](docs/02-rag/vector-database/README.md)
 - **Combinação linear** — Fusão que soma as notas normalizadas dos métodos, cada uma multiplicada por um peso. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Context rot** — Perda de precisão e de lembrança do modelo à medida que o contexto cresce, mesmo antes de a janela encher. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
+- **Contexto por agente** — Fatia de janela de contexto entregue a cada worker, em vez de um histórico monolítico. [multi-agente](docs/03-agentes/multi-agente/README.md)
 - **Corretor** — Lógica (código, modelo ou pessoa) que dá nota a algum aspecto do desempenho do sistema em um caso. [golden-set](docs/04-evals/golden-set/README.md)
 - **Cross-encoder** — Modelo que processa a pergunta e o documento juntos, como um par, e devolve uma única nota de relevância. [reranking](docs/02-rag/reranking/README.md)
 - **Curva em U** — Padrão de desempenho em que o modelo aproveita melhor a informação do começo e do fim do contexto e pior a do meio. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
@@ -84,13 +87,17 @@
 
 ## H
 
+- **Handshake** — Fase inicial em que cliente e servidor concordam versão e capacidades antes das chamadas operacionais (no legado, `initialize` + `notifications/initialized`). [mcp](docs/03-agentes/mcp/README.md)
 - **HNSW** — Índice aproximado em forma de grafo com várias camadas, em que a busca desce das ligações longas do topo para as curtas da base. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+- **Host** — Aplicação de IA (IDE, agente, chat) que inicia a conexão MCP e orquestra o modelo. [mcp](docs/03-agentes/mcp/README.md)
+- **Human-in-the-loop** — Padrão que exige decisão humana antes de continuar ações sensíveis. [human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md)
 
 ## I
 
 - **IDF** — *inverse document frequency*: peso de uma palavra que cresce quando ela ocorre em poucos chunks da base. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Índice de payload** — Índice construído sobre um campo do payload usado em filtros, que acelera a filtragem. [vector-database](docs/02-rag/vector-database/README.md)
 - **Índice de vetores** — Armazém dos vetores dos chunks, cada um guardado com um identificador que leva de volta ao texto. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+- **inputSchema** — Schema JSON dos parâmetros de uma tool MCP, mapeado pelo host para o formato de tool calling do modelo. [mcp](docs/03-agentes/mcp/README.md)
 - **Interação tardia** — Comparação em que cada vetor da pergunta procura o vetor mais parecido da página e as notas somam, em vez de comparar um único vetor por página. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 
 ## J
@@ -105,6 +112,7 @@
 
 - **Laço do agente** — Ciclo em que o modelo produz uma saída, o código executa as tool calls pedidas e devolve os resultados, até o modelo responder sem pedir nenhuma tool. [agentes](docs/03-agentes/agentes/README.md)
 - **Legenda de figura** — Descrição em linguagem natural de uma figura, escrita por uma pessoa ou por um modelo, que permite indexá-la como texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Log de eventos** — Registro ordenado do que cada passo fez, base para replay e auditoria. [workflows](docs/03-agentes/workflows/README.md)
 - **Logits** — Pontuações brutas que o modelo calcula para cada token, antes de virarem probabilidades. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **LoRA** — Método de PEFT que congela os pesos do modelo e treina um par de matrizes pequenas por camada, cujo produto é somado aos pesos originais (*low-rank adaptation*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 
@@ -112,10 +120,12 @@
 
 - **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **max_turns** — Limite de turnos do laço do agente; ao passar dele, o laço termina com um erro de limite em vez de uma resposta final. [agentes](docs/03-agentes/agentes/README.md)
+- **MCP** — Protocolo aberto (JSON-RPC) para hosts de IA consumirem tools, resources e prompts de servidores externos padronizados. [mcp](docs/03-agentes/mcp/README.md)
 - **Modalidade** — Tipo de dado em que uma informação está: texto, imagem, áudio ou vídeo. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Modelo base** — Modelo de linguagem já pré-treinado em muito texto, antes de ser especializado numa tarefa. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Modelo de embedding** — Rede neural treinada para transformar um texto em um vetor que preserva o significado como distância. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Modelo de visão e linguagem** — Modelo (VLM) que recebe imagem e texto e escreve texto; usado para gerar legendas e para responder perguntas sobre imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Multi-agente** — Arquitetura com vários papéis ou laços cooperando numa tarefa. [multi-agente](docs/03-agentes/multi-agente/README.md)
 
 ## N
 
@@ -127,6 +137,7 @@
 ## O
 
 - **OCR** — *Optical character recognition*: programa que lê as letras de uma imagem e devolve o texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Orquestrador-workers** — Padrão em que um orquestrador delega dinamicamente a workers e sintetiza resultados. [multi-agente](docs/03-agentes/multi-agente/README.md)
 
 ## P
 
@@ -159,6 +170,8 @@
 - **Regressão** — Mudança que faz parar de funcionar algo que funcionava. [golden-set](docs/04-evals/golden-set/README.md)
 - **Reranker** — Componente que recebe a pergunta e uma lista de documentos e devolve uma pontuação de relevância para cada um. [reranking](docs/02-rag/reranking/README.md)
 - **Reranking** — Etapa que reordena os candidatos de uma busca pontuando cada um com a pergunta e o chunk lidos juntos, para que só os melhores sigam para o prompt. [reranking](docs/02-rag/reranking/README.md)
+- **Retry** — Nova tentativa automática de um passo após falha, sem reiniciar o fluxo inteiro. [workflows](docs/03-agentes/workflows/README.md)
+- **Roteamento** — Padrão que classifica a entrada e encaminha para subprocessos especializados. [workflows](docs/03-agentes/workflows/README.md)
 - **RRF** — *Reciprocal Rank Fusion*: fusão que soma 1 / (k + posição) de cada chunk em cada ranking e ignora as notas. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 
 ## S
@@ -168,6 +181,7 @@
 - **SDK** — Biblioteca que um fornecedor de modelos oferece para montar aplicações, no caso de agentes, com o laço, as tools e os limites já prontos. [agentes](docs/03-agentes/agentes/README.md)
 - **Seletor por posição** — Ponteiro que guarda o início e o fim do trecho em caracteres, e por isso aponta para o lugar errado quando o texto muda. [citacoes](docs/02-rag/citacoes/README.md)
 - **Seletor por trecho** — Ponteiro que copia o trecho e guarda um pedaço do texto antes e depois dele, e por isso continua achando o trecho quando o texto ao redor muda. [citacoes](docs/02-rag/citacoes/README.md)
+- **Servidor MCP** — Processo ou serviço que expõe capabilities (tools, resources, prompts) pelo protocolo. [mcp](docs/03-agentes/mcp/README.md)
 - **SHA-256** — Impressão digital de um arquivo: uma sequência de 64 caracteres calculada a partir do conteúdo, que muda se qualquer caractere do arquivo mudar. [golden-set](docs/04-evals/golden-set/README.md)
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)

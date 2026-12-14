@@ -1,0 +1,120 @@
+fontes:
+  - id: mcp-intro
+    titulo: What is the Model Context Protocol (MCP)?
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Definição de MCP como padrão aberto para conectar aplicações de IA a sistemas externos.
+  - id: mcp-spec-overview
+    titulo: Specification — Overview
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Papéis host/cliente/servidor, JSON-RPC 2.0 e recursos tools/resources/prompts.
+  - id: mcp-transports
+    titulo: Transports — Overview
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: stdio como mensagens JSON-RPC delimitadas por newline nos fluxos do subprocesso.
+  - id: mcp-tools
+    titulo: Tools
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: tools/list, tools/call, inputSchema e expectativa de humano no loop.
+  - id: mcp-lifecycle-legacy
+    titulo: Lifecycle (2025-11-25)
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Fase initialize com protocolVersion, resposta do servidor e notification initialized.
+afirmacoes:
+  - id: 1
+    fonte: mcp-intro
+    localizador: primeiro parágrafo
+    tipo: parafrase
+    trecho: open-source standard for connecting AI applications to external systems
+    verificado_em: '2026-12-14'
+  - id: 2
+    fonte: mcp-spec-overview
+    localizador: seção Overview — The protocol uses JSON-RPC
+    tipo: parafrase
+    trecho: The protocol uses JSON-RPC 2.0 messages to establish communication
+    verificado_em: '2026-12-14'
+  - id: 3
+    fonte: mcp-spec-overview
+    localizador: Overview — Hosts, Clients, Servers
+    tipo: parafrase
+    trecho: 'Hosts: LLM applications that initiate connections'
+    verificado_em: '2026-12-14'
+  - id: 4
+    fonte: mcp-transports
+    localizador: stdio bullet
+    tipo: parafrase
+    trecho: 'stdio: newline-delimited messages over the standard streams'
+    verificado_em: '2026-12-14'
+  - id: 5
+    fonte: mcp-lifecycle-legacy
+    localizador: Initialization — client MUST initiate
+    tipo: parafrase
+    trecho: The client MUST initiate this phase by sending an initialize request
+    verificado_em: '2026-12-14'
+  - id: 6
+    fonte: mcp-lifecycle-legacy
+    localizador: após initialize bem-sucedido
+    tipo: parafrase
+    trecho: the client MUST send an initialized notification to indicate it is ready
+    verificado_em: '2026-12-14'
+  - id: 7
+    fonte: mcp-tools
+    localizador: Listing Tools
+    tipo: parafrase
+    trecho: clients send a tools/list request
+    verificado_em: '2026-12-14'
+  - id: 8
+    fonte: mcp-tools
+    localizador: Calling Tools
+    tipo: parafrase
+    trecho: clients send a tools/call request
+    verificado_em: '2026-12-14'
+  - id: 9
+    fonte: mcp-tools
+    localizador: User Interaction Model
+    tipo: parafrase
+    trecho: there SHOULD always be a human in the loop with the ability to deny tool invocations
+    verificado_em: '2026-12-14'
+  - id: 10
+    fonte: mcp-tools
+    localizador: User Interaction Model — model-controlled
+    tipo: parafrase
+    trecho: Tools in MCP are designed to be model-controlled
+    verificado_em: '2026-12-14'
+  - id: 11
+    fonte: mcp-spec-overview
+    localizador: Features — Servers offer
+    tipo: parafrase
+    trecho: 'Tools: Functions for the AI model to execute'
+    verificado_em: '2026-12-14'
+  - id: 12
+    fonte: mcp-spec-overview
+    localizador: Security — Tool Safety
+    tipo: parafrase
+    trecho: descriptions of tool behavior such as annotations should be considered untrusted
+    verificado_em: '2026-12-14'
+  - id: 13
+    fonte: mcp-intro
+    localizador: USB-C analogy
+    tipo: parafrase
+    trecho: MCP provides a standardized way to connect AI applications to external systems
+    verificado_em: '2026-12-14'

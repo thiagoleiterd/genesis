@@ -9,16 +9,16 @@ conceitos:
   estado: escrito
 - id: multi-agente
   rotulo: Multi-agente
-  estado: pendente
+  estado: escrito
 - id: mcp
   rotulo: MCP
-  estado: pendente
+  estado: escrito
 - id: workflows
   rotulo: Workflows
-  estado: pendente
+  estado: escrito
 - id: human-in-the-loop
   rotulo: Human-in-the-loop
-  estado: pendente
+  estado: escrito
 arestas:
 - de: tool-use
   para: agentes
@@ -29,4 +29,6 @@ arestas:
 - de: agentes
   para: workflows
 - de: agentes
+  para: human-in-the-loop
+- de: workflows
   para: human-in-the-loop

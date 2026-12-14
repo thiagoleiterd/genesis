@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **18/44** cards verificados.
+Progresso: **22/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,10 +28,10 @@ Progresso: **18/44** cards verificados.
 | 02-rag | [Citações](docs/02-rag/citacoes/README.md) | R2 | chunking, alucinacao | verificado | 1/1 ok | sim |
 | 03-agentes | [Tool use](docs/03-agentes/tool-use/README.md) | R1 | tokens | verificado | 1/1 ok | — |
 | 03-agentes | [Agentes](docs/03-agentes/agentes/README.md) | R1 | tool-use | verificado | 3/3 ok | — |
-| 03-agentes | Multi-agente | R3 | agentes, janela-de-contexto | a fazer | 2/2 ok | — |
-| 03-agentes | MCP | R2 | tool-use | a fazer | 1/3 ok (2 redirect) | — |
-| 03-agentes | Workflows | R2 | agentes | a fazer | 4/4 ok | — |
-| 03-agentes | Human-in-the-loop | R3 | workflows | a fazer | 1/1 ok | sim |
+| 03-agentes | [Multi-agente](docs/03-agentes/multi-agente/README.md) | R3 | agentes, janela-de-contexto | verificado | 2/2 ok | — |
+| 03-agentes | [MCP](docs/03-agentes/mcp/README.md) | R2 | tool-use | verificado | 1/3 ok (2 redirect) | — |
+| 03-agentes | [Workflows](docs/03-agentes/workflows/README.md) | R2 | agentes | verificado | 4/4 ok | — |
+| 03-agentes | [Human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md) | R3 | workflows | verificado | 1/1 ok | sim |
 | 04-evals | [Golden set](docs/04-evals/golden-set/README.md) | R1 | — | verificado | 2/2 ok | — |
 | 04-evals | LLM-as-judge | R1 | golden-set | a fazer | 3/3 ok | — |
 | 04-evals | Evals no CI | R3 | golden-set, llm-as-judge | a fazer | 2/2 ok | — |

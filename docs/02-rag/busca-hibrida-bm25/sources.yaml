@@ -1,0 +1,244 @@
+fontes:
+- id: elastic-hybrid-search
+  titulo: What is hybrid search? How it works and when to use it
+  autor: Elastic
+  url: https://www.elastic.co/what-is/hybrid-search
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Definição de busca híbrida, por que as notas lexicais e semânticas não se somam direto e os dois métodos de fusão (RRF e combinação linear). Texto de um fornecedor de motor de busca.
+- id: anthropic-contextual-retrieval
+  titulo: Introducing Contextual Retrieval
+  autor: Anthropic
+  url: https://www.anthropic.com/research/contextual-retrieval
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Onde embeddings falham (casamentos exatos, como um código de erro), o que o BM25 faz, o fluxo de RAG com BM25 mais embeddings e rank fusion, e as taxas de falha medidas pela Anthropic nos conjuntos dela. Texto e números de um fornecedor, sujeitos a mudança.
+- id: lucene-bm25
+  titulo: BM25Similarity (Lucene 9.9.0 core API)
+  autor: Apache Lucene
+  url: https://lucene.apache.org/core/9_9_0/core/org/apache/lucene/search/similarities/BM25Similarity.html
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: A fórmula do IDF usada pelo Lucene, os valores padrão k1 = 1,2 e b = 0,75 e o papel de k1 e de b. Implementação de código aberto usada por motores de busca; valores sujeitos a mudança entre versões (fonte neutra, independente de fornecedor).
+- id: elastic-practical-bm25-2
+  titulo: "Practical BM25 - Part 2: The BM25 Algorithm and its Variables"
+  autor: Shane Connelly (Elastic)
+  url: https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Explicação, com exemplo, de que a nota soma sobre os termos da pergunta, de que o IDF dá mais peso aos termos raros e de que k1 limita a contribuição de um termo (saturação).
+- id: elastic-practical-bm25-3
+  titulo: "Practical BM25 - Part 3: Considerations for Picking b and k1 in Elasticsearch"
+  autor: Shane Connelly (Elastic)
+  url: https://www.elastic.co/blog/practical-bm25-part-3-considerations-for-picking-b-and-k1-in-elasticsearch
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: A forma do fator de frequência do termo com (k1 + 1) e normalização por tamanho, e o aviso de que não há valores de b e k1 melhores para todos os dados.
+- id: microsoft-rrf
+  titulo: Relevance scoring in hybrid search using Reciprocal Rank Fusion (RRF)
+  autor: Microsoft (Azure AI Search)
+  url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Como o RRF soma 1/(posição + k) por lista, a recomendação de um k pequeno, como 60, e a ponderação de consultas. Texto e valores de um fornecedor, sujeitos a mudança.
+- id: postgres-ranking
+  titulo: "PostgreSQL: Documentation, 12.3. Controlling Text Search (Ranking Search Results)"
+  autor: PostgreSQL Global Development Group
+  url: https://www.postgresql.org/docs/current/textsearch-controls.html
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: O que as funções de ranking nativas do PostgreSQL (ts_rank) medem e que elas não usam informação global da coleção (fonte neutra, de código aberto).
+afirmacoes:
+- id: 1
+  fonte: elastic-hybrid-search
+  localizador: seção What is hybrid search?
+  tipo: parafrase
+  trecho: blends two or more search methods (e.g., lexical search and semantic search) into a single ranked list
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG, parágrafo sobre BM25
+  tipo: parafrase
+  trecho: BM25 (Best Matching 25) is a ranking function that uses lexical matching to find precise word or phrase matches.
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: elastic-hybrid-search
+  localizador: seção How hybrid search works
+  tipo: parafrase
+  trecho: their results are merged into one cohesive ranking using specialized fusion strategies
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG, parágrafo sobre embeddings
+  tipo: parafrase
+  trecho: While embedding models excel at capturing semantic relationships, they can miss crucial exact matches.
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG, exemplo Error code TS-999
+  tipo: parafrase
+  trecho: An embedding model might find content about error codes in general, but could miss the exact
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: elastic-practical-bm25-2
+  localizador: seção The BM25 model, item 1 (termos da pergunta)
+  tipo: parafrase
+  trecho: These query terms are plugged into the other bits of the equation and all of it is summed up.
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: elastic-practical-bm25-2
+  localizador: seção The BM25 model, item 2 (IDF)
+  tipo: parafrase
+  trecho: measures how often a term occurs in all of the documents
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: lucene-bm25
+  localizador: método idf(long docFreq, long docCount)
+  tipo: parafrase
+  trecho: Implemented as log(1 + (docCount - docFreq + 0.5)/(docFreq + 0.5)).
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: elastic-practical-bm25-2
+  localizador: seção The BM25 model, item 2 (IDF)
+  tipo: parafrase
+  trecho: so they contribute more to the final score
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: elastic-practical-bm25-2
+  localizador: seção The BM25 model, item 5 (k1)
+  tipo: parafrase
+  trecho: it limits how much a single query term can affect the score of a given document
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: lucene-bm25
+  localizador: construtor BM25Similarity(float k1, float b)
+  tipo: parafrase
+  trecho: Controls non-linear term frequency normalization (saturation).
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: elastic-practical-bm25-3
+  localizador: seção Explain API (descrição de tfNorm)
+  tipo: parafrase
+  trecho: tfNorm, computed as (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * fieldLength / avgFieldLength))
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: lucene-bm25
+  localizador: construtor BM25Similarity(float k1, float b)
+  tipo: parafrase
+  trecho: Controls to what degree document length normalizes tf values.
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: lucene-bm25
+  localizador: construtor BM25Similarity()
+  tipo: parafrase
+  trecho: BM25 with these default values
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: elastic-practical-bm25-3
+  localizador: seção Picking b and k1
+  tipo: parafrase
+  trecho: ultimately you should test any parameters you set
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG, parágrafo sobre BM25 e TF-IDF
+  tipo: parafrase
+  trecho: BM25 refines this by considering document length and applying a saturation function to term frequency
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: elastic-hybrid-search
+  localizador: seção Semantic search explained
+  tipo: parafrase
+  trecho: fail when relevant content is expressed differently
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: elastic-hybrid-search
+  localizador: seção How hybrid search works, parágrafo sobre as notas
+  tipo: parafrase
+  trecho: Lexical search scores, generated by algorithms like BM25F or TF-IDF, can be unbounded
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: elastic-hybrid-search
+  localizador: seção Hybrid search with Elasticsearch
+  tipo: parafrase
+  trecho: Reciprocal rank fusion ignores raw scores entirely and focuses on how high a document appears in each list.
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: microsoft-rrf
+  localizador: seção How RRF ranking works, passo 2
+  tipo: parafrase
+  trecho: Experiments show the algorithm performs best when you set k to a small value, such as 60.
+  verificado_em: '2026-12-14'
+- id: 21
+  fonte: microsoft-rrf
+  localizador: parágrafo de abertura (conceito de rank recíproco)
+  tipo: parafrase
+  trecho: give higher importance to items that are ranked higher in multiple lists
+  verificado_em: '2026-12-14'
+- id: 22
+  fonte: microsoft-rrf
+  localizador: seção Weighted scores
+  tipo: parafrase
+  trecho: You can also weight vector queries to increase or decrease their importance in a hybrid query.
+  verificado_em: '2026-12-14'
+- id: 23
+  fonte: elastic-hybrid-search
+  localizador: seção Going further, texto após o exemplo de código
+  tipo: parafrase
+  trecho: rank_window_size controls how many results are fused
+  verificado_em: '2026-12-14'
+- id: 24
+  fonte: elastic-hybrid-search
+  localizador: seção Hybrid search with Elasticsearch, parágrafo sobre a combinação linear
+  tipo: parafrase
+  trecho: Because lexical and semantic scores operate on very different scales, linear requires normalization, such as min-max scaling
+  verificado_em: '2026-12-14'
+- id: 25
+  fonte: elastic-hybrid-search
+  localizador: seção Hybrid search with Elasticsearch, parágrafo sobre pesos calibrados
+  tipo: parafrase
+  trecho: it does require experimentation and is sensitive to dataset-specific tuning
+  verificado_em: '2026-12-14'
+- id: 26
+  fonte: elastic-hybrid-search
+  localizador: seção Hybrid search with Elasticsearch, parágrafo In practice
+  tipo: parafrase
+  trecho: In practice, RRF is the best starting point for hybrid search because of its simplicity and resilience to mismatched score scales.
+  verificado_em: '2026-12-14'
+- id: 27
+  fonte: anthropic-contextual-retrieval
+  localizador: seção A primer on RAG, lista de passos do fluxo com BM25 e embeddings
+  tipo: parafrase
+  trecho: Combine and deduplicate results from (3) and (4) using rank fusion techniques
+  verificado_em: '2026-12-14'
+- id: 28
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Performance improvements
+  tipo: parafrase
+  trecho: Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35%
+  verificado_em: '2026-12-14'
+- id: 29
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Performance improvements
+  tipo: parafrase
+  trecho: Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%
+  verificado_em: '2026-12-14'
+- id: 30
+  fonte: postgres-ranking
+  localizador: seção 12.3.3 Ranking Search Results, descrição de ts_rank
+  tipo: parafrase
+  trecho: Ranks vectors based on the frequency of their matching lexemes.
+  verificado_em: '2026-12-14'
+- id: 31
+  fonte: postgres-ranking
+  localizador: seção 12.3.3 Ranking Search Results, parágrafo sobre normalização
+  tipo: parafrase
+  trecho: the ranking functions do not use any global information
+  verificado_em: '2026-12-14'

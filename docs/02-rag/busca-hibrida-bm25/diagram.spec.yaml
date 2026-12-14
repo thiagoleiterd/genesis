@@ -1,0 +1,30 @@
+titulo: Busca híbrida (BM25)
+colunas: 7
+nos:
+  - {id: pergunta, rotulo: "Pergunta do cliente", tipo: entrada, linha: 2, coluna: 0}
+  - {id: bm25, rotulo: "BM25 sobre as palavras", tipo: processamento, linha: 1, coluna: 1}
+  - {id: rankbm25, rotulo: "Ranking por palavras", tipo: processamento, linha: 1, coluna: 3}
+  - {id: embedding, rotulo: "Embedding da pergunta", tipo: processamento, linha: 3, coluna: 1}
+  - {id: cosseno, rotulo: "Cosseno com o índice", tipo: processamento, linha: 3, coluna: 2}
+  - {id: rankvet, rotulo: "Ranking por sentido", tipo: processamento, linha: 3, coluna: 3}
+  - {id: fusao, rotulo: "Fusão: RRF ou linear", tipo: decisao, linha: 2, coluna: 4}
+  - {id: topk, rotulo: "Top-k da lista fundida", tipo: processamento, linha: 2, coluna: 5}
+  - {id: prompt, rotulo: "Chunks no prompt", tipo: saida, linha: 2, coluna: 6}
+  - {id: grafia, rotulo: "E-4021 vs e4021 zera", tipo: risco, linha: 0, coluna: 2}
+  - {id: escala, rotulo: "Somar notas cruas mistura escalas", tipo: risco, linha: 0, coluna: 4}
+  - {id: empate, rotulo: "RRF perde confiança e empata", tipo: risco, linha: 4, coluna: 4}
+arestas:
+  - {de: pergunta, para: bm25, rotulo: "tokens sem stopwords"}
+  - {de: bm25, para: rankbm25, rotulo: "idf, tf, tamanho"}
+  - {de: rankbm25, para: fusao, rotulo: "posições"}
+  - {de: pergunta, para: embedding, rotulo: "mesmo texto"}
+  - {de: embedding, para: cosseno, rotulo: "compara"}
+  - {de: cosseno, para: rankvet, rotulo: "ordena por cosseno"}
+  - {de: rankvet, para: fusao, rotulo: "posições"}
+  - {de: fusao, para: topk, rotulo: "uma lista só"}
+  - {de: topk, para: prompt, rotulo: "ids viram texto"}
+  - {de: bm25, para: grafia, rotulo: "token diferente"}
+  - {de: fusao, para: escala, rotulo: "notas cruas"}
+  - {de: fusao, para: empate, rotulo: "só posição"}
+modulo:
+  alimenta: []

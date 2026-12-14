@@ -7,6 +7,7 @@
 
 - **Abstenção** — O modelo deixar de responder ou dizer que não sabe, em vez de arriscar um palpite. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
 - **Adaptador** — Arquivo com as matrizes pequenas aprendidas pelo LoRA, que só funciona junto com o modelo base em que foi treinado. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Agente** — Sistema em que o modelo dirige o próprio processo e o uso de tools, decidindo a cada passo o que fazer em seguida. [agentes](docs/03-agentes/agentes/README.md)
 - **Ajuste fino supervisionado** — Fine-tuning feito com exemplos de respostas corretas para cada entrada (SFT, do inglês *supervised fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Alucinação** — Afirmação plausível, mas falsa, gerada por um modelo de linguagem, com a forma de uma resposta correta. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
 - **Amostragem** — Passo em que o modelo sorteia o próximo token de acordo com as probabilidades que calculou, em vez de pegar sempre o mais provável. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
@@ -43,6 +44,7 @@
 
 ## E
 
+- **Efeito colateral** — Mudança que uma tool provoca fora da conversa (abrir um chamado, enviar um e-mail), e que descartar a resposta do modelo não desfaz. [agentes](docs/03-agentes/agentes/README.md)
 - **efSearch** — Parâmetro de consulta do HNSW que troca velocidade por recall: valores maiores deixam a busca mais lenta e mais próxima da exata. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Embedding** — Representação numérica de um texto, na prática um vetor produzido por um modelo, em que textos de significado parecido ficam próximos. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
@@ -72,12 +74,14 @@
 
 ## L
 
+- **Laço do agente** — Ciclo em que o modelo produz uma saída, o código executa as tool calls pedidas e devolve os resultados, até o modelo responder sem pedir nenhuma tool. [agentes](docs/03-agentes/agentes/README.md)
 - **Logits** — Pontuações brutas que o modelo calcula para cada token, antes de virarem probabilidades. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **LoRA** — Método de PEFT que congela os pesos do modelo e treina um par de matrizes pequenas por camada, cujo produto é somado aos pesos originais (*low-rank adaptation*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 
 ## M
 
 - **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
+- **max_turns** — Limite de turnos do laço do agente; ao passar dele, o laço termina com um erro de limite em vez de uma resposta final. [agentes](docs/03-agentes/agentes/README.md)
 - **Modelo base** — Modelo de linguagem já pré-treinado em muito texto, antes de ser especializado numa tarefa. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Modelo de embedding** — Rede neural treinada para transformar um texto em um vetor que preserva o significado como distância. [embeddings](docs/01-fundamentos/embeddings/README.md)
 
@@ -106,6 +110,7 @@
 ## S
 
 - **Schema** — Descrição formal da estrutura esperada de um dado: campos, tipos e valores permitidos. [structured-output](docs/01-fundamentos/structured-output/README.md)
+- **SDK** — Biblioteca que um fornecedor de modelos oferece para montar aplicações, no caso de agentes, com o laço, as tools e os limites já prontos. [agentes](docs/03-agentes/agentes/README.md)
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
@@ -123,12 +128,17 @@
 - **tool_choice** — Parâmetro da API que permite exigir que o modelo chame uma tool, em vez de deixar a escolha para ele; nem todo modelo aceita. [tool-use](docs/03-agentes/tool-use/README.md)
 - **Top-p** — Limiar de probabilidade acumulada: só os tokens mais prováveis cuja soma alcança o limiar entram no sorteio. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Truncamento** — Corte do texto que passa do limite de entrada do modelo, que passa a considerar só o início. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **Turno** — Uma passada completa pelo laço do agente: a saída do modelo e, se houver, a execução das tool calls que ela pediu. [agentes](docs/03-agentes/agentes/README.md)
 
 ## V
 
 - **Vetor** — Lista de números de ponto flutuante; no embedding, de tamanho fixo para cada modelo. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Vizinhos mais próximos** — Os vetores do índice que estão mais perto do vetor da pergunta; o número deles é o parâmetro `k`. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Vocabulário** — Tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico. [tokens](docs/01-fundamentos/tokens/README.md)
+
+## W
+
+- **Workflow** — Sistema em que o modelo e as tools são orquestrados por caminhos de código definidos de antemão. [agentes](docs/03-agentes/agentes/README.md)
 
 ## Z
 

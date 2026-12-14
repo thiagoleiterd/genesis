@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **11/44** cards verificados.
+Progresso: **12/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Progresso: **11/44** cards verificados.
 | 02-rag | Busca híbrida (BM25) | R2 | busca-vetorial | a fazer | 2/2 ok | — |
 | 02-rag | Citações | R2 | chunking, alucinacao | a fazer | 1/1 ok | sim |
 | 03-agentes | [Tool use](docs/03-agentes/tool-use/README.md) | R1 | tokens | verificado | 1/1 ok | — |
-| 03-agentes | Agentes | R1 | tool-use | a fazer | 3/3 ok | — |
+| 03-agentes | [Agentes](docs/03-agentes/agentes/README.md) | R1 | tool-use | verificado | 3/3 ok | — |
 | 03-agentes | Multi-agente | R3 | agentes, janela-de-contexto | a fazer | 2/2 ok | — |
 | 03-agentes | MCP | R2 | tool-use | a fazer | 1/3 ok (2 redirect) | — |
 | 03-agentes | Workflows | R2 | agentes | a fazer | 4/4 ok | — |

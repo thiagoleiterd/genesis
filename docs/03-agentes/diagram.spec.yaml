@@ -6,7 +6,7 @@ conceitos:
   estado: escrito
 - id: agentes
   rotulo: Agentes
-  estado: pendente
+  estado: escrito
 - id: multi-agente
   rotulo: Multi-agente
   estado: pendente
@@ -24,3 +24,9 @@ arestas:
   para: agentes
 - de: tool-use
   para: mcp
+- de: agentes
+  para: multi-agente
+- de: agentes
+  para: workflows
+- de: agentes
+  para: human-in-the-loop

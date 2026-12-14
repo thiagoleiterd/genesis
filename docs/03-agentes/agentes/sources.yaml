@@ -1,0 +1,196 @@
+fontes:
+- id: anthropic-building-effective-agents
+  titulo: Building effective agents
+  autor: Anthropic
+  url: https://www.anthropic.com/research/building-effective-agents
+  nivel: 1
+  tipo: post
+  acessado_em: '2026-12-13'
+  sustenta: Definição de agente e de workflow, quando usar (e quando não usar) agentes, custos, riscos e recomendações de simplicidade. Texto de dezembro de 2024, com aviso da própria Anthropic de que parte das ferramentas descritas mudou.
+- id: claude-agent-loop
+  titulo: How the agent loop works
+  autor: Anthropic
+  url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: 'O laço do agente no Claude Agent SDK: turnos, condição de parada e limites de turnos e de gasto. Comportamento descrito para esse SDK.'
+- id: openai-agents-sdk
+  titulo: OpenAI Agents SDK
+  autor: OpenAI
+  url: https://openai.github.io/openai-agents-python/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: Quando usar o SDK de agentes e quando chamar a API direto.
+- id: openai-running-agents
+  titulo: Running agents
+  autor: OpenAI
+  url: https://openai.github.io/openai-agents-python/running_agents/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-13'
+  sustenta: O laço do agente no OpenAI Agents SDK e o limite de turnos. Comportamento descrito para esse SDK.
+afirmacoes:
+- id: 1
+  fonte: anthropic-building-effective-agents
+  localizador: seção What are agents?
+  tipo: parafrase
+  trecho: Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage
+  verificado_em: '2026-12-13'
+- id: 2
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents
+  tipo: parafrase
+  trecho: They are typically just LLMs using tools based on environmental feedback in a loop.
+  verificado_em: '2026-12-13'
+- id: 3
+  fonte: claude-agent-loop
+  localizador: seção Turns and messages
+  tipo: parafrase
+  trecho: A turn is one pass through the loop
+  verificado_em: '2026-12-13'
+- id: 4
+  fonte: claude-agent-loop
+  localizador: seção Turns and messages
+  tipo: parafrase
+  trecho: Turns continue until Claude produces output with no tool calls, at which point the loop ends and the final result is delivered.
+  verificado_em: '2026-12-13'
+- id: 5
+  fonte: anthropic-building-effective-agents
+  localizador: seção What are agents?
+  tipo: parafrase
+  trecho: Workflows are systems where LLMs and tools are orchestrated through predefined code paths.
+  verificado_em: '2026-12-13'
+- id: 6
+  fonte: openai-running-agents
+  localizador: seção The agent loop
+  tipo: parafrase
+  trecho: If the LLM produces tool calls, we run those tool calls, append the results, and re-run the loop.
+  verificado_em: '2026-12-13'
+- id: 7
+  fonte: openai-running-agents
+  localizador: seção The agent loop (nota)
+  tipo: parafrase
+  trecho: it produces text output with the desired type, and there are no tool calls
+  verificado_em: '2026-12-13'
+- id: 8
+  fonte: claude-agent-loop
+  localizador: seção The context window (tabela, Conversation history)
+  tipo: parafrase
+  trecho: Accumulates over turns
+  verificado_em: '2026-12-13'
+- id: 9
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents
+  tipo: parafrase
+  trecho: from the environment at each step (such as tool call results or code execution) to assess its progress
+  verificado_em: '2026-12-13'
+- id: 10
+  fonte: claude-agent-loop
+  localizador: seção Parallel tool execution
+  tipo: parafrase
+  trecho: When Claude requests multiple tool calls in a single turn, both SDKs can run them concurrently or sequentially depending on the tool.
+  verificado_em: '2026-12-13'
+- id: 11
+  fonte: claude-agent-loop
+  localizador: seção Turns and budget (tabela, Max turns, padrão No limit)
+  tipo: parafrase
+  trecho: No limit
+  verificado_em: '2026-12-13'
+- id: 12
+  fonte: claude-agent-loop
+  localizador: seção Turns and messages (contagem de turnos)
+  tipo: parafrase
+  trecho: Count each turn with tool calls, plus one for the final text-only response.
+  verificado_em: '2026-12-13'
+- id: 13
+  fonte: openai-running-agents
+  localizador: seção sobre exceções (MaxTurnsExceeded)
+  tipo: parafrase
+  trecho: It indicates that the agent could not complete its task within the specified number of agent-loop turns (LLM calls).
+  verificado_em: '2026-12-13'
+- id: 14
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents
+  tipo: parafrase
+  trecho: stopping conditions (such as a maximum number of iterations) to maintain control
+  verificado_em: '2026-12-13'
+- id: 15
+  fonte: claude-agent-loop
+  localizador: seção Turns and budget (tabela, Max budget)
+  tipo: parafrase
+  trecho: Estimated spend at which the loop stops
+  verificado_em: '2026-12-13'
+- id: 16
+  fonte: anthropic-building-effective-agents
+  localizador: seção When (and when not) to use agents
+  tipo: parafrase
+  trecho: workflows offer predictability and consistency for well-defined tasks
+  verificado_em: '2026-12-13'
+- id: 17
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents (When to use agents)
+  tipo: parafrase
+  trecho: difficult or impossible to predict the required number of steps
+  verificado_em: '2026-12-13'
+- id: 18
+  fonte: anthropic-building-effective-agents
+  localizador: Appendix 1, A. Customer support
+  tipo: parafrase
+  trecho: Support interactions naturally follow a conversation flow while requiring access to external information and actions
+  verificado_em: '2026-12-13'
+- id: 19
+  fonte: anthropic-building-effective-agents
+  localizador: seção When (and when not) to use agents
+  tipo: parafrase
+  trecho: we recommend finding the simplest solution possible, and only increasing complexity when needed
+  verificado_em: '2026-12-13'
+- id: 20
+  fonte: anthropic-building-effective-agents
+  localizador: seção When (and when not) to use agents
+  tipo: parafrase
+  trecho: optimizing single LLM calls with retrieval and in-context examples is usually enough
+  verificado_em: '2026-12-13'
+- id: 21
+  fonte: anthropic-building-effective-agents
+  localizador: seção When (and when not) to use agents
+  tipo: parafrase
+  trecho: Agentic systems often trade latency and cost for better task performance
+  verificado_em: '2026-12-13'
+- id: 22
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents (When to use agents)
+  tipo: parafrase
+  trecho: The autonomous nature of agents means higher costs, and the potential for compounding errors.
+  verificado_em: '2026-12-13'
+- id: 23
+  fonte: anthropic-building-effective-agents
+  localizador: seção Agents (When to use agents)
+  tipo: parafrase
+  trecho: We recommend extensive testing in sandboxed environments, along with the appropriate guardrails.
+  verificado_em: '2026-12-13'
+- id: 24
+  fonte: anthropic-building-effective-agents
+  localizador: seção When and how to use frameworks
+  tipo: parafrase
+  trecho: making them harder to debug
+  verificado_em: '2026-12-13'
+- id: 25
+  fonte: anthropic-building-effective-agents
+  localizador: seção When and how to use frameworks
+  tipo: parafrase
+  trecho: We suggest that developers start by using LLM APIs directly
+  verificado_em: '2026-12-13'
+- id: 26
+  fonte: openai-agents-sdk
+  localizador: seção Agents SDK or Responses API?
+  tipo: parafrase
+  trecho: you want to own the loop, tool dispatch, and state handling yourself
+  verificado_em: '2026-12-13'
+- id: 27
+  fonte: openai-agents-sdk
+  localizador: seção Agents SDK or Responses API?
+  tipo: parafrase
+  trecho: you want the runtime to manage turns, tool execution, guardrails, handoffs, or sessions
+  verificado_em: '2026-12-13'

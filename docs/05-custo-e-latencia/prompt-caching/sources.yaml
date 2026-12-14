@@ -1,0 +1,54 @@
+fontes:
+  - id: claude-prompt-caching
+    titulo: Prompt caching
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Como cachear prefixos de prompt com cache_control e TTL."
+  - id: claude-models-overview-cache
+    titulo: Models overview
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/about-claude/models/overview
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Referência cruzada de preços base usados com caching."
+afirmacoes:
+  - id: 1
+    fonte: claude-prompt-caching
+    localizador: "introdução"
+    tipo: citacao
+    trecho: reduces processing time and costs for repetitive tasks
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-prompt-caching
+    localizador: "How it works"
+    tipo: citacao
+    trecho: uses the cached version, reducing processing time and costs
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-prompt-caching
+    localizador: "Cache lifetime"
+    tipo: citacao
+    trecho: cache has a 5-minute lifetime
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-prompt-caching
+    localizador: "Pricing"
+    tipo: citacao
+    trecho: Cache read tokens are 0.1 times the base input tokens price
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-prompt-caching
+    localizador: "Pricing"
+    tipo: citacao
+    trecho: Cache write tokens with a 5-minute TTL are 1.25 times
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: claude-prompt-caching
+    localizador: "What can be cached"
+    tipo: citacao
+    trecho: tools, system, and messages (in that order)
+    verificado_em: 2026-12-14

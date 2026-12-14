@@ -1,0 +1,22 @@
+titulo: "Prompt caching"
+colunas: 4
+nos:
+  - {id: prefixo, rotulo: "Prefixo estático", tipo: entrada}
+  - {id: cache_control, rotulo: cache_control, tipo: decisao}
+  - {id: escrita, rotulo: "Escrita cache", tipo: processamento}
+  - {id: leitura, rotulo: "Leitura cache", tipo: processamento}
+  - {id: requisicao, rotulo: Requisição, tipo: processamento}
+  - {id: resposta, rotulo: Resposta, tipo: saida}
+  - {id: ttl, rotulo: "TTL 5 min", tipo: risco, linha: 2, coluna: 1}
+  - {id: custo, rotulo: Custo/latência, tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: prefixo, para: cache_control, rotulo: marca}
+  - {de: cache_control, para: escrita, rotulo: "1ª vez"}
+  - {de: cache_control, para: leitura, rotulo: reutiliza}
+  - {de: escrita, para: requisicao, rotulo: processa}
+  - {de: leitura, para: requisicao, rotulo: reusa}
+  - {de: requisicao, para: resposta, rotulo: gera}
+  - {de: escrita, para: ttl, rotulo: expira}
+  - {de: leitura, para: custo, rotulo: "0.1x input"}
+modulo:
+  alimenta: []

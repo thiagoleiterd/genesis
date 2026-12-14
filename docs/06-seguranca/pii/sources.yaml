@@ -1,0 +1,63 @@
+fontes:
+  - id: presidio-home
+    titulo: Presidio
+    autor: Microsoft / Data Privacy Stack
+    url: https://github.com/data-privacy-stack/presidio
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Identificação e anonimização de PII em texto.'
+  - id: owasp-llm02
+    titulo: 'LLM02:2025 Sensitive Information Disclosure'
+    autor: OWASP Gen AI Security Project
+    url: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Risco de vazar PII e sanitização de dados sensíveis.'
+  - id: eu-personal-data
+    titulo: What is personal data?
+    autor: European Commission
+    url: https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Definição neutra de dados pessoais (GDPR).'
+
+afirmacoes:
+  - id: 1
+    fonte: presidio-home
+    localizador: introdução
+    tipo: parafrase
+    trecho: It provides fast identification and anonymization modules for private entities
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: presidio-home
+    localizador: aviso Warning
+    tipo: parafrase
+    trecho: there is no guarantee that Presidio will find all sensitive information
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: owasp-llm02
+    localizador: definição
+    tipo: parafrase
+    trecho: personal identifiable information (PII), financial details, health records
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: owasp-llm02
+    localizador: 'Tokenization and Redaction'
+    tipo: parafrase
+    trecho: detect and redact confidential content before processing
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: owasp-llm02
+    localizador: 'PII Leakage'
+    tipo: parafrase
+    trecho: Personal identifiable information (PII) may be disclosed during interactions
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: eu-personal-data
+    localizador: 'What is personal data?'
+    tipo: parafrase
+    trecho: Personal data is any information that relates to an identified or identifiable living individual
+    verificado_em: 2026-12-14

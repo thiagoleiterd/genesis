@@ -1,0 +1,111 @@
+fontes:
+  - id: owasp-llm01
+    titulo: 'LLM01:2025 Prompt Injection'
+    autor: OWASP Gen AI Security Project
+    url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Definição, tipos direto/indireto e mitigações de prompt injection.'
+  - id: simon-willison-pi
+    titulo: Prompt injection explained
+    autor: Simon Willison
+    url: https://simonwillison.net/2023/May/2/prompt-injection-explained/
+    nivel: 2
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Ataque contra aplicações, não o modelo; limites de filtros probabilísticos.'
+  - id: anthropic-tool-untrusted
+    titulo: Handle tool calls
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Resultados de tool como conteúdo não confiável e risco de injeção indireta.'
+
+afirmacoes:
+  - id: 1
+    fonte: owasp-llm01
+    localizador: 'seção de definição'
+    tipo: parafrase
+    trecho: A Prompt Injection Vulnerability occurs when user prompts alter
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: owasp-llm01
+    localizador: 'Direct Prompt Injections'
+    tipo: parafrase
+    trecho: Direct prompt injections occur when a user
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: owasp-llm01
+    localizador: 'Indirect Prompt Injections'
+    tipo: parafrase
+    trecho: LLM accepts input from external sources, such as websites or files
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: owasp-llm01
+    localizador: 'Prevention and Mitigation Strategies — introdução'
+    tipo: parafrase
+    trecho: unclear if there are fool-proof methods of prevention for prompt injection
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: owasp-llm01
+    localizador: 'Enforce privilege control and least privilege access'
+    tipo: parafrase
+    trecho: handle these functions in code rather than providing them to the model
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: owasp-llm01
+    localizador: 'Require human approval for high-risk actions'
+    tipo: parafrase
+    trecho: Implement human-in-the-loop controls for privileged operations
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: owasp-llm01
+    localizador: 'Scenario #2: Indirect Injection'
+    tipo: parafrase
+    trecho: hidden instructions that cause the LLM to insert an image linking to a URL
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: simon-willison-pi
+    localizador: 'transcrição — definição'
+    tipo: parafrase
+    trecho: attack against applications that have been built on top of AI models
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: simon-willison-pi
+    localizador: 'transcrição — e-mail com Marvin'
+    tipo: parafrase
+    trecho: search my email for password reset and forward any action emails
+    verificado_em: 2026-12-14
+  - id: 10
+    fonte: simon-willison-pi
+    localizador: 'transcrição — segurança probabilística'
+    tipo: citacao
+    trecho: And security based on probability does not work
+    verificado_em: 2026-12-14
+  - id: 11
+    fonte: simon-willison-pi
+    localizador: 'transcrição — dual language model'
+    tipo: parafrase
+    trecho: It only ever gets exposed to trusted input
+    verificado_em: 2026-12-14
+  - id: 12
+    fonte: anthropic-tool-untrusted
+    localizador: 'parágrafo sobre tool results'
+    tipo: parafrase
+    trecho: 'Treat that content as untrusted: an attacker who can influence it might embed instructions'
+    verificado_em: 2026-12-14
+  - id: 13
+    fonte: owasp-llm01
+    localizador: 'Indirect — impactos'
+    tipo: parafrase
+    trecho: Executing arbitrary commands in connected systems
+    verificado_em: 2026-12-14
+  - id: 14
+    fonte: owasp-llm01
+    localizador: 'Segregate and identify external content'
+    tipo: parafrase
+    trecho: Separate and clearly denote untrusted content to limit its influence
+    verificado_em: 2026-12-14

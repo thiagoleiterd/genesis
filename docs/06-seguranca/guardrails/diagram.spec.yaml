@@ -1,0 +1,21 @@
+titulo: Guardrails
+colunas: 6
+nos:
+  - {id: entrada, rotulo: 'Entrada do usuário', tipo: entrada, linha: 1, coluna: 0}
+  - {id: in_rail, rotulo: 'Validação de entrada', tipo: decisao, linha: 1, coluna: 1}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 2}
+  - {id: out_rail, rotulo: 'Validação de saída', tipo: decisao, linha: 1, coluna: 3}
+  - {id: downstream, rotulo: 'Componente downstream', tipo: processamento, linha: 1, coluna: 4}
+  - {id: resposta, rotulo: 'Resposta entregue', tipo: saida, linha: 1, coluna: 5}
+  - {id: xss, rotulo: 'XSS ou SQL', tipo: risco, linha: 2, coluna: 4}
+  - {id: so_llm, rotulo: 'Só outro LLM', tipo: risco, linha: 2, coluna: 1}
+arestas:
+  - {de: entrada, para: in_rail, rotulo: 'texto bruto'}
+  - {de: in_rail, para: modelo, rotulo: 'se permitido'}
+  - {de: modelo, para: out_rail, rotulo: 'gera texto'}
+  - {de: out_rail, para: downstream, rotulo: 'sanitizado'}
+  - {de: downstream, para: resposta, rotulo: 'renderiza'}
+  - {de: out_rail, para: xss, rotulo: 'sem encode'}
+  - {de: in_rail, para: so_llm, rotulo: 'não basta'}
+modulo:
+  alimenta: [pii]

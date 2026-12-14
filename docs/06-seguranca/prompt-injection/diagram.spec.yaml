@@ -1,0 +1,24 @@
+titulo: Prompt injection
+colunas: 7
+nos:
+  - {id: pergunta, rotulo: 'Pergunta do cliente', tipo: entrada, linha: 1, coluna: 0}
+  - {id: sistema, rotulo: 'Prompt do sistema', tipo: entrada, linha: 1, coluna: 1}
+  - {id: nao_conf, rotulo: 'Conteúdo não confiável', tipo: entrada, linha: 1, coluna: 2}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 3}
+  - {id: intencao, rotulo: 'Intenção de tool', tipo: decisao, linha: 1, coluna: 4}
+  - {id: barreira, rotulo: 'Barreira de privilégio', tipo: decisao, linha: 1, coluna: 5}
+  - {id: acao, rotulo: 'Ação executada', tipo: saida, linha: 1, coluna: 6}
+  - {id: injecao, rotulo: 'Injeção no texto', tipo: risco, linha: 2, coluna: 2}
+  - {id: prompt_begging, rotulo: 'Só reforçar prompt', tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: pergunta, para: modelo, rotulo: 'entra no chat'}
+  - {de: sistema, para: modelo, rotulo: 'instruções fixas'}
+  - {de: nao_conf, para: modelo, rotulo: 'mistura no contexto'}
+  - {de: modelo, para: intencao, rotulo: 'pede tool'}
+  - {de: intencao, para: barreira, rotulo: 'tool call'}
+  - {de: barreira, para: acao, rotulo: 'se permitido'}
+  - {de: nao_conf, para: injecao, rotulo: 'payload oculto'}
+  - {de: modelo, para: prompt_begging, rotulo: 'não basta'}
+  - {de: injecao, para: intencao, rotulo: 'redireciona'}
+modulo:
+  alimenta: [guardrails, permissoes-de-tools]

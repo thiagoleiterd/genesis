@@ -1,0 +1,21 @@
+titulo: PII
+colunas: 7
+nos:
+  - {id: msg, rotulo: 'Mensagem com PII', tipo: entrada, linha: 1, coluna: 0}
+  - {id: det, rotulo: Detector, tipo: processamento, linha: 1, coluna: 1}
+  - {id: ent, rotulo: 'Entidades detectadas', tipo: processamento, linha: 1, coluna: 2}
+  - {id: mask, rotulo: Mascaramento, tipo: processamento, linha: 1, coluna: 3}
+  - {id: prompt, rotulo: 'Prompt sanitizado', tipo: saida, linha: 1, coluna: 4}
+  - {id: modelo, rotulo: Modelo, tipo: processamento, linha: 1, coluna: 5}
+  - {id: log, rotulo: 'Log sem PII', tipo: saida, linha: 1, coluna: 6}
+  - {id: regex, rotulo: 'Só regex', tipo: risco, linha: 2, coluna: 1}
+arestas:
+  - {de: msg, para: det, rotulo: 'texto bruto'}
+  - {de: det, para: ent, rotulo: 'tipos'}
+  - {de: ent, para: mask, rotulo: 'operadores'}
+  - {de: mask, para: prompt, rotulo: 'redige'}
+  - {de: prompt, para: modelo, rotulo: 'inferência'}
+  - {de: mask, para: log, rotulo: 'registra IDs'}
+  - {de: det, para: regex, rotulo: 'incompleto'}
+modulo:
+  alimenta: []

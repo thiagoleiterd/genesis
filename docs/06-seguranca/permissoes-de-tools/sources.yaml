@@ -1,0 +1,69 @@
+fontes:
+  - id: mcp-authorization
+    titulo: MCP Authorization
+    autor: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'OAuth no transporte HTTP do MCP e seleção de escopos.'
+  - id: oauth-2-overview
+    titulo: OAuth 2.0
+    autor: IETF / oauth.net
+    url: https://oauth.net/2/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Protocolo padrão de autorização delegada com escopos.'
+  - id: owasp-llm01-privilege
+    titulo: 'LLM01:2025 Prompt Injection — privilege control'
+    autor: OWASP Gen AI Security Project
+    url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Privilégio mínimo e funções no código, não no modelo.'
+
+afirmacoes:
+  - id: 1
+    fonte: mcp-authorization
+    localizador: Roles
+    tipo: parafrase
+    trecho: MCP client acts as an OAuth 2.1 client, making protected resource requests
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: mcp-authorization
+    localizador: 'WWW-Authenticate scope'
+    tipo: parafrase
+    trecho: following the principle of least privilege and preventing clients from requesting excessive permissions
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: mcp-authorization
+    localizador: 'Scope selection'
+    tipo: parafrase
+    trecho: requesting only the scopes necessary for their intended operations
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: oauth-2-overview
+    localizador: introdução
+    tipo: parafrase
+    trecho: OAuth 2.0 is the industry-standard protocol for authorization
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: owasp-llm01-privilege
+    localizador: 'Enforce privilege control and least privilege access'
+    tipo: parafrase
+    trecho: handle these functions in code rather than providing them to the model
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: mcp-authorization
+    localizador: 'insufficient_scope'
+    tipo: parafrase
+    trecho: 'error="insufficient_scope"'
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: owasp-llm01-privilege
+    localizador: 'human approval'
+    tipo: parafrase
+    trecho: human-in-the-loop controls for privileged operations
+    verificado_em: 2026-12-14

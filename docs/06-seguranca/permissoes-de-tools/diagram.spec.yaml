@@ -1,0 +1,21 @@
+titulo: Permissões de tools
+colunas: 7
+nos:
+  - {id: tcall, rotulo: 'Tool call do modelo', tipo: entrada, linha: 1, coluna: 0}
+  - {id: registro, rotulo: 'Registro de tools', tipo: processamento, linha: 1, coluna: 1}
+  - {id: exigidos, rotulo: 'Escopos exigidos', tipo: processamento, linha: 1, coluna: 2}
+  - {id: token, rotulo: 'Token OAuth', tipo: entrada, linha: 1, coluna: 3}
+  - {id: authz, rotulo: 'Autorização no código', tipo: decisao, linha: 1, coluna: 4}
+  - {id: exec, rotulo: 'Execução ou bloqueio', tipo: saida, linha: 1, coluna: 5}
+  - {id: audit, rotulo: 'Registro de auditoria', tipo: saida, linha: 1, coluna: 6}
+  - {id: token_largo, rotulo: 'Token amplo', tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: tcall, para: registro, rotulo: 'nome da tool'}
+  - {de: registro, para: exigidos, rotulo: 'mapeia'}
+  - {de: exigidos, para: authz, rotulo: 'compara'}
+  - {de: token, para: authz, rotulo: 'escopos atuais'}
+  - {de: authz, para: exec, rotulo: 'permite ou nega'}
+  - {de: authz, para: audit, rotulo: 'decisão'}
+  - {de: token, para: token_largo, rotulo: 'evitar'}
+modulo:
+  alimenta: []

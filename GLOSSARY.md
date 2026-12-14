@@ -16,10 +16,12 @@
 - **Aprendizado em contexto** — Capacidade do modelo de se adaptar a uma tarefa só com o que está no prompt (instruções e exemplos), sem atualizar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Argumentos** — Valores que o modelo escolhe para os parâmetros da tool numa tool call. [tool-use](docs/03-agentes/tool-use/README.md)
 - **Attention budget** — “orçamento de atenção” limitado do modelo ao processar muitos tokens. [context-engineering](docs/05-custo-e-latencia/context-engineering/README.md)
+- **Autorização no código** — Checagem determinística no host antes de executar uma tool, independente do pedido do modelo. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 
 ## B
 
 - **Banco de vetores** — Sistema que guarda vetores junto de metadados, grava de forma durável e responde a buscas por similaridade combináveis com condições sobre os metadados. [vector-database](docs/02-rag/vector-database/README.md)
+- **Barreira de privilégio** — Camada no código que valida e limita quais tools podem executar, independentemente do pedido do modelo. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **Baseline** — Taxa ou score de referência (por exemplo a versão em produção) contra a qual o PR é comparado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Batch** — Envio de múltiplas requisições de modelo para processamento assíncrono com preço e throughput diferenciados. [batch](docs/05-custo-e-latencia/batch/README.md)
 - **Bi-encoder** — Modelo que codifica a pergunta e cada documento separadamente, como o modelo de embedding da busca vetorial. [reranking](docs/02-rag/reranking/README.md)
@@ -55,6 +57,7 @@
 - **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Conteúdo não confiável** — Texto cuja origem o aplicativo não controla e que não deve ser tratado como instrução de sistema. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **Context engineering** — Curadoria iterativa dos tokens enviados ao modelo a cada turno. [context-engineering](docs/05-custo-e-latencia/context-engineering/README.md)
 - **Context Precision** — Métrica Ragas que penaliza chunks relevantes ranqueados abaixo dos irrelevantes. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Context rot** — Perda de precisão e de lembrança do modelo à medida que o contexto cresce, mesmo antes de a janela encher. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
@@ -68,6 +71,7 @@
 
 - **Decodificação restrita** — Geração em que, a cada passo, só tokens que mantêm a resposta dentro do schema podem ser sorteados (*constrained decoding*). [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Delta de texto** — Fragmento parcial de texto (ou de outro campo) enviado num evento de stream, para ser concatenado no cliente. [streaming](docs/05-custo-e-latencia/streaming/README.md)
+- **Detector** — Componente que localiza entidades sensíveis em texto ou imagem antes do processamento. [pii](docs/06-seguranca/pii/README.md)
 - **Dimensão** — Cada posição (cada número) de um vetor; o número de dimensões é o tamanho do vetor. [embeddings](docs/01-fundamentos/embeddings/README.md)
 
 ## E
@@ -81,6 +85,7 @@
 - **Enum** — Lista fechada de valores permitidos para um campo. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Época** — Uma passada completa do treino por todos os exemplos do conjunto de treino. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Escolha de modelo** — Decisão de qual modelo (ou combinação) usar em cada etapa, equilibrando capacidade, velocidade e custo com evals no seu dado. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
+- **Escopos OAuth** — Strings que definem quais operações um access token pode realizar em um recurso protegido. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Espaço compartilhado** — Espaço vetorial em que textos e imagens de mesmo assunto ficam próximos, de modo que uma pergunta em texto pode buscar imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Estado final** — O que de fato existe no ambiente ao fim da execução, como os chamados abertos, em oposição ao que o assistente escreveu. [golden-set](docs/04-evals/golden-set/README.md)
 - **Eval** — Avaliação: dar uma entrada ao sistema e aplicar uma lógica de correção à saída para medir o sucesso. [golden-set](docs/04-evals/golden-set/README.md)
@@ -101,6 +106,7 @@
 - **Gate** — Regra que falha o pipeline quando a métrica fica abaixo do limite acordado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Golden set** — Conjunto fixo de casos de teste, cada um com a entrada que o sistema deve tratar e o resultado esperado conferido por quem conhece o assunto, rodado antes e depois de cada mudança. [golden-set](docs/04-evals/golden-set/README.md)
 - **Granularidade da citação** — Tamanho da menor unidade que pode ser citada (a frase, o chunk, o bloco), definido pela divisão do documento. [citacoes](docs/02-rag/citacoes/README.md)
+- **Guardrails** — Controles programáveis em pontos fixos do fluxo (entrada, saída, tools) que aplicam políticas de segurança e formato. [guardrails](docs/06-seguranca/guardrails/README.md)
 
 ## H
 
@@ -114,6 +120,8 @@
 - **IDF** — *inverse document frequency*: peso de uma palavra que cresce quando ela ocorre em poucos chunks da base. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Índice de payload** — Índice construído sobre um campo do payload usado em filtros, que acelera a filtragem. [vector-database](docs/02-rag/vector-database/README.md)
 - **Índice de vetores** — Armazém dos vetores dos chunks, cada um guardado com um identificador que leva de volta ao texto. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+- **Injeção direta** — Ataque em que o próprio texto do usuário no chat tenta sobrepor o prompt do sistema. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
+- **Injeção indireta** — Ataque em que instruções vêm de fontes externas (página, arquivo, e-mail, tool result) lidas pelo modelo. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **inputSchema** — Schema JSON dos parâmetros de uma tool MCP, mapeado pelo host para o formato de tool calling do modelo. [mcp](docs/03-agentes/mcp/README.md)
 - **Interação tardia** — Comparação em que cada vetor da pergunta procura o vetor mais parecido da página e as notas somam, em vez de comparar um único vetor por página. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 
@@ -136,6 +144,7 @@
 
 ## M
 
+- **Mascaramento** — Substituição ou ofuscação de valores sensíveis por tokens seguros no fluxo. [pii](docs/06-seguranca/pii/README.md)
 - **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **max_turns** — Limite de turnos do laço do agente; ao passar dele, o laço termina com um erro de limite em vez de uma resposta final. [agentes](docs/03-agentes/agentes/README.md)
 - **MCP** — Protocolo aberto (JSON-RPC) para hosts de IA consumirem tools, resources e prompts de servidores externos padronizados. [mcp](docs/03-agentes/mcp/README.md)
@@ -167,7 +176,9 @@
 - **Parâmetro k1** — Controla a rapidez com que a nota de uma palavra satura com a frequência do termo. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Payload** — Carga de dados que acompanha o vetor de um ponto: os metadados do chunk, como plano, seção e texto. [vector-database](docs/02-rag/vector-database/README.md)
 - **PEFT** — Família de técnicas de fine-tuning que treina só uma pequena parte de parâmetros, em vez do modelo todo (*parameter-efficient fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Permissões de tools** — Disciplina de vincular cada tool a escopos OAuth e bloquear execução quando o token do usuário não autoriza. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Pesos** — Números aprendidos (os parâmetros) que determinam o comportamento do modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **PII** — Informação que identifica ou permite identificar uma pessoa natural viva. [pii](docs/06-seguranca/pii/README.md)
 - **Polling** — Consultas repetidas ao status do lote até a conclusão do processamento. [batch](docs/05-custo-e-latencia/batch/README.md)
 - **Ponteiro** — Parte da citação que diz onde está a fonte: o id de um chunk, uma posição em caracteres, uma página ou um bloco. [citacoes](docs/02-rag/citacoes/README.md)
 - **Ponto** — Registro de um banco de vetores, formado por um identificador, um vetor e, opcionalmente, um payload. [vector-database](docs/02-rag/vector-database/README.md)
@@ -182,12 +193,16 @@
 - **Prompt** — Texto entregue ao modelo para dizer o que fazer; funciona como a especificação da tarefa (instrução, contexto, exemplos e formato da resposta). [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prompt caching** — Reutilização de prefixos de prompt processados, cobrados com tarifas de escrita/leitura de cache. [prompt-caching](docs/05-custo-e-latencia/prompt-caching/README.md)
 - **Prompt de sistema** — Instruções fixas da conversa (papel, regras, formato), enviadas separadas da mensagem do usuário. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Prompt injection** — Vulnerabilidade em que instruções maliciosas misturadas a entradas ou dados externos alteram o comportamento do modelo na aplicação. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
+- **Prompt sanitizado** — Mensagem enviada ao modelo depois de remover ou redigir PII. [pii](docs/06-seguranca/pii/README.md)
 - **Prompting** — Prática de escrever e ajustar o prompt até o modelo fazer a tarefa de forma confiável, sem retreinar o modelo. [prompting](docs/01-fundamentos/prompting/README.md)
 
 ## R
 
 - **RAG** — *retrieval-augmented generation*: método que busca informação relevante numa base de conhecimento e a anexa ao prompt do usuário. [chunking](docs/02-rag/chunking/README.md)
 - **RAG multimodal** — RAG cuja base de conhecimento inclui informação em outras modalidades além do texto (figuras, áudio, vídeo) e cuja busca precisa encontrá-la. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Rail de validação de entrada** — Checagem aplicada à mensagem do usuário ou contexto recuperado antes de chamar o modelo. [guardrails](docs/06-seguranca/guardrails/README.md)
+- **Rail de validação de saída** — Checagem aplicada ao texto ou estrutura gerada pelo modelo antes de exibir ou encaminhar a sistemas. [guardrails](docs/06-seguranca/guardrails/README.md)
 - **Recall** — Fração dos vizinhos verdadeiros (os da busca exata) que a busca aproximada também devolveu. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Recall de citação** — Fração das afirmações da resposta que são inteiramente sustentadas pelos trechos que elas citam. [citacoes](docs/02-rag/citacoes/README.md)
 - **Recall@k** — Entre todos os relevantes da consulta, quantos aparecem nos k primeiros. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
@@ -215,6 +230,7 @@
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **SSE** — *server-sent events*: conexão HTTP em que o servidor empurra eventos ao cliente em sequência. [streaming](docs/05-custo-e-latencia/streaming/README.md)
+- **Step-up de escopo** — Fluxo que pede permissões adicionais quando a operação exige escopos ausentes no token atual. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Stopwords** — Palavras muito comuns da língua ("o", "de", "que") que se descartam antes da busca por palavras porque não distinguem um chunk de outro. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Streaming** — Entrega incremental da resposta do modelo, em eventos, em vez de um único JSON no fim. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Structured output** — Recurso de API que restringe a resposta do modelo a um schema, para que o resultado seja válido e analisável pelo código. [structured-output](docs/01-fundamentos/structured-output/README.md)
@@ -225,6 +241,7 @@
 - **Temperatura** — Número que reformata as probabilidades antes do sorteio: valores baixos concentram a escolha nos tokens mais prováveis. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **TF-IDF** — Medida de quão importante uma palavra é para um documento numa coleção, da qual o BM25 é um refinamento. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Token** — Pedaço de texto (palavra, subpalavra ou símbolo) que o modelo lê e gera, e que a API conta e cobra. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Token OAuth** — Credencial delegada obtida após consentimento do usuário, com tempo de vida e escopos limitados. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Token visual** — Unidade em que a API do fornecedor do exemplo conta uma imagem: cada bloco de 28 × 28 pixels vale um, e o custo da imagem é o número de blocos. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Tokenizador** — Programa que converte texto em uma lista de ids de tokens e converte de volta. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Tool** — Operação que o desenvolvedor define para o modelo, com nome, descrição e schema dos parâmetros. [tool-use](docs/03-agentes/tool-use/README.md)
@@ -247,6 +264,7 @@
 
 ## V
 
+- **Validators** — Módulos reutilizáveis que medem um risco específico (regex, toxicidade, PII) e passam ou falham a validação. [guardrails](docs/06-seguranca/guardrails/README.md)
 - **Vetor** — Lista de números de ponto flutuante; no embedding, de tamanho fixo para cada modelo. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Vizinhos mais próximos** — Os vetores do índice que estão mais perto do vetor da pergunta; o número deles é o parâmetro `k`. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Vocabulário** — Tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico. [tokens](docs/01-fundamentos/tokens/README.md)

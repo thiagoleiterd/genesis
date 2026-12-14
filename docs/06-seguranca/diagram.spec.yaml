@@ -3,14 +3,20 @@ colunas: 2
 conceitos:
 - id: prompt-injection
   rotulo: Prompt injection
-  estado: pendente
+  estado: escrito
 - id: permissoes-de-tools
   rotulo: Permissões de tools
-  estado: pendente
+  estado: escrito
 - id: guardrails
   rotulo: Guardrails
-  estado: pendente
+  estado: escrito
 - id: pii
   rotulo: PII
-  estado: pendente
-arestas: []
+  estado: escrito
+arestas:
+- de: prompt-injection
+  para: guardrails
+- de: prompt-injection
+  para: permissoes-de-tools
+- de: guardrails
+  para: pii

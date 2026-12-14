@@ -6,18 +6,24 @@ conceitos:
   estado: escrito
 - id: llm-as-judge
   rotulo: LLM-as-judge
-  estado: pendente
+  estado: escrito
 - id: evals-no-ci
   rotulo: Evals no CI
-  estado: pendente
+  estado: escrito
 - id: metricas-de-retrieval
   rotulo: Métricas de retrieval
-  estado: pendente
+  estado: escrito
 - id: rubricas
   rotulo: Rubricas
-  estado: pendente
+  estado: escrito
 arestas:
 - de: golden-set
   para: llm-as-judge
 - de: golden-set
   para: metricas-de-retrieval
+- de: llm-as-judge
+  para: evals-no-ci
+- de: llm-as-judge
+  para: rubricas
+- de: metricas-de-retrieval
+  para: evals-no-ci

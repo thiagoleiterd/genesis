@@ -1,0 +1,22 @@
+titulo: LLM-as-judge
+colunas: 4
+nos:
+  - {id: resposta, rotulo: "Resposta do sistema", tipo: entrada, linha: 1, coluna: 0}
+  - {id: rubrica, rotulo: "Criterios", tipo: processamento, linha: 1, coluna: 1}
+  - {id: juiz, rotulo: "Juiz", tipo: decisao, linha: 1, coluna: 2}
+  - {id: humano, rotulo: "Rotulos humanos", tipo: processamento, linha: 2, coluna: 0}
+  - {id: calibrar, rotulo: "Calibrar concordancia", tipo: processamento, linha: 2, coluna: 1}
+  - {id: golden, rotulo: "Aplicar no golden set", tipo: saida, linha: 2, coluna: 2}
+  - {id: erra, rotulo: "Juiz erra", tipo: risco, linha: 2, coluna: 3}
+  - {id: vies, rotulo: "Vies do juiz", tipo: risco, linha: 1, coluna: 3}
+arestas:
+  - {de: resposta, para: juiz, rotulo: "texto"}
+  - {de: rubrica, para: juiz, rotulo: "criterios"}
+  - {de: juiz, para: golden, rotulo: "veredito"}
+  - {de: humano, para: calibrar, rotulo: "referencia"}
+  - {de: juiz, para: calibrar, rotulo: "compara"}
+  - {de: calibrar, para: juiz, rotulo: "ajusta"}
+  - {de: juiz, para: erra, rotulo: "discorda"}
+  - {de: juiz, para: vies, rotulo: "parcial"}
+modulo:
+  alimenta: [evals-no-ci, rubricas]

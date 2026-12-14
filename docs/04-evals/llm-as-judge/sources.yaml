@@ -1,0 +1,154 @@
+fontes:
+- id: claude-develop-tests
+  titulo: Define success criteria and build evaluations
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Quando usar correção por código, humano e por LLM; rubricas detalhadas e saidas empiricas.
+- id: anthropic-demystifying-evals
+  titulo: Demystifying evals for AI agents
+  autor: Anthropic
+  url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+  nivel: 1
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Corretores baseados em modelo, calibracao com humanos e rubricas por dimensao.
+- id: hamel-llm-judge
+  titulo: Creating a LLM-as-a-Judge
+  autor: Hamel Husain
+  url: https://hamel.dev/blog/posts/llm-judge/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Processo de rotular com especialista, evitar escalas arbitrarias e medir concordancia antes de escalar.
+- id: eugeneyan-llm-evaluators
+  titulo: Evaluating the Effectiveness of LLM-Evaluators (LLM-as-Judge)
+  autor: Eugene Yan
+  url: https://eugeneyan.com/writing/llm-evaluators
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Metricas de alinhamento (kappa, acuracia), vieses do juiz e preferencia por saidas binarias.
+afirmacoes:
+- id: 1
+  fonte: anthropic-demystifying-evals
+  localizador: seção Model-based graders
+  tipo: parafrase
+  trecho: LLM-as-judge graders should be closely calibrated with human experts
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: claude-develop-tests
+  localizador: seção Grade your evaluations
+  tipo: parafrase
+  trecho: 'LLM-based grading: Fast and flexible, scalable and suitable for complex judgment'
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: claude-develop-tests
+  localizador: seção Grade your evaluations
+  tipo: parafrase
+  trecho: Test to ensure reliability first, then scale
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: claude-develop-tests
+  localizador: seção Tips for LLM-based grading
+  tipo: parafrase
+  trecho: Have detailed, clear rubrics
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: claude-develop-tests
+  localizador: seção Tips for LLM-based grading
+  tipo: parafrase
+  trecho: instruct the LLM to output only
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: anthropic-demystifying-evals
+  localizador: seção Model-based graders
+  tipo: parafrase
+  trecho: grade each dimension with an isolated LLM-as-judge rather than using one
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: anthropic-demystifying-evals
+  localizador: seção Model-based graders
+  tipo: parafrase
+  trecho: give the LLM a way out
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: hamel-llm-judge
+  localizador: seção intro (anti-patterns)
+  tipo: parafrase
+  trecho: Using uncalibrated scales (like 1-5) across multiple dimensions
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: hamel-llm-judge
+  localizador: seção validating judge
+  tipo: parafrase
+  trecho: Aim for about 100 examples per failure mode
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: hamel-llm-judge
+  localizador: seção agreement
+  tipo: parafrase
+  trecho: True Positive Rate and True Negative Rate separately
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: hamel-llm-judge
+  localizador: seção Who Validates the Validators quote
+  tipo: parafrase
+  trecho: cannot write a good judge prompt until
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: eugeneyan-llm-evaluators
+  localizador: seção metrics (Cohen kappa)
+  tipo: parafrase
+  trecho: measures the agreement between two raters on categorical data
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: eugeneyan-llm-evaluators
+  localizador: seção metrics (binary)
+  tipo: parafrase
+  trecho: I have my evaluators return binary outputs
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: eugeneyan-llm-evaluators
+  localizador: seção MT-Bench (position bias)
+  tipo: parafrase
+  trecho: position bias. During pairwise comparisons, LLM-evaluators tend to prefer the response in one position
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: eugeneyan-llm-evaluators
+  localizador: seção verbosity bias
+  tipo: parafrase
+  trecho: verbosity bias, where LLM-evaluators favor longer, more verbose responses
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: anthropic-demystifying-evals
+  localizador: seção Choosing graders
+  tipo: parafrase
+  trecho: choosing deterministic graders where possible, LLM graders where necessary
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: claude-develop-tests
+  localizador: seção Grade your evaluations (code)
+  tipo: parafrase
+  trecho: 'Code-based grading: Fastest and most reliable, extremely scalable'
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: hamel-llm-judge
+  localizador: seção agreement (imbalanced)
+  tipo: parafrase
+  trecho: Raw agreement can be misleading when classes are imbalanced
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: anthropic-demystifying-evals
+  localizador: seção Research agents
+  tipo: parafrase
+  trecho: LLM-based rubrics should be frequently calibrated against expert human judgment
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: eugeneyan-llm-evaluators
+  localizador: seção self-enhancement
+  tipo: parafrase
+  trecho: self-enhancement bias, where LLM-evaluators preferred answers generated by themselves
+  verificado_em: '2026-12-14'

@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **22/44** cards verificados.
+Progresso: **26/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,10 +33,10 @@ Progresso: **22/44** cards verificados.
 | 03-agentes | [Workflows](docs/03-agentes/workflows/README.md) | R2 | agentes | verificado | 4/4 ok | — |
 | 03-agentes | [Human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md) | R3 | workflows | verificado | 1/1 ok | sim |
 | 04-evals | [Golden set](docs/04-evals/golden-set/README.md) | R1 | — | verificado | 2/2 ok | — |
-| 04-evals | LLM-as-judge | R1 | golden-set | a fazer | 3/3 ok | — |
-| 04-evals | Evals no CI | R3 | golden-set, llm-as-judge | a fazer | 2/2 ok | — |
-| 04-evals | Métricas de retrieval | R2 | busca-vetorial, golden-set | a fazer | 2/2 ok | — |
-| 04-evals | Rubricas | R3 | llm-as-judge | a fazer | 2/2 ok | — |
+| 04-evals | [LLM-as-judge](docs/04-evals/llm-as-judge/README.md) | R1 | golden-set | verificado | 3/3 ok | — |
+| 04-evals | [Evals no CI](docs/04-evals/evals-no-ci/README.md) | R3 | golden-set, llm-as-judge | verificado | 2/2 ok | — |
+| 04-evals | [Métricas de retrieval](docs/04-evals/metricas-de-retrieval/README.md) | R2 | busca-vetorial, golden-set | verificado | 2/2 ok | — |
+| 04-evals | [Rubricas](docs/04-evals/rubricas/README.md) | R3 | llm-as-judge | verificado | 2/2 ok | — |
 | 05-custo-e-latencia | Escolha de modelo | R2 | golden-set | a fazer | 1/2 ok (1 redirect) | — |
 | 05-custo-e-latencia | Streaming | R1 | tokens | a fazer | 2/2 ok | — |
 | 05-custo-e-latencia | Context engineering | R3 | janela-de-contexto, agentes | a fazer | 1/1 ok | — |

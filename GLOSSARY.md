@@ -6,6 +6,7 @@
 ## A
 
 - **Abstenção** — O modelo deixar de responder ou dizer que não sabe, em vez de arriscar um palpite. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
+- **Acurácia** — Fração de casos em que o juiz automático concorda com o rótulo humano de referência. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Adaptador** — Arquivo com as matrizes pequenas aprendidas pelo LoRA, que só funciona junto com o modelo base em que foi treinado. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Agente** — Sistema em que o modelo dirige o próprio processo e o uso de tools, decidindo a cada passo o que fazer em seguida. [agentes](docs/03-agentes/agentes/README.md)
 - **Ajuste fino supervisionado** — Fine-tuning feito com exemplos de respostas corretas para cada entrada (SFT, do inglês *supervised fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
@@ -18,6 +19,7 @@
 ## B
 
 - **Banco de vetores** — Sistema que guarda vetores junto de metadados, grava de forma durável e responde a buscas por similaridade combináveis com condições sobre os metadados. [vector-database](docs/02-rag/vector-database/README.md)
+- **Baseline** — Taxa ou score de referência (por exemplo a versão em produção) contra a qual o PR é comparado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Bi-encoder** — Modelo que codifica a pergunta e cada documento separadamente, como o modelo de embedding da busca vetorial. [reranking](docs/02-rag/reranking/README.md)
 - **BM25** — *Best Matching 25*: função de ranking que dá a cada chunk uma nota pelas palavras da pergunta que ele contém, somando um peso por palavra. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
@@ -30,6 +32,7 @@
 
 ## C
 
+- **Calibração** — Ajustar prompt, rubrica ou modelo do juiz até a concordância com humanos ficar aceitável no conjunto rotulado; no diagrama, “calibrar concordância”. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Candidatos** — Os resultados preliminares de uma busca (por exemplo, os N vizinhos mais próximos), que o reranker reordena. [reranking](docs/02-rag/reranking/README.md)
 - **Caso de teste** — Um teste isolado, com entradas definidas e critérios de sucesso. [golden-set](docs/04-evals/golden-set/README.md)
 - **Cauda** — Conjunto de tokens individualmente improváveis que, somados, acabam pesando demais na distribuição. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
@@ -41,15 +44,19 @@
 - **Citação** — Ligação entre uma afirmação da resposta e o trecho da fonte que a sustenta, formada por um ponteiro e, em geral, pelo trecho citado. [citacoes](docs/02-rag/citacoes/README.md)
 - **Citação nativa** — Recurso da API de um fornecedor que devolve as citações em campos próprios, com ponteiros e trechos já estruturados; o formato depende do fornecedor. [citacoes](docs/02-rag/citacoes/README.md)
 - **Citação por prompt** — Jeito de obter citações em que o prompt pede ao modelo marcadores e trechos no texto da resposta, que o código da aplicação lê e confere. [citacoes](docs/02-rag/citacoes/README.md)
+- **Classifier** — Avaliador que atribui rótulos discretos para agrupar resultados (termo Braintrust). [rubricas](docs/04-evals/rubricas/README.md)
 - **Cliente MCP** — Componente dentro do host que fala o protocolo com um servidor MCP. [mcp](docs/03-agentes/mcp/README.md)
+- **Cohen κ** — Estatística de concordância entre dois juízes categóricos que desconta acordo por acaso. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Coleção** — Conjunto de pontos de um banco de vetores, dentro do qual a busca por similaridade acontece. [vector-database](docs/02-rag/vector-database/README.md)
 - **Combinação linear** — Fusão que soma as notas normalizadas dos métodos, cada uma multiplicada por um peso. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Context Precision** — Métrica Ragas que penaliza chunks relevantes ranqueados abaixo dos irrelevantes. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Context rot** — Perda de precisão e de lembrança do modelo à medida que o contexto cresce, mesmo antes de a janela encher. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Contexto por agente** — Fatia de janela de contexto entregue a cada worker, em vez de um histórico monolítico. [multi-agente](docs/03-agentes/multi-agente/README.md)
 - **Corretor** — Lógica (código, modelo ou pessoa) que dá nota a algum aspecto do desempenho do sistema em um caso. [golden-set](docs/04-evals/golden-set/README.md)
+- **Critério binário** — Regra avaliada como passou ou falhou, sem escala subjetiva intermediária. [rubricas](docs/04-evals/rubricas/README.md)
 - **Cross-encoder** — Modelo que processa a pergunta e o documento juntos, como um par, e devolve uma única nota de relevância. [reranking](docs/02-rag/reranking/README.md)
 - **Curva em U** — Padrão de desempenho em que o modelo aproveita melhor a informação do começo e do fim do contexto e pior a do meio. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 
@@ -70,18 +77,21 @@
 - **Espaço compartilhado** — Espaço vetorial em que textos e imagens de mesmo assunto ficam próximos, de modo que uma pergunta em texto pode buscar imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Estado final** — O que de fato existe no ambiente ao fim da execução, como os chamados abertos, em oposição ao que o assistente escreveu. [golden-set](docs/04-evals/golden-set/README.md)
 - **Eval** — Avaliação: dar uma entrada ao sistema e aplicar uma lógica de correção à saída para medir o sucesso. [golden-set](docs/04-evals/golden-set/README.md)
+- **Evals no CI** — Execução automatizada do golden set e corretores no pipeline de integração contínua, usualmente em pull requests. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Evidência no prompt** — Neste doc, a condição de o texto que vai ao modelo conter o fato de que a resposta precisa, além de o item certo ter sido achado. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Expansão de chunks** — Pós-processamento que, para cada chunk encontrado, traz também os vizinhos dentro de uma janela. [chunking](docs/02-rag/chunking/README.md)
 
 ## F
 
 - **Few-shot** — Uso do modelo com alguns exemplos da tarefa dentro do próprio prompt, sem alterar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Filtro de paths** — Configuração do CI que limita em quais arquivos alterados o job de eval dispara. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Fine-tuning** — Continuar o treinamento de um modelo já pré-treinado com exemplos da sua tarefa, o que muda os pesos dele. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Frequência do termo** — *term frequency* (tf): número de vezes que a palavra aparece no chunk. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Fusão** — Passo que combina os rankings de métodos diferentes num único ranking. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 
 ## G
 
+- **Gate** — Regra que falha o pipeline quando a métrica fica abaixo do limite acordado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Golden set** — Conjunto fixo de casos de teste, cada um com a entrada que o sistema deve tratar e o resultado esperado conferido por quem conhece o assunto, rodado antes e depois de cada mudança. [golden-set](docs/04-evals/golden-set/README.md)
 - **Granularidade da citação** — Tamanho da menor unidade que pode ser citada (a frase, o chunk, o bloco), definido pela divisão do documento. [citacoes](docs/02-rag/citacoes/README.md)
 
@@ -112,6 +122,7 @@
 
 - **Laço do agente** — Ciclo em que o modelo produz uma saída, o código executa as tool calls pedidas e devolve os resultados, até o modelo responder sem pedir nenhuma tool. [agentes](docs/03-agentes/agentes/README.md)
 - **Legenda de figura** — Descrição em linguagem natural de uma figura, escrita por uma pessoa ou por um modelo, que permite indexá-la como texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **LLM-as-judge** — Corretor que usa um modelo de linguagem para julgar respostas contra critérios definidos, em vez de comparar só strings ou estados. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Log de eventos** — Registro ordenado do que cada passo fez, base para replay e auditoria. [workflows](docs/03-agentes/workflows/README.md)
 - **Logits** — Pontuações brutas que o modelo calcula para cada token, antes de virarem probabilidades. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **LoRA** — Método de PEFT que congela os pesos do modelo e treina um par de matrizes pequenas por camada, cujo produto é somado aos pesos originais (*low-rank adaptation*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
@@ -121,10 +132,12 @@
 - **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **max_turns** — Limite de turnos do laço do agente; ao passar dele, o laço termina com um erro de limite em vez de uma resposta final. [agentes](docs/03-agentes/agentes/README.md)
 - **MCP** — Protocolo aberto (JSON-RPC) para hosts de IA consumirem tools, resources e prompts de servidores externos padronizados. [mcp](docs/03-agentes/mcp/README.md)
+- **Métricas de retrieval** — Medidas offline que comparam resultados ranqueados da busca com relevância rotulada por consulta. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Modalidade** — Tipo de dado em que uma informação está: texto, imagem, áudio ou vídeo. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Modelo base** — Modelo de linguagem já pré-treinado em muito texto, antes de ser especializado numa tarefa. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Modelo de embedding** — Rede neural treinada para transformar um texto em um vetor que preserva o significado como distância. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Modelo de visão e linguagem** — Modelo (VLM) que recebe imagem e texto e escreve texto; usado para gerar legendas e para responder perguntas sobre imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **MRR** — Média, sobre várias consultas, do inverso da posição do primeiro resultado relevante. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Multi-agente** — Arquitetura com vários papéis ou laços cooperando numa tarefa. [multi-agente](docs/03-agentes/multi-agente/README.md)
 
 ## N
@@ -137,6 +150,7 @@
 ## O
 
 - **OCR** — *Optical character recognition*: programa que lê as letras de uma imagem e devolve o texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Offline** — Avaliação feita antes do deploy, sem tráfego de usuário real. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Orquestrador-workers** — Padrão em que um orquestrador delega dinamicamente a workers e sintetiza resultados. [multi-agente](docs/03-agentes/multi-agente/README.md)
 
 ## P
@@ -153,6 +167,7 @@
 - **Pós-filtragem** — Buscar os vizinhos mais próximos e só depois descartar os que não passam na condição, o que pode devolver menos de `k` resultados. [vector-database](docs/02-rag/vector-database/README.md)
 - **Pré-filtragem** — Aplicar a condição sobre o payload antes da busca, de modo que a busca só considere os pontos que passam. [vector-database](docs/02-rag/vector-database/README.md)
 - **Precisão de citação** — Fração das citações que não são irrelevantes para a afirmação a que estão ligadas (em outra formulação, as que a sustentam). [citacoes](docs/02-rag/citacoes/README.md)
+- **Precision@k** — Entre os k primeiros resultados devolvidos, quantos são relevantes. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Prefill** — Técnica de começar a resposta do modelo por você, dando um trecho inicial para ele continuar. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prefixo de contexto** — Texto que identifica de onde o chunk vem (documento, seção), colocado na frente do chunk só no momento de gerar o embedding. [chunking](docs/02-rag/chunking/README.md)
 - **Produto escalar** — Conta que multiplica dois vetores número a número e soma os resultados. [embeddings](docs/01-fundamentos/embeddings/README.md)
@@ -166,6 +181,7 @@
 - **RAG multimodal** — RAG cuja base de conhecimento inclui informação em outras modalidades além do texto (figuras, áudio, vídeo) e cuja busca precisa encontrá-la. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Recall** — Fração dos vizinhos verdadeiros (os da busca exata) que a busca aproximada também devolveu. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Recall de citação** — Fração das afirmações da resposta que são inteiramente sustentadas pelos trechos que elas citam. [citacoes](docs/02-rag/citacoes/README.md)
+- **Recall@k** — Entre todos os relevantes da consulta, quantos aparecem nos k primeiros. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Recusa** — Resposta em que o modelo se recusa a atender o pedido por motivo de segurança, e que pode não seguir o schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Regressão** — Mudança que faz parar de funcionar algo que funcionava. [golden-set](docs/04-evals/golden-set/README.md)
 - **Reranker** — Componente que recebe a pergunta e uma lista de documentos e devolve uma pontuação de relevância para cada um. [reranking](docs/02-rag/reranking/README.md)
@@ -173,11 +189,13 @@
 - **Retry** — Nova tentativa automática de um passo após falha, sem reiniciar o fluxo inteiro. [workflows](docs/03-agentes/workflows/README.md)
 - **Roteamento** — Padrão que classifica a entrada e encaminha para subprocessos especializados. [workflows](docs/03-agentes/workflows/README.md)
 - **RRF** — *Reciprocal Rank Fusion*: fusão que soma 1 / (k + posição) de cada chunk em cada ranking e ignora as notas. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
+- **Rubrica** — Lista de critérios de aprovação, preferencialmente binários e observáveis, usada por humanos e por juiz automatizado. [rubricas](docs/04-evals/rubricas/README.md)
 
 ## S
 
 - **Saturação** — Comportamento em que a contribuição de uma palavra para a nota tem um teto, por mais vezes que ela se repita. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Schema** — Descrição formal da estrutura esperada de um dado: campos, tipos e valores permitidos. [structured-output](docs/01-fundamentos/structured-output/README.md)
+- **Scorer** — Avaliador que produz nota numérica a partir de critérios (termo Braintrust). [rubricas](docs/04-evals/rubricas/README.md)
 - **SDK** — Biblioteca que um fornecedor de modelos oferece para montar aplicações, no caso de agentes, com o laço, as tools e os limites já prontos. [agentes](docs/03-agentes/agentes/README.md)
 - **Seletor por posição** — Ponteiro que guarda o início e o fim do trecho em caracteres, e por isso aponta para o lugar errado quando o texto muda. [citacoes](docs/02-rag/citacoes/README.md)
 - **Seletor por trecho** — Ponteiro que copia o trecho e guarda um pedaço do texto antes e depois dele, e por isso continua achando o trecho quando o texto ao redor muda. [citacoes](docs/02-rag/citacoes/README.md)

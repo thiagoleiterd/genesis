@@ -1,0 +1,192 @@
+fontes:
+- id: claude-citations
+  titulo: Citations
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/citations
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Como a API da Anthropic devolve citações (formatos de localização por tipo de documento, trecho citado, granularidade, custo em tokens e incompatibilidade com structured outputs). Texto e comportamento de um fornecedor, sujeitos a mudança.
+- id: cohere-documents-citations
+  titulo: Documents and Citations
+  autor: Cohere
+  url: https://docs.cohere.com/docs/documents-and-citations
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Como a API de chat da Cohere devolve citações (intervalo dentro da resposta e fontes), quando elas aparecem e o tamanho recomendado dos trechos dos documentos. Texto e comportamento de um fornecedor, sujeitos a mudança.
+- id: alce-2023
+  titulo: Enabling Large Language Models to Generate Text with Citations
+  autor: Tianyu Gao, Howard Yen, Jiatong Yu e Danqi Chen
+  url: https://arxiv.org/html/2305.14627
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: Definição de gerar texto com citações, as métricas de recall e precisão de citação, o uso de um modelo de inferência de linguagem natural (NLI) para conferir o suporte, passagens de 100 palavras e o resultado dos modelos de 2023 (fonte neutra, independente de fornecedor).
+- id: liu-2023-verifiability
+  titulo: Evaluating Verifiability in Generative Search Engines
+  autor: Nelson F. Liu, Tianyi Zhang e Percy Liang
+  url: https://arxiv.org/html/2304.09848
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: Avaliação humana de quatro mecanismos de busca generativos em 2023, com a fração de frases totalmente sustentadas e de citações que sustentam a frase (fonte neutra, independente de fornecedor; resultado de sistemas de 2023).
+- id: w3c-annotation-model
+  titulo: Web Annotation Data Model
+  autor: W3C (Web Annotation Working Group)
+  url: https://www.w3.org/TR/annotation-model/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Padrão aberto (Recomendação do W3C, 2017) que descreve como apontar para um trecho de texto por citação do trecho com prefixo e sufixo (TextQuoteSelector) ou por posição (TextPositionSelector), e a fragilidade da posição diante de mudanças no texto.
+afirmacoes:
+- id: 1
+  fonte: alce-2023
+  localizador: seção 1 (Introduction)
+  tipo: parafrase
+  trecho: we require LLMs to provide citations to one or a few text passages for any statement they generate
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: claude-citations
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Citations return the exact passages that support each claim, so you can verify answers and surface sources to your users.
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: claude-citations
+  localizador: seção How citations work, passo 3
+  tipo: parafrase
+  trecho: 'For plain text documents: Citations include the character index range (0-indexed).'
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: claude-citations
+  localizador: seção How citations work, passo 3
+  tipo: parafrase
+  trecho: 'For PDFs: Citations include the page number range (1-indexed).'
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: claude-citations
+  localizador: seção How citations work, passo 3
+  tipo: parafrase
+  trecho: 'For custom content documents: Citations include the content block index range (0-indexed)'
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: cohere-documents-citations
+  localizador: texto depois do exemplo de resposta
+  tipo: parafrase
+  trecho: spans that tell us the location of the supported claim inside the reply
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: claude-citations
+  localizador: seção Comparison with prompt-based approaches
+  tipo: parafrase
+  trecho: citations are guaranteed to contain valid pointers to the provided documents
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: claude-citations
+  localizador: seção Token costs
+  tipo: parafrase
+  trecho: is provided for convenience and does not count toward output tokens
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: claude-citations
+  localizador: seção Document types, Custom content documents
+  tipo: parafrase
+  trecho: 'The API does no further chunking: each text block that you provide is one chunk, the smallest unit that Claude can cite.'
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: claude-citations
+  localizador: seção Feature compatibility
+  tipo: parafrase
+  trecho: Citations cannot be used together with structured outputs.
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: claude-citations
+  localizador: seção Get structured data with citations (passos para ler a resposta)
+  tipo: parafrase
+  trecho: Check that each field has a value and at least one citation.
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: cohere-documents-citations
+  localizador: texto depois do exemplo de resposta
+  tipo: parafrase
+  trecho: This citation object is included because the model was able to use the documents provided
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: cohere-documents-citations
+  localizador: texto depois do exemplo de código
+  tipo: parafrase
+  trecho: The recommended length for the snippet of each document is relatively short, 300 words or less.
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: alce-2023
+  localizador: seção 3.3 (Citation Quality)
+  tipo: parafrase
+  trecho: citation recall, which determines if the output is entirely supported by cited passages
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: alce-2023
+  localizador: seção 3.3 (Citation Quality)
+  tipo: parafrase
+  trecho: citation precision, which identifies any irrelevant citations
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: alce-2023
+  localizador: legenda da Figura 3
+  tipo: parafrase
+  trecho: We use an NLI model to verify whether a statement is supported by its citations.
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: alce-2023
+  localizador: seção 2 (Task Setup and Datasets)
+  tipo: parafrase
+  trecho: We take 100-word passages because it is easier for humans to verify
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: alce-2023
+  localizador: resumo (Abstract)
+  tipo: parafrase
+  trecho: even the best models lack complete citation support 50% of the time
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: liu-2023-verifiability
+  localizador: resumo (Abstract)
+  tipo: parafrase
+  trecho: a mere 51.5% of generated sentences are fully supported by citations and only 74.5% of citations support their associated sentence
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: w3c-annotation-model
+  localizador: seção 4.2.4 (Text Quote Selector)
+  tipo: parafrase
+  trecho: including some of the text immediately before (a prefix) and after (a suffix) it to distinguish between multiple copies of the same sequence of characters
+  verificado_em: '2026-12-14'
+- id: 21
+  fonte: w3c-annotation-model
+  localizador: seção 4.2.5 (Text Position Selector)
+  tipo: parafrase
+  trecho: is very brittle with regards to changes to the resource
+  verificado_em: '2026-12-14'
+- id: 22
+  fonte: claude-citations
+  localizador: seção How citations work, quadro Automatic chunking versus custom content
+  tipo: parafrase
+  trecho: By default, plain text and PDF documents are automatically chunked into sentences.
+  verificado_em: '2026-12-14'
+- id: 23
+  fonte: claude-citations
+  localizador: seção How citations work, passo 3
+  tipo: parafrase
+  trecho: Each text block can contain a claim that Claude makes and a list of citations that support it.
+  verificado_em: '2026-12-14'
+- id: 24
+  fonte: alce-2023
+  localizador: seção 3.3 (Citation Quality)
+  tipo: parafrase
+  trecho: enhancing precision is crucial for better user satisfaction, reducing the need for human review of extraneous passages
+  verificado_em: '2026-12-14'
+- id: 25
+  fonte: claude-citations
+  localizador: seção Token costs
+  tipo: parafrase
+  trecho: Enabling citations incurs a slight increase in input tokens because of system prompt additions and document chunking.
+  verificado_em: '2026-12-14'

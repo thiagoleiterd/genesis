@@ -1,0 +1,27 @@
+titulo: Citações
+colunas: 7
+nos:
+  - {id: pergunta, rotulo: "Pergunta", tipo: entrada, linha: 1, coluna: 0}
+  - {id: chunks, rotulo: "Chunks com id", tipo: processamento, linha: 1, coluna: 1}
+  - {id: resposta, rotulo: "Resposta citada", tipo: processamento, linha: 1, coluna: 2}
+  - {id: ponteiro, rotulo: "Ponteiro existe", tipo: decisao, linha: 1, coluna: 3}
+  - {id: trecho, rotulo: "Trecho literal", tipo: decisao, linha: 1, coluna: 4}
+  - {id: sustenta, rotulo: "Sustenta", tipo: decisao, linha: 1, coluna: 5}
+  - {id: exibir, rotulo: "Exibir fonte", tipo: saida, linha: 1, coluna: 6}
+  - {id: semcitacao, rotulo: "Frase sem citação", tipo: risco, linha: 2, coluna: 2}
+  - {id: idfalso, rotulo: "Id inventado", tipo: risco, linha: 2, coluna: 3}
+  - {id: trechofalso, rotulo: "Trecho inventado", tipo: risco, linha: 2, coluna: 4}
+  - {id: naosustenta, rotulo: "Existe, não sustenta", tipo: risco, linha: 2, coluna: 5}
+arestas:
+  - {de: pergunta, para: chunks, rotulo: "busca traz"}
+  - {de: chunks, para: resposta, rotulo: "vão ao prompt"}
+  - {de: resposta, para: ponteiro, rotulo: "cada [id]"}
+  - {de: ponteiro, para: trecho, rotulo: "id existe"}
+  - {de: trecho, para: sustenta, rotulo: "está no chunk"}
+  - {de: sustenta, para: exibir, rotulo: "aprovada"}
+  - {de: resposta, para: semcitacao, rotulo: "falta [id]"}
+  - {de: ponteiro, para: idfalso, rotulo: "id fora do prompt"}
+  - {de: trecho, para: trechofalso, rotulo: "trecho não está"}
+  - {de: sustenta, para: naosustenta, rotulo: "termos ou NLI"}
+modulo:
+  alimenta: []

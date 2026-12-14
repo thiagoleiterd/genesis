@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **39/44** cards verificados.
+Progresso: **44/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,11 +50,11 @@ Progresso: **39/44** cards verificados.
 | 07-producao | [Retries e fallbacks](docs/07-producao/retries-e-fallbacks/README.md) | R2 | — | verificado | 2/2 ok | sim |
 | 07-producao | [Rate limits](docs/07-producao/rate-limits/README.md) | R3 | retries-e-fallbacks | verificado | 2/2 ok | sim |
 | 07-producao | [Filas e picos](docs/07-producao/filas-e-picos/README.md) | R3 | rate-limits | verificado | 1/1 ok | sim |
-| 08-harness | Anatomia do harness | R2 | agentes, tool-use, janela-de-contexto | a fazer | — | sim |
-| 08-harness | Instruções e skills | R2 | anatomia-do-harness | a fazer | — | sim |
-| 08-harness | Memória e estado | R3 | anatomia-do-harness, janela-de-contexto | a fazer | — | sim |
-| 08-harness | Sandbox e ambiente | R3 | anatomia-do-harness, permissoes-de-tools | a fazer | — | sim |
-| 08-harness | Verificação e hooks | R3 | anatomia-do-harness, golden-set | a fazer | — | sim |
+| 08-harness | [Anatomia do harness](docs/08-harness/anatomia-do-harness/README.md) | R2 | agentes, tool-use, janela-de-contexto | verificado | — | sim |
+| 08-harness | [Instruções e skills](docs/08-harness/instrucoes-e-skills/README.md) | R2 | anatomia-do-harness | verificado | — | sim |
+| 08-harness | [Memória e estado](docs/08-harness/memoria-e-estado/README.md) | R3 | anatomia-do-harness, janela-de-contexto | verificado | — | sim |
+| 08-harness | [Sandbox e ambiente](docs/08-harness/sandbox-e-ambiente/README.md) | R3 | anatomia-do-harness, permissoes-de-tools | verificado | — | sim |
+| 08-harness | [Verificação e hooks](docs/08-harness/verificacao-e-hooks/README.md) | R3 | anatomia-do-harness, golden-set | verificado | — | sim |
 <!-- auto:estado:end -->
 
 Legenda do estado: a fazer → rascunho → fontes ok → diagrama ok → verificado. Um card só é `verificado` depois de `make check`, `make lint-online`, auditoria das fontes e do quiz de 3 perguntas, respondido pela IA e gravado no doc. A revisão do autor (texto e diagrama) vem em seguida e ajustes repetem essas verificações.

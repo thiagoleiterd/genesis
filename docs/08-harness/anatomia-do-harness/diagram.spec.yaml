@@ -1,0 +1,24 @@
+titulo: Anatomia do harness
+colunas: 7
+nos:
+  - {id: usuario, rotulo: 'Mensagem do usuário', tipo: entrada, linha: 1, coluna: 0}
+  - {id: contexto, rotulo: 'Montagem do contexto', tipo: processamento, linha: 1, coluna: 1}
+  - {id: modelo, rotulo: 'Inferência do modelo', tipo: decisao, linha: 1, coluna: 2}
+  - {id: tools, rotulo: 'Execução das tools', tipo: processamento, linha: 1, coluna: 3}
+  - {id: historico, rotulo: 'Histórico cresce', tipo: processamento, linha: 1, coluna: 4}
+  - {id: limite, rotulo: 'Limite de turnos', tipo: decisao, linha: 1, coluna: 5}
+  - {id: resposta, rotulo: 'Resposta final', tipo: saida, linha: 1, coluna: 6}
+  - {id: hooks, rotulo: 'Hooks bloqueiam?', tipo: risco, linha: 2, coluna: 3}
+  - {id: estouro, rotulo: 'Estouro sem resposta', tipo: risco, linha: 2, coluna: 5}
+arestas:
+  - {de: usuario, para: contexto, rotulo: 'entra no laço'}
+  - {de: contexto, para: modelo, rotulo: 'prompt + tools'}
+  - {de: modelo, para: tools, rotulo: 'pede tools'}
+  - {de: tools, para: historico, rotulo: 'resultados'}
+  - {de: historico, para: limite, rotulo: 'conta turno'}
+  - {de: limite, para: modelo, rotulo: 'dentro do limite'}
+  - {de: modelo, para: resposta, rotulo: 'sem tool call'}
+  - {de: tools, para: hooks, rotulo: 'antes de executar'}
+  - {de: limite, para: estouro, rotulo: 'passou'}
+modulo:
+  alimenta: [instrucoes-e-skills, memoria-e-estado, sandbox-e-ambiente, verificacao-e-hooks]

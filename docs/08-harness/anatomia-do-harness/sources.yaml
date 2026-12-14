@@ -1,0 +1,112 @@
+fontes:
+  - id: claude-agent-loop
+    titulo: How the agent loop works
+    autor: Anthropic
+    url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Ciclo receber prompt, inferir, executar tools, repetir até resposta sem tool call; max_turns e hooks.'
+  - id: anthropic-effective-agents
+    titulo: Building effective agents
+    autor: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Agente como LLM em laço com tools e feedback do ambiente; augmented LLM com retrieval, tools e memória.'
+  - id: openai-agents-sdk
+    titulo: OpenAI Agents SDK
+    autor: OpenAI
+    url: https://openai.github.io/openai-agents-python/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Primitivas do harness gerenciado: instructions, tools, guardrails, laço embutido, sessions e tracing.'
+  - id: otel-gen-ai-agent-spans
+    titulo: Semantic Conventions for GenAI agent and framework spans
+    autor: OpenTelemetry
+    url: https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-agent-spans.md
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Spans de plano, invoke agent e execute tool para instrumentar o framework do agente.'
+afirmacoes:
+  - id: 1
+    fonte: anthropic-effective-agents
+    localizador: "seção 'Agents'"
+    tipo: parafrase
+    trecho: 'typically just LLMs using tools based on environmental feedback in a loop.'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-agent-loop
+    localizador: "seção 'The loop at a glance'"
+    tipo: parafrase
+    trecho: 'Execute tools. The SDK runs each requested tool and collects the results.'
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: openai-agents-sdk
+    localizador: "seção 'Agents SDK or Responses API?'"
+    tipo: parafrase
+    trecho: 'you want the runtime to manage turns, tool execution, guardrails, handoffs, or sessions'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-agent-loop
+    localizador: "seção 'The loop at a glance'"
+    tipo: parafrase
+    trecho: 'Claude receives your prompt, along with the system prompt, tool definitions, and conversation history.'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: anthropic-effective-agents
+    localizador: "seção 'Building block: The augmented LLM'"
+    tipo: parafrase
+    trecho: 'LLM enhanced with augmentations such as retrieval, tools, and memory.'
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: openai-agents-sdk
+    localizador: "seção 'Why use the Agents SDK'"
+    tipo: parafrase
+    trecho: 'built-in loop that continues until the task is complete'
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: claude-agent-loop
+    localizador: "seção 'The loop at a glance'"
+    tipo: parafrase
+    trecho: 'You can use hooks to intercept, modify, or block tool calls before they run.'
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: claude-agent-loop
+    localizador: "seção 'Turns and messages'"
+    tipo: citacao
+    trecho: 'Count each turn with tool calls, plus one for the final text-only response.'
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: anthropic-effective-agents
+    localizador: "seção 'Agents'"
+    tipo: parafrase
+    trecho: 'stopping conditions (such as a maximum number of iterations) to maintain control'
+    verificado_em: 2026-12-14
+  - id: 10
+    fonte: openai-agents-sdk
+    localizador: "seção 'Why use the Agents SDK'"
+    tipo: parafrase
+    trecho: 'Sessions: A persistent memory layer for maintaining working context within an agent loop.'
+    verificado_em: 2026-12-14
+  - id: 11
+    fonte: otel-gen-ai-agent-spans
+    localizador: "seção 'Execute tool span'"
+    tipo: parafrase
+    trecho: 'Execute tool span'
+    verificado_em: 2026-12-14
+  - id: 12
+    fonte: otel-gen-ai-agent-spans
+    localizador: "introdução"
+    tipo: parafrase
+    trecho: 'plan and execute any task in a self-directed fashion'
+    verificado_em: 2026-12-14
+  - id: 13
+    fonte: claude-agent-loop
+    localizador: "seção 'Turns and messages'"
+    tipo: parafrase
+    trecho: 'you can cap the loop with max_turns / maxTurns'
+    verificado_em: 2026-12-14

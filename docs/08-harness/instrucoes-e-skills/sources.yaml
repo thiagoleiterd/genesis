@@ -1,0 +1,94 @@
+fontes:
+  - id: anthropic-context-engineering
+    titulo: Effective context engineering for AI agents
+    autor: Anthropic
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Curadoria do contexto (instruções, tools, histórico) e conjunto mínimo de tokens de alta qualidade.'
+  - id: claude-agent-skills
+    titulo: Extend agents with skills
+    autor: Anthropic
+    url: https://code.claude.com/docs/en/agent-sdk/skills
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Skills como SKILL.md descobertas no filesystem e carregadas quando o modelo invoca.'
+  - id: cursor-rules
+    titulo: Rules
+    autor: Cursor
+    url: https://cursor.com/docs/context/rules
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Regras de projeto com alwaysApply ou anexação inteligente por descrição e globs.'
+  - id: agents-md
+    titulo: AGENTS.md
+    autor: Agentic AI Foundation
+    url: https://agents.md/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Formato aberto de instruções persistentes para agentes de código em AGENTS.md.'
+afirmacoes:
+  - id: 1
+    fonte: anthropic-context-engineering
+    localizador: "seção 'The anatomy of effective context'"
+    tipo: parafrase
+    trecho: 'smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: anthropic-context-engineering
+    localizador: "seção 'Context engineering vs. prompt engineering'"
+    tipo: citacao
+    trecho: 'curating and maintaining the optimal set of tokens (information) during LLM inference'
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-agent-skills
+    localizador: "seção 'How skills work'"
+    tipo: parafrase
+    trecho: 'loads the full content when Claude invokes the skill'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-agent-skills
+    localizador: "seção 'How skills work'"
+    tipo: parafrase
+    trecho: 'Claude autonomously chooses when to use them based on context'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: cursor-rules
+    localizador: "seção 'How rules work'"
+    tipo: parafrase
+    trecho: 'Rules provide persistent, reusable context at the prompt level.'
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: cursor-rules
+    localizador: "tabela Rule Type"
+    tipo: parafrase
+    trecho: "When Agent decides it's relevant based on description"
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: agents-md
+    localizador: "seção 'Why AGENTS.md?'"
+    tipo: parafrase
+    trecho: 'Give agents a clear, predictable place for instructions.'
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: agents-md
+    localizador: "FAQ conflitos"
+    tipo: parafrase
+    trecho: 'The closest AGENTS.md to the edited file wins'
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: anthropic-context-engineering
+    localizador: "seção 'system prompts'"
+    tipo: parafrase
+    trecho: 'minimal set of information that fully outlines your expected behavior'
+    verificado_em: 2026-12-14
+  - id: 10
+    fonte: claude-agent-skills
+    localizador: "seção 'Allow only specific skills'"
+    tipo: citacao
+    trecho: 'unlisted skills and the Skill tool rejects them'
+    verificado_em: 2026-12-14

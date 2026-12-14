@@ -11,6 +11,7 @@
 - **Agente** — Sistema em que o modelo dirige o próprio processo e o uso de tools, decidindo a cada passo o que fazer em seguida. [agentes](docs/03-agentes/agentes/README.md)
 - **Ajuste fino supervisionado** — Fine-tuning feito com exemplos de respostas corretas para cada entrada (SFT, do inglês *supervised fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Alucinação** — Afirmação plausível, mas falsa, gerada por um modelo de linguagem, com a forma de uma resposta correta. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
+- **Ambiente isolado** — Runtime separado do host da aplicação onde comandos e código do agente rodam com limites. [sandbox-e-ambiente](docs/08-harness/sandbox-e-ambiente/README.md)
 - **Amostragem** — Passo em que o modelo sorteia o próximo token de acordo com as probabilidades que calculou, em vez de pegar sempre o mais provável. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Ancoragem** — Basear a resposta em trechos do texto fornecido (*grounding*), de modo que cada afirmação possa ser conferida na fonte. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
 - **Aprendizado em contexto** — Capacidade do modelo de se adaptar a uma tarefa só com o que está no prompt (instruções e exemplos), sem atualizar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
@@ -42,6 +43,7 @@
 - **Candidatos** — Os resultados preliminares de uma busca (por exemplo, os N vizinhos mais próximos), que o reranker reordena. [reranking](docs/02-rag/reranking/README.md)
 - **Caso de teste** — Um teste isolado, com entradas definidas e critérios de sucesso. [golden-set](docs/04-evals/golden-set/README.md)
 - **Cauda** — Conjunto de tokens individualmente improváveis que, somados, acabam pesando demais na distribuição. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Checagem determinística** — Validação por regras fixas (schema, lint, allowlist) em vez de inferência do LLM. [verificacao-e-hooks](docs/08-harness/verificacao-e-hooks/README.md)
 - **Checkpoint** — Ponto em que o fluxo salva estado e pausa até entrada externa. [human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md)
 - **Chunk** — Cada pedaço resultante da divisão de um texto, que vira o seu próprio vetor no índice. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking** — Processo de dividir um texto grande em segmentos menores antes de gerar os embeddings. [chunking](docs/02-rag/chunking/README.md)
@@ -90,6 +92,7 @@
 - **Escopos OAuth** — Strings que definem quais operações um access token pode realizar em um recurso protegido. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Espaço compartilhado** — Espaço vetorial em que textos e imagens de mesmo assunto ficam próximos, de modo que uma pergunta em texto pode buscar imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Estado final** — O que de fato existe no ambiente ao fim da execução, como os chamados abertos, em oposição ao que o assistente escreveu. [golden-set](docs/04-evals/golden-set/README.md)
+- **Estado fora do modelo** — Histórico, fatos e marcadores guardados em store do host, não nos pesos do LLM. [memoria-e-estado](docs/08-harness/memoria-e-estado/README.md)
 - **Eval** — Avaliação: dar uma entrada ao sistema e aplicar uma lógica de correção à saída para medir o sucesso. [golden-set](docs/04-evals/golden-set/README.md)
 - **Evals no CI** — Execução automatizada do golden set e corretores no pipeline de integração contínua, usualmente em pull requests. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Evidência no prompt** — Neste doc, a condição de o texto que vai ao modelo conter o fato de que a resposta precisa, além de o item certo ter sido achado. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
@@ -117,7 +120,9 @@
 ## H
 
 - **Handshake** — Fase inicial em que cliente e servidor concordam versão e capacidades antes das chamadas operacionais (no legado, `initialize` + `notifications/initialized`). [mcp](docs/03-agentes/mcp/README.md)
+- **Harness** — Runtime ao redor do modelo que monta contexto, executa o laço agente–tools–ambiente e aplica limites e políticas. [anatomia-do-harness](docs/08-harness/anatomia-do-harness/README.md)
 - **HNSW** — Índice aproximado em forma de grafo com várias camadas, em que a busca desce das ligações longas do topo para as curtas da base. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
+- **Hooks** — Pontos no harness onde código do host intercepta ou altera tool calls (e outros eventos) antes ou depois da execução. [anatomia-do-harness](docs/08-harness/anatomia-do-harness/README.md)
 - **Host** — Aplicação de IA (IDE, agente, chat) que inicia a conexão MCP e orquestra o modelo. [mcp](docs/03-agentes/mcp/README.md)
 - **Human-in-the-loop** — Padrão que exige decisão humana antes de continuar ações sensíveis. [human-in-the-loop](docs/03-agentes/human-in-the-loop/README.md)
 
@@ -129,6 +134,7 @@
 - **Injeção direta** — Ataque em que o próprio texto do usuário no chat tenta sobrepor o prompt do sistema. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **Injeção indireta** — Ataque em que instruções vêm de fontes externas (página, arquivo, e-mail, tool result) lidas pelo modelo. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **inputSchema** — Schema JSON dos parâmetros de uma tool MCP, mapeado pelo host para o formato de tool calling do modelo. [mcp](docs/03-agentes/mcp/README.md)
+- **Instruções** — Texto persistente no contexto do agente (sistema, `AGENTS.md` ou regras) que define papel e limites em todo turno. [instrucoes-e-skills](docs/08-harness/instrucoes-e-skills/README.md)
 - **Interação tardia** — Comparação em que cada vetor da pergunta procura o vetor mais parecido da página e as notas somam, em vez de comparar um único vetor por página. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **ITPM** — Limite de tokens de entrada por minuto na API Anthropic. [rate-limits](docs/07-producao/rate-limits/README.md)
 
@@ -141,9 +147,14 @@
 - **JSON mode** — Modo mais antigo que garante apenas JSON válido, sem garantir que ele siga um schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **JSON Schema** — Padrão para descrever a estrutura de dados em JSON e validá-los. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
+## K
+
+- **KV store** — Armazenamento chave-valor no host onde o harness grava e lê memória de curto prazo. [memoria-e-estado](docs/08-harness/memoria-e-estado/README.md)
+
 ## L
 
 - **Laço do agente** — Ciclo em que o modelo produz uma saída, o código executa as tool calls pedidas e devolve os resultados, até o modelo responder sem pedir nenhuma tool. [agentes](docs/03-agentes/agentes/README.md)
+- **Laço embutido** — Implementação do laço do agente dentro de um SDK ou framework, em oposição a um laço escrito à mão na aplicação. [anatomia-do-harness](docs/08-harness/anatomia-do-harness/README.md)
 - **Legenda de figura** — Descrição em linguagem natural de uma figura, escrita por uma pessoa ou por um modelo, que permite indexá-la como texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **LLM-as-judge** — Corretor que usa um modelo de linguagem para julgar respostas contra critérios definidos, em vez de comparar só strings ou estados. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Log de eventos** — Registro ordenado do que cada passo fez, base para replay e auditoria. [workflows](docs/03-agentes/workflows/README.md)
@@ -156,11 +167,13 @@
 - **max_tokens** — Parâmetro da API que define o teto de tokens da resposta. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **max_turns** — Limite de turnos do laço do agente; ao passar dele, o laço termina com um erro de limite em vez de uma resposta final. [agentes](docs/03-agentes/agentes/README.md)
 - **MCP** — Protocolo aberto (JSON-RPC) para hosts de IA consumirem tools, resources e prompts de servidores externos padronizados. [mcp](docs/03-agentes/mcp/README.md)
+- **Memória e estado** — Dados que o harness persiste fora do modelo para continuidade entre turnos ou sessões. [memoria-e-estado](docs/08-harness/memoria-e-estado/README.md)
 - **Métricas de retrieval** — Medidas offline que comparam resultados ranqueados da busca com relevância rotulada por consulta. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Modalidade** — Tipo de dado em que uma informação está: texto, imagem, áudio ou vídeo. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Modelo base** — Modelo de linguagem já pré-treinado em muito texto, antes de ser especializado numa tarefa. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Modelo de embedding** — Rede neural treinada para transformar um texto em um vetor que preserva o significado como distância. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Modelo de visão e linguagem** — Modelo (VLM) que recebe imagem e texto e escreve texto; usado para gerar legendas e para responder perguntas sobre imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **Montagem do contexto** — Etapa em que o host junta instruções de sistema, definições de tools e histórico antes de cada inferência. [anatomia-do-harness](docs/08-harness/anatomia-do-harness/README.md)
 - **MRR** — Média, sobre várias consultas, do inverso da posição do primeiro resultado relevante. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Multi-agente** — Arquitetura com vários papéis ou laços cooperando numa tarefa. [multi-agente](docs/03-agentes/multi-agente/README.md)
 
@@ -188,6 +201,7 @@
 - **Permissões de tools** — Disciplina de vincular cada tool a escopos OAuth e bloquear execução quando o token do usuário não autoriza. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Pesos** — Números aprendidos (os parâmetros) que determinam o comportamento do modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **PII** — Informação que identifica ou permite identificar uma pessoa natural viva. [pii](docs/06-seguranca/pii/README.md)
+- **Política do sandbox** — Regras (allowlist, quotas, rede) aplicadas antes de executar uma tool. [sandbox-e-ambiente](docs/08-harness/sandbox-e-ambiente/README.md)
 - **Polling** — Consultas repetidas ao status do lote até a conclusão do processamento. [batch](docs/05-custo-e-latencia/batch/README.md)
 - **Ponteiro** — Parte da citação que diz onde está a fonte: o id de um chunk, uma posição em caracteres, uma página ou um bloco. [citacoes](docs/02-rag/citacoes/README.md)
 - **Ponto** — Registro de um banco de vetores, formado por um identificador, um vetor e, opcionalmente, um payload. [vector-database](docs/02-rag/vector-database/README.md)
@@ -220,6 +234,7 @@
 - **Regressão** — Mudança que faz parar de funcionar algo que funcionava. [golden-set](docs/04-evals/golden-set/README.md)
 - **Reranker** — Componente que recebe a pergunta e uma lista de documentos e devolve uma pontuação de relevância para cada um. [reranking](docs/02-rag/reranking/README.md)
 - **Reranking** — Etapa que reordena os candidatos de uma busca pontuando cada um com a pergunta e o chunk lidos juntos, para que só os melhores sigam para o prompt. [reranking](docs/02-rag/reranking/README.md)
+- **Resumo de histórico** — Substituição ou síntese de mensagens antigas para caber na janela de contexto. [memoria-e-estado](docs/08-harness/memoria-e-estado/README.md)
 - **Retry** — Nova tentativa automática de um passo após falha, sem reiniciar o fluxo inteiro. [workflows](docs/03-agentes/workflows/README.md)
 - **Retry-After** — Cabeçalho HTTP que indica quantos segundos esperar antes de nova tentativa. [rate-limits](docs/07-producao/rate-limits/README.md)
 - **Roteagem por etapa** — Atribuir modelos diferentes a etapas distintas do mesmo fluxo, conforme a dificuldade medida em evals. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
@@ -228,9 +243,11 @@
 - **RRF** — *Reciprocal Rank Fusion*: fusão que soma 1 / (k + posição) de cada chunk em cada ranking e ignora as notas. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Rubrica** — Lista de critérios de aprovação, preferencialmente binários e observáveis, usada por humanos e por juiz automatizado. [rubricas](docs/04-evals/rubricas/README.md)
 - **Run** — Na LangSmith, uma unidade de trabalho (modelo, tool, retrieval) associada a um trace por trace id. [observabilidade](docs/07-producao/observabilidade/README.md)
+- **Runtime gerenciado** — Pacote de laço, tools, limites, sessões e tracing oferecido por um SDK em vez de implementação manual sobre a API do modelo. [anatomia-do-harness](docs/08-harness/anatomia-do-harness/README.md)
 
 ## S
 
+- **Sandbox e ambiente** — Camada do harness que executa tools com isolamento de processo, rede e disco. [sandbox-e-ambiente](docs/08-harness/sandbox-e-ambiente/README.md)
 - **Saturação** — Comportamento em que a contribuição de uma palavra para a nota tem um teto, por mais vezes que ela se repita. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Schema** — Descrição formal da estrutura esperada de um dado: campos, tipos e valores permitidos. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Scorer** — Avaliador que produz nota numérica a partir de critérios (termo Braintrust). [rubricas](docs/04-evals/rubricas/README.md)
@@ -240,6 +257,7 @@
 - **Servidor MCP** — Processo ou serviço que expõe capabilities (tools, resources, prompts) pelo protocolo. [mcp](docs/03-agentes/mcp/README.md)
 - **SHA-256** — Impressão digital de um arquivo: uma sequência de 64 caracteres calculada a partir do conteúdo, que muda se qualquer caractere do arquivo mudar. [golden-set](docs/04-evals/golden-set/README.md)
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **Skills** — Procedimentos empacotados (por exemplo `SKILL.md`) carregados sob demanda quando relevantes ou invocados pelo nome. [instrucoes-e-skills](docs/08-harness/instrucoes-e-skills/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Span** — Registro de uma etapa dentro do trace, com duração, atributos e tokens quando aplicável; equivale conceitualmente a uma run na LangSmith. [observabilidade](docs/07-producao/observabilidade/README.md)
@@ -281,6 +299,7 @@
 ## V
 
 - **Validators** — Módulos reutilizáveis que medem um risco específico (regex, toxicidade, PII) e passam ou falham a validação. [guardrails](docs/06-seguranca/guardrails/README.md)
+- **Verificação e hooks** — Camada do harness que inspeciona ou interrompe o laço com código determinístico fora do modelo. [verificacao-e-hooks](docs/08-harness/verificacao-e-hooks/README.md)
 - **Vetor** — Lista de números de ponto flutuante; no embedding, de tamanho fixo para cada modelo. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Vizinhos mais próximos** — Os vetores do índice que estão mais perto do vetor da pergunta; o número deles é o parâmetro `k`. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Vocabulário** — Tabela fixa de todos os tokens que um tokenizador conhece, cada um com seu id numérico. [tokens](docs/01-fundamentos/tokens/README.md)

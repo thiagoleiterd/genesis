@@ -3,17 +3,25 @@ colunas: 2
 conceitos:
 - id: anatomia-do-harness
   rotulo: Anatomia do harness
-  estado: pendente
+  estado: escrito
 - id: instrucoes-e-skills
   rotulo: Instruções e skills
-  estado: pendente
+  estado: escrito
 - id: memoria-e-estado
   rotulo: Memória e estado
-  estado: pendente
+  estado: escrito
 - id: sandbox-e-ambiente
   rotulo: Sandbox e ambiente
-  estado: pendente
+  estado: escrito
 - id: verificacao-e-hooks
   rotulo: Verificação e hooks
-  estado: pendente
-arestas: []
+  estado: escrito
+arestas:
+- de: anatomia-do-harness
+  para: instrucoes-e-skills
+- de: anatomia-do-harness
+  para: memoria-e-estado
+- de: anatomia-do-harness
+  para: sandbox-e-ambiente
+- de: anatomia-do-harness
+  para: verificacao-e-hooks

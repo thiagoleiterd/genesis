@@ -1,0 +1,76 @@
+fontes:
+  - id: openai-sessions
+    titulo: Sessions — OpenAI Agents SDK
+    autor: OpenAI
+    url: https://openai.github.io/openai-agents-python/sessions/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Sessions mantêm histórico entre runs sem hand-rolar to_input_list manualmente.'
+  - id: claude-compaction
+    titulo: How the agent loop works — compaction
+    autor: Anthropic
+    url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Compactação automática resume histórico antigo e emite compact_boundary.'
+  - id: anthropic-sandbox-memory
+    titulo: Building effective agents — sandbox testing
+    autor: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Recomenda testes extensivos em ambientes isolados para agentes autônomos.'
+  - id: sqlite-about
+    titulo: About SQLite
+    autor: SQLite Consortium
+    url: https://www.sqlite.org/about.html
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Banco SQL embarcado em arquivo, sem processo servidor separado.'
+afirmacoes:
+  - id: 1
+    fonte: openai-sessions
+    localizador: "seção 'Sessions'"
+    tipo: parafrase
+    trecho: 'automatically maintain conversation history across multiple agent runs'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: openai-sessions
+    localizador: "seção 'Sessions'"
+    tipo: parafrase
+    trecho: 'eliminating the need to manually handle .to_input_list() between turns'
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-compaction
+    localizador: 'Automatic compaction'
+    tipo: parafrase
+    trecho: 'summarizing older history to free space'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-compaction
+    localizador: 'Automatic compaction'
+    tipo: parafrase
+    trecho: 'Persistent rules belong in CLAUDE.md (loaded via settingSources) rather than in the initial prompt'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-compaction
+    localizador: 'tabela PreCompact'
+    tipo: parafrase
+    trecho: 'Before context compaction'
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: anthropic-sandbox-memory
+    localizador: "seção 'Agents'"
+    tipo: parafrase
+    trecho: 'extensive testing in sandboxed environments'
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: sqlite-about
+    localizador: "Executive Summary"
+    tipo: parafrase
+    trecho: 'does not have a separate server process'
+    verificado_em: 2026-12-14

@@ -1,0 +1,19 @@
+titulo: Verificação e hooks
+colunas: 6
+nos:
+  - {id: evento, rotulo: 'Evento do harness', tipo: entrada, linha: 1, coluna: 0}
+  - {id: hook, rotulo: 'Hook dispara', tipo: processamento, linha: 1, coluna: 1}
+  - {id: checagem, rotulo: 'Checagem determinística', tipo: decisao, linha: 1, coluna: 2}
+  - {id: bloqueio, rotulo: 'Bloqueio ou passagem', tipo: decisao, linha: 1, coluna: 3}
+  - {id: modelo, rotulo: 'Resultado ao modelo', tipo: processamento, linha: 1, coluna: 4}
+  - {id: evals, rotulo: 'Registro para evals', tipo: saida, linha: 1, coluna: 5}
+  - {id: risco, rotulo: 'Loop de retry', tipo: risco, linha: 2, coluna: 4}
+arestas:
+  - {de: evento, para: hook, rotulo: 'callback'}
+  - {de: hook, para: checagem, rotulo: 'regras fixas'}
+  - {de: checagem, para: bloqueio, rotulo: 'passou?'}
+  - {de: bloqueio, para: modelo, rotulo: 'entrega'}
+  - {de: modelo, para: evals, rotulo: 'trace + caso'}
+  - {de: bloqueio, para: risco, rotulo: 'erro vago'}
+modulo:
+  alimenta: []

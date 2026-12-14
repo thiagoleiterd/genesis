@@ -1,0 +1,19 @@
+titulo: Instruções e skills
+colunas: 6
+nos:
+  - {id: instrucoes, rotulo: 'Instruções sempre ligadas', tipo: entrada, linha: 1, coluna: 0}
+  - {id: meta, rotulo: 'Metadados de skills', tipo: processamento, linha: 1, coluna: 1}
+  - {id: escolha, rotulo: 'Modelo escolhe skill', tipo: decisao, linha: 1, coluna: 2}
+  - {id: corpo, rotulo: 'Corpo da skill entra', tipo: processamento, linha: 1, coluna: 3}
+  - {id: tarefa, rotulo: 'Tarefa executada', tipo: processamento, linha: 1, coluna: 4}
+  - {id: enxuto, rotulo: 'Contexto enxuto', tipo: saida, linha: 1, coluna: 5}
+  - {id: inflar, rotulo: 'Colar tudo sempre', tipo: risco, linha: 2, coluna: 2}
+arestas:
+  - {de: instrucoes, para: meta, rotulo: 'catálogo curto'}
+  - {de: meta, para: escolha, rotulo: 'pedido do usuário'}
+  - {de: escolha, para: corpo, rotulo: 'skill relevante'}
+  - {de: corpo, para: tarefa, rotulo: 'procedimento'}
+  - {de: tarefa, para: enxuto, rotulo: 'só o necessário'}
+  - {de: escolha, para: inflar, rotulo: 'sem curadoria'}
+modulo:
+  alimenta: []

@@ -1,0 +1,19 @@
+titulo: Sandbox e ambiente
+colunas: 6
+nos:
+  - {id: tool, rotulo: 'Tool pede execução', tipo: entrada, linha: 1, coluna: 0}
+  - {id: politica, rotulo: 'Política do sandbox', tipo: decisao, linha: 1, coluna: 1}
+  - {id: isolado, rotulo: 'Ambiente isolado', tipo: processamento, linha: 1, coluna: 2}
+  - {id: saida, rotulo: 'Saída capturada', tipo: processamento, linha: 1, coluna: 3}
+  - {id: valida, rotulo: 'Host valida', tipo: processamento, linha: 1, coluna: 4}
+  - {id: modelo, rotulo: 'Retorno ao modelo', tipo: saida, linha: 1, coluna: 5}
+  - {id: bloqueio, rotulo: 'Comando bloqueado', tipo: risco, linha: 2, coluna: 1}
+arestas:
+  - {de: tool, para: politica, rotulo: 'allowlist'}
+  - {de: politica, para: isolado, rotulo: 'permitido'}
+  - {de: isolado, para: saida, rotulo: 'stdout'}
+  - {de: saida, para: valida, rotulo: 'truncar'}
+  - {de: valida, para: modelo, rotulo: 'tool result'}
+  - {de: politica, para: bloqueio, rotulo: 'negado'}
+modulo:
+  alimenta: []

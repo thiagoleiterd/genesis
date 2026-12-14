@@ -1,0 +1,70 @@
+fontes:
+  - id: claude-hooks
+    titulo: How the agent loop works — hooks
+    autor: Anthropic
+    url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Hooks PreToolUse validam ou bloqueiam tools sem consumir janela do modelo.'
+  - id: anthropic-evals
+    titulo: Demystifying evals for AI agents
+    autor: Anthropic
+    url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Evals estruturados com casos de teste e corretores para agentes.'
+  - id: promptfoo-ci
+    titulo: CI/CD Integration — Promptfoo
+    autor: Promptfoo
+    url: https://www.promptfoo.dev/docs/integrations/ci-cd/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Rodar evals no CI para pegar regressão antes de deploy.'
+  - id: otel-execute-tool
+    titulo: GenAI execute tool span
+    autor: OpenTelemetry
+    url: https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-agent-spans.md
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Span execute tool para auditar execução no framework.'
+afirmacoes:
+  - id: 1
+    fonte: claude-hooks
+    localizador: 'PreToolUse'
+    tipo: parafrase
+    trecho: 'Validate inputs, block dangerous commands'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-hooks
+    localizador: 'Control execution with hooks'
+    tipo: parafrase
+    trecho: 'rejects a tool call prevents it from executing'
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-hooks
+    localizador: 'hooks overview'
+    tipo: parafrase
+    trecho: 'Hooks run in your application process'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: promptfoo-ci
+    localizador: 'Why CI/CD'
+    tipo: parafrase
+    trecho: 'Catch regressions early - Test prompt changes before they reach production'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: promptfoo-ci
+    localizador: 'Quality Gates'
+    tipo: parafrase
+    trecho: "Fail the build when quality thresholds aren't met"
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: otel-execute-tool
+    localizador: 'Execute tool span'
+    tipo: parafrase
+    trecho: 'Execute tool span'
+    verificado_em: 2026-12-14

@@ -1,0 +1,50 @@
+fontes:
+  - id: anthropic-sandbox
+    titulo: Building effective agents — sandbox
+    autor: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: 'Testes extensivos em sandbox e guardrails para agentes autônomos.'
+  - id: openai-sandbox-agents
+    titulo: OpenAI Agents SDK — Sandbox agents
+    autor: OpenAI
+    url: https://openai.github.io/openai-agents-python/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Sandbox agents rodam em workspaces isolados com sessões retomáveis.'
+  - id: docker-security
+    titulo: Docker Engine security
+    autor: Docker
+    url: https://docs.docker.com/engine/security/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Isolamento de containers como camada de defesa na execução.'
+afirmacoes:
+  - id: 1
+    fonte: anthropic-sandbox
+    localizador: "seção 'Agents'"
+    tipo: parafrase
+    trecho: 'extensive testing in sandboxed environments, along with the appropriate guardrails'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: openai-sandbox-agents
+    localizador: 'Features'
+    tipo: parafrase
+    trecho: 'Run specialists inside real isolated workspaces'
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: openai-sandbox-agents
+    localizador: 'Features'
+    tipo: parafrase
+    trecho: 'resumable sandbox sessions'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: docker-security
+    localizador: 'introdução'
+    tipo: parafrase
+    trecho: 'Docker containers are, by default, quite secure'
+    verificado_em: 2026-12-14

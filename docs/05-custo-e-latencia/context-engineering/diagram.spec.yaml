@@ -1,0 +1,22 @@
+titulo: "Context engineering"
+colunas: 4
+nos:
+  - {id: universo, rotulo: "Universo de dados", tipo: entrada}
+  - {id: curadoria, rotulo: Curadoria, tipo: processamento}
+  - {id: janela, rotulo: "Janela limitada", tipo: decisao}
+  - {id: resumo, rotulo: Resumo, tipo: processamento}
+  - {id: requisicao, rotulo: Requisição, tipo: processamento}
+  - {id: modelo, rotulo: Modelo, tipo: saida}
+  - {id: degradacao, rotulo: Degradação, tipo: risco, linha: 2, coluna: 2}
+  - {id: tools_bloat, rotulo: "Tools demais", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: universo, para: curadoria, rotulo: filtra}
+  - {de: curadoria, para: janela, rotulo: "cabe?"}
+  - {de: janela, para: resumo, rotulo: "se excede"}
+  - {de: resumo, para: requisicao, rotulo: monta}
+  - {de: janela, para: requisicao, rotulo: "se couber"}
+  - {de: requisicao, para: modelo, rotulo: infere}
+  - {de: janela, para: degradacao, rotulo: "se grande"}
+  - {de: curadoria, para: tools_bloat, rotulo: "se poluído"}
+modulo:
+  alimenta: []

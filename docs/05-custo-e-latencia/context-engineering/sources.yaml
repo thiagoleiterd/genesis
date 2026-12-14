@@ -1,0 +1,60 @@
+fontes:
+  - id: anthropic-context-engineering
+    titulo: Effective context engineering for AI agents
+    autor: Anthropic
+    url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+    nivel: 1
+    tipo: post
+    acessado_em: 2026-12-14
+    sustenta: "Curadoria do conjunto de tokens na inferência de agentes."
+  - id: claude-prompt-engineering
+    titulo: Prompt engineering overview
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Base de instruções claras antes de expandir contexto."
+afirmacoes:
+  - id: 1
+    fonte: anthropic-context-engineering
+    localizador: "definição de context engineering"
+    tipo: citacao
+    trecho: curating and maintaining the optimal set of tokens
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: anthropic-context-engineering
+    localizador: "context rot"
+    tipo: citacao
+    trecho: "context rot: as the number of tokens in the context window increases"
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: anthropic-context-engineering
+    localizador: "attention budget"
+    tipo: citacao
+    trecho: finite resource with diminishing marginal returns
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: anthropic-context-engineering
+    localizador: "smallest possible set"
+    tipo: citacao
+    trecho: smallest possible set of high-signal tokens
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: anthropic-context-engineering
+    localizador: "just in time"
+    tipo: citacao
+    trecho: dynamically load data into context at runtime using tools
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: anthropic-context-engineering
+    localizador: "curation each turn"
+    tipo: citacao
+    trecho: curation phase happens each time we decide what to pass to the model
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: claude-prompt-engineering
+    localizador: "system prompt clarity"
+    tipo: citacao
+    trecho: Be clear and direct
+    verificado_em: 2026-12-14

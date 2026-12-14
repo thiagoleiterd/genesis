@@ -1,0 +1,20 @@
+titulo: Rubricas
+colunas: 4
+nos:
+  - {id: bin, rotulo: "Criterio binario", tipo: entrada, linha: 1, coluna: 0}
+  - {id: json, rotulo: "Rubrica JSON", tipo: processamento, linha: 1, coluna: 1}
+  - {id: par, rotulo: "Pergunta e resposta", tipo: entrada, linha: 2, coluna: 0}
+  - {id: pont, rotulo: "Pontuacao", tipo: processamento, linha: 2, coluna: 1}
+  - {id: jul, rotulo: "Juiz ou humano", tipo: decisao, linha: 2, coluna: 2}
+  - {id: disc, rotulo: "Discordancia", tipo: risco, linha: 2, coluna: 3}
+  - {id: ok, rotulo: "Passou", tipo: saida, linha: 3, coluna: 1}
+arestas:
+  - {de: bin, para: json, rotulo: "lista"}
+  - {de: json, para: jul, rotulo: "instrui"}
+  - {de: par, para: pont, rotulo: "avalia"}
+  - {de: pont, para: jul, rotulo: "marca"}
+  - {de: jul, para: ok, rotulo: "concorda"}
+  - {de: jul, para: disc, rotulo: "diverge"}
+  - {de: disc, para: json, rotulo: "ajusta"}
+modulo:
+  alimenta: []

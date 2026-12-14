@@ -1,0 +1,62 @@
+fontes:
+- id: claude-develop-tests
+  titulo: Define success criteria and build evaluations
+  autor: Anthropic
+  url: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Rubricas detalhadas para LLM-based grading.
+- id: hamel-llm-judge
+  titulo: Creating a LLM-as-a-Judge
+  autor: Hamel Husain
+  url: https://hamel.dev/blog/posts/llm-judge/
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Critiques detalhadas viram criterios para o juiz.
+- id: braintrust-evals-guide
+  titulo: Evaluate systematically
+  autor: Braintrust
+  url: https://www.braintrust.dev/docs/guides/evals
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Evaluators como scorers e classifiers.
+afirmacoes:
+- id: 1
+  fonte: claude-develop-tests
+  localizador: Tips for LLM-based grading
+  tipo: parafrase
+  trecho: Have detailed, clear rubrics
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: hamel-llm-judge
+  localizador: writing rubric
+  tipo: parafrase
+  trecho: detailed enough that a new employee could understand it
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: braintrust-evals-guide
+  localizador: Anatomy
+  tipo: parafrase
+  trecho: Scorers measure quality with numeric scores
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: hamel-llm-judge
+  localizador: arbitrary scales
+  tipo: parafrase
+  trecho: uncalibrated scales (like 1-5)
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: claude-develop-tests
+  localizador: Tips
+  tipo: parafrase
+  trecho: output only
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: braintrust-evals-guide
+  localizador: Anatomy
+  tipo: parafrase
+  trecho: classifiers assign labels so you can group and analyze results
+  verificado_em: '2026-12-14'

@@ -1,0 +1,23 @@
+titulo: Vector database
+colunas: 5
+nos:
+  - {id: chunk, rotulo: "Chunk com metadados", tipo: entrada, linha: 1, coluna: 0}
+  - {id: ponto, rotulo: "Ponto no banco", tipo: processamento, linha: 1, coluna: 1}
+  - {id: filtro, rotulo: "Filtro por plano", tipo: decisao, linha: 1, coluna: 2}
+  - {id: vizinhos, rotulo: "k vizinhos", tipo: processamento, linha: 1, coluna: 3}
+  - {id: saida, rotulo: "Chunks do plano certo", tipo: saida, linha: 1, coluna: 4}
+  - {id: upsert, rotulo: "Upsert com vetor novo", tipo: processamento, linha: 0, coluna: 1}
+  - {id: textosovelho, rotulo: "Só o texto: vetor velho", tipo: risco, linha: 0, coluna: 2}
+  - {id: semmeta, rotulo: "Sem payload, sem filtro", tipo: risco, linha: 2, coluna: 1}
+  - {id: posvazio, rotulo: "Pós-filtro devolve menos de k", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: chunk, para: ponto, rotulo: "vira ponto"}
+  - {de: ponto, para: filtro, rotulo: "busca"}
+  - {de: filtro, para: vizinhos, rotulo: "pré-filtragem"}
+  - {de: vizinhos, para: saida, rotulo: "ids e texto"}
+  - {de: upsert, para: ponto, rotulo: "substitui o id"}
+  - {de: upsert, para: textosovelho, rotulo: "sem vetor"}
+  - {de: ponto, para: semmeta, rotulo: "falta o campo"}
+  - {de: vizinhos, para: posvazio, rotulo: "filtro depois"}
+modulo:
+  alimenta: [reranking, busca-hibrida-bm25]

@@ -17,6 +17,7 @@
 
 ## B
 
+- **Banco de vetores** — Sistema que guarda vetores junto de metadados, grava de forma durável e responde a buscas por similaridade combináveis com condições sobre os metadados. [vector-database](docs/02-rag/vector-database/README.md)
 - **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Busca aproximada** — Busca (ANN, *approximate nearest neighbors*) que não olha todos os vetores e por isso pode deixar de devolver algum dos vizinhos verdadeiros. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Busca exata** — Busca que compara a pergunta com todos os vetores do índice e sempre devolve os vizinhos verdadeiros, ao custo de olhar cada vetor. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
@@ -32,6 +33,7 @@
 - **Chunking** — Processo de dividir um texto grande em segmentos menores antes de gerar os embeddings. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking de tamanho fixo** — Divisão do texto a cada N tokens, sem olhar o conteúdo. [chunking](docs/02-rag/chunking/README.md)
 - **Chunking por estrutura** — Divisão do texto onde o próprio documento já divide (seções, parágrafos, títulos). [chunking](docs/02-rag/chunking/README.md)
+- **Coleção** — Conjunto de pontos de um banco de vetores, dentro do qual a busca por similaridade acontece. [vector-database](docs/02-rag/vector-database/README.md)
 - **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
@@ -71,6 +73,7 @@
 
 ## I
 
+- **Índice de payload** — Índice construído sobre um campo do payload usado em filtros, que acelera a filtragem. [vector-database](docs/02-rag/vector-database/README.md)
 - **Índice de vetores** — Armazém dos vetores dos chunks, cada um guardado com um identificador que leva de volta ao texto. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 
 ## J
@@ -100,8 +103,12 @@
 ## P
 
 - **Papel** — Frase do prompt que diz quem o modelo deve ser na tarefa, para orientar seu comportamento e tom. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Payload** — Carga de dados que acompanha o vetor de um ponto: os metadados do chunk, como plano, seção e texto. [vector-database](docs/02-rag/vector-database/README.md)
 - **PEFT** — Família de técnicas de fine-tuning que treina só uma pequena parte de parâmetros, em vez do modelo todo (*parameter-efficient fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Pesos** — Números aprendidos (os parâmetros) que determinam o comportamento do modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Ponto** — Registro de um banco de vetores, formado por um identificador, um vetor e, opcionalmente, um payload. [vector-database](docs/02-rag/vector-database/README.md)
+- **Pós-filtragem** — Buscar os vizinhos mais próximos e só depois descartar os que não passam na condição, o que pode devolver menos de `k` resultados. [vector-database](docs/02-rag/vector-database/README.md)
+- **Pré-filtragem** — Aplicar a condição sobre o payload antes da busca, de modo que a busca só considere os pontos que passam. [vector-database](docs/02-rag/vector-database/README.md)
 - **Prefill** — Técnica de começar a resposta do modelo por você, dando um trecho inicial para ele continuar. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prefixo de contexto** — Texto que identifica de onde o chunk vem (documento, seção), colocado na frente do chunk só no momento de gerar o embedding. [chunking](docs/02-rag/chunking/README.md)
 - **Produto escalar** — Conta que multiplica dois vetores número a número e soma os resultados. [embeddings](docs/01-fundamentos/embeddings/README.md)
@@ -140,6 +147,10 @@
 - **Top-p** — Limiar de probabilidade acumulada: só os tokens mais prováveis cuja soma alcança o limiar entram no sorteio. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **Truncamento** — Corte do texto que passa do limite de entrada do modelo, que passa a considerar só o início. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Turno** — Uma passada completa pelo laço do agente: a saída do modelo e, se houver, a execução das tool calls que ela pediu. [agentes](docs/03-agentes/agentes/README.md)
+
+## U
+
+- **Upsert** — Operação que grava um ponto e, se já existir um com o mesmo id, o substitui. [vector-database](docs/02-rag/vector-database/README.md)
 
 ## V
 

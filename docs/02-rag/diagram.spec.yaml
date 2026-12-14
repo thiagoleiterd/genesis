@@ -6,7 +6,7 @@ conceitos:
   estado: escrito
 - id: vector-database
   rotulo: Vector database
-  estado: pendente
+  estado: escrito
 - id: reranking
   rotulo: Reranking
   estado: pendente
@@ -29,6 +29,10 @@ arestas:
   para: rag-multimodal
 - de: chunking
   para: citacoes
+- de: vector-database
+  para: reranking
+- de: vector-database
+  para: busca-hibrida-bm25
 - de: busca-vetorial
   para: vector-database
 - de: busca-vetorial

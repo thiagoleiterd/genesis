@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **13/44** cards verificados.
+Progresso: **14/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Progresso: **13/44** cards verificados.
 | 01-fundamentos | [Structured output](docs/01-fundamentos/structured-output/README.md) | R2 | prompting | verificado | 2/2 ok | — |
 | 01-fundamentos | [Embeddings](docs/01-fundamentos/embeddings/README.md) | R1 | tokens | verificado | 3/3 ok | — |
 | 02-rag | [Chunking](docs/02-rag/chunking/README.md) | R1 | embeddings | verificado | 2/2 ok | — |
-| 02-rag | Vector database | R2 | busca-vetorial, chunking | a fazer | 2/2 ok | — |
+| 02-rag | [Vector database](docs/02-rag/vector-database/README.md) | R2 | busca-vetorial, chunking | verificado | 2/2 ok | — |
 | 02-rag | Reranking | R2 | busca-vetorial | a fazer | 2/2 ok | — |
 | 02-rag | RAG multimodal | R3 | embeddings, chunking | a fazer | 3/3 ok | sim |
 | 02-rag | [Busca vetorial](docs/02-rag/busca-vetorial/README.md) | R1 | embeddings | verificado | 2/2 ok | — |

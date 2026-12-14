@@ -1,0 +1,158 @@
+fontes:
+- id: qdrant-points
+  titulo: Points
+  autor: Qdrant
+  url: https://qdrant.tech/documentation/manage-data/points/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Ponto (vetor e payload), coleção, gravação no registro de escrita antes de confirmar, substituição de um ponto com o mesmo id e remoção de pontos por filtro. Documentação do fornecedor.
+- id: qdrant-filtering
+  titulo: Filtering
+  autor: Qdrant
+  url: https://qdrant.tech/documentation/concepts/filtering/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Por que filtrar por condições sobre o payload quando o embedding não carrega tudo. Documentação do fornecedor.
+- id: qdrant-indexing
+  titulo: Indexing
+  autor: Qdrant
+  url: https://qdrant.tech/documentation/concepts/indexing/
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Índice de vetores e índices de payload como duas estruturas diferentes, e a recomendação de criar os índices de payload antes de ingerir os dados. Documentação do fornecedor.
+- id: qdrant-client-readme
+  titulo: qdrant-client (README)
+  autor: Qdrant
+  url: https://github.com/qdrant/qdrant-client
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: O modo local do cliente Python, que roda a mesma API sem servidor e se destina a desenvolvimento, protótipo e teste.
+- id: pgvector-readme
+  titulo: pgvector
+  autor: pgvector
+  url: https://github.com/pgvector/pgvector
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Vetores guardados junto dos demais dados no Postgres, com as propriedades do Postgres, e as orientações sobre filtros e sobre resultados a menos com índice HNSW. README do projeto.
+- id: acorn-paper
+  titulo: 'ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data'
+  autor: Patel, L.; Kraft, P.; Guestrin, C.; Zaharia, M.
+  url: https://arxiv.org/html/2403.04871
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: Definição de pré-filtragem e pós-filtragem na busca por similaridade com condições estruturadas e os problemas de cada uma. Paper de 2024 (ACM Management of Data), fonte neutra em relação a fornecedores.
+afirmacoes:
+- id: 1
+  fonte: qdrant-points
+  localizador: seção Points (abertura)
+  tipo: parafrase
+  trecho: A point is a record consisting of a vector and an optional payload
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: qdrant-points
+  localizador: seção Points (abertura)
+  tipo: parafrase
+  trecho: You can search among the points grouped in one collection based on vector similarity.
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: pgvector-readme
+  localizador: abertura do README
+  tipo: parafrase
+  trecho: Store your vectors with the rest of your data.
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: qdrant-filtering
+  localizador: seção Filtering (abertura)
+  tipo: parafrase
+  trecho: Setting additional conditions is important when it is impossible to express all the features of the object in the embedding.
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: acorn-paper
+  localizador: seção 1 Introduction (métodos existentes)
+  tipo: parafrase
+  trecho: Pre-filtering first finds all records in the dataset that pass the query predicate, then performs brute force similarity-search over the filtered vector set.
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: acorn-paper
+  localizador: seção 1 Introduction (métodos existentes)
+  tipo: parafrase
+  trecho: post-filtering first searches an ANN index, then removes results that fail the query predicate.
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: acorn-paper
+  localizador: seção 1 Introduction (métodos existentes)
+  tipo: parafrase
+  trecho: post-filtering methods must typically expand the search scope
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: acorn-paper
+  localizador: seção 1 Introduction (métodos existentes)
+  tipo: parafrase
+  trecho: This approach scales poorly, becoming inefficient for medium to high selectivity predicates on large datasets.
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: qdrant-indexing
+  localizador: seção Indexing (abertura)
+  tipo: parafrase
+  trecho: a vector index speeds up vector search, and payload indexes speed up filtering.
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: pgvector-readme
+  localizador: seção Filtering
+  tipo: parafrase
+  trecho: Exact indexes work well for conditions that match a low percentage of rows.
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: pgvector-readme
+  localizador: seção Troubleshooting (Why are there less results for a query after adding an HNSW index?)
+  tipo: parafrase
+  trecho: Results are limited by the max number of tuples to visit
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: qdrant-points
+  localizador: seção Points (abertura)
+  tipo: parafrase
+  trecho: the service will not lose the data, even if the machine loses power supply.
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: pgvector-readme
+  localizador: abertura do README
+  tipo: parafrase
+  trecho: Plus ACID compliance, point-in-time recovery, JOINs, and all of the other great features of Postgres
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: qdrant-points
+  localizador: seção Upload Points > Named Vectors
+  tipo: parafrase
+  trecho: When uploading a point with an existing ID, the existing point is deleted first, then it is inserted
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: qdrant-points
+  localizador: seção Delete Points
+  tipo: parafrase
+  trecho: An alternative way to specify which points to remove is to use a filter.
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: qdrant-indexing
+  localizador: seção Create a Payload Index
+  tipo: parafrase
+  trecho: Payload indexes should be created before ingesting data.
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: qdrant-indexing
+  localizador: seção Create a Payload Index
+  tipo: parafrase
+  trecho: you need to rebuild the HNSW index to take advantage of the new payload indexes.
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: qdrant-client-readme
+  localizador: seção Local mode
+  tipo: parafrase
+  trecho: Local mode is useful for development, prototyping and testing.
+  verificado_em: '2026-12-14'

@@ -1528,14 +1528,14 @@
       "type": "rectangle",
       "x": 2210.0,
       "y": 0.0,
-      "width": 520.0,
-      "height": 200.0,
+      "width": 1700,
+      "height": 567.0,
       "angle": 0,
       "strokeColor": "#868e96",
-      "backgroundColor": "#f1f3f5",
+      "backgroundColor": "#f8f9fa",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
+      "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
       "groupIds": [],
@@ -1553,7 +1553,15 @@
           "type": "arrow"
         },
         {
-          "id": "relacao-3-busca-vetorial-vector-database",
+          "id": "relacao-3-vector-database-reranking",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-4-vector-database-busca-hibrida-bm25",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-5-busca-vetorial-vector-database",
           "type": "arrow"
         }
       ],
@@ -1566,7 +1574,7 @@
       "type": "text",
       "x": 2250.0,
       "y": 20.0,
-      "width": 440.0,
+      "width": 1620,
       "height": 32.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1598,14 +1606,52 @@
       "lineHeight": 1.25
     },
     {
-      "id": "quadro-vector-database-pendente",
-      "type": "text",
+      "id": "vector-database--no-chunk",
+      "type": "rectangle",
       "x": 2250.0,
-      "y": 100.0,
-      "width": 440.0,
-      "height": 25.0,
+      "y": 275.0,
+      "width": 220,
+      "height": 81.0,
       "angle": 0,
-      "strokeColor": "#868e96",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#a5d8ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 559691768,
+      "version": 1,
+      "versionNonce": 715321151,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-chunk-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-0-chunk-ponto",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-chunk-texto",
+      "type": "text",
+      "x": 2260.0,
+      "y": 290.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1615,17 +1661,1349 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 507023740,
+      "seed": 1967617801,
       "version": 1,
-      "versionNonce": 1257769929,
+      "versionNonce": 1373219400,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "a fazer",
-      "originalText": "a fazer",
+      "text": "Chunk com\nmetadados",
+      "originalText": "Chunk com\nmetadados",
       "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-chunk",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-ponto",
+      "type": "rectangle",
+      "x": 2600.0,
+      "y": 275.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1022922816,
+      "version": 1,
+      "versionNonce": 1309466720,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-ponto-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-0-chunk-ponto",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-1-ponto-filtro",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-4-upsert-ponto",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-6-ponto-semmeta",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-ponto-texto",
+      "type": "text",
+      "x": 2610.0,
+      "y": 303.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 388897766,
+      "version": 1,
+      "versionNonce": 1278970481,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Ponto no banco",
+      "originalText": "Ponto no banco",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-ponto",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-filtro",
+      "type": "rectangle",
+      "x": 2950.0,
+      "y": 275.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffec99",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1992661749,
+      "version": 1,
+      "versionNonce": 929798590,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-filtro-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-1-ponto-filtro",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-2-filtro-vizinhos",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-filtro-texto",
+      "type": "text",
+      "x": 2960.0,
+      "y": 303.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 165720683,
+      "version": 1,
+      "versionNonce": 1830611445,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Filtro por plano",
+      "originalText": "Filtro por plano",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-filtro",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-vizinhos",
+      "type": "rectangle",
+      "x": 3300.0,
+      "y": 275.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1030037834,
+      "version": 1,
+      "versionNonce": 142936685,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-vizinhos-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-2-filtro-vizinhos",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-3-vizinhos-saida",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-7-vizinhos-posvazio",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-vizinhos-texto",
+      "type": "text",
+      "x": 3310.0,
+      "y": 303.0,
+      "width": 200,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 886002154,
+      "version": 1,
+      "versionNonce": 1988578834,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "k vizinhos",
+      "originalText": "k vizinhos",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-vizinhos",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-saida",
+      "type": "rectangle",
+      "x": 3650.0,
+      "y": 275.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d0bfff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 867349616,
+      "version": 1,
+      "versionNonce": 759774472,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-saida-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-3-vizinhos-saida",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-saida-texto",
+      "type": "text",
+      "x": 3660.0,
+      "y": 290.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1491102443,
+      "version": 1,
+      "versionNonce": 1586985560,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Chunks do plano\ncerto",
+      "originalText": "Chunks do plano\ncerto",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-saida",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-upsert",
+      "type": "rectangle",
+      "x": 2600.0,
+      "y": 104.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 25974865,
+      "version": 1,
+      "versionNonce": 141177990,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-upsert-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-4-upsert-ponto",
+          "type": "arrow"
+        },
+        {
+          "id": "vector-database--seta-5-upsert-textosovelho",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-upsert-texto",
+      "type": "text",
+      "x": 2610.0,
+      "y": 119.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 790246218,
+      "version": 1,
+      "versionNonce": 2067589466,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Upsert com vetor\nnovo",
+      "originalText": "Upsert com vetor\nnovo",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-upsert",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-textosovelho",
+      "type": "rectangle",
+      "x": 2950.0,
+      "y": 104.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1330908907,
+      "version": 1,
+      "versionNonce": 340314285,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-textosovelho-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-5-upsert-textosovelho",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-textosovelho-texto",
+      "type": "text",
+      "x": 2960.0,
+      "y": 119.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 989595790,
+      "version": 1,
+      "versionNonce": 1705084882,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Só o texto: vetor\nvelho",
+      "originalText": "Só o texto: vetor\nvelho",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-textosovelho",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-semmeta",
+      "type": "rectangle",
+      "x": 2600.0,
+      "y": 446.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1193034130,
+      "version": 1,
+      "versionNonce": 215408219,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-semmeta-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-6-ponto-semmeta",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-semmeta-texto",
+      "type": "text",
+      "x": 2610.0,
+      "y": 461.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2113184245,
+      "version": 1,
+      "versionNonce": 106986411,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Sem payload, sem\nfiltro",
+      "originalText": "Sem payload, sem\nfiltro",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-semmeta",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--no-posvazio",
+      "type": "rectangle",
+      "x": 3300.0,
+      "y": 446.0,
+      "width": 220,
+      "height": 81.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1493160173,
+      "version": 1,
+      "versionNonce": 595167059,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "vector-database--no-posvazio-texto",
+          "type": "text"
+        },
+        {
+          "id": "vector-database--seta-7-vizinhos-posvazio",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vector-database--no-posvazio-texto",
+      "type": "text",
+      "x": 3310.0,
+      "y": 461.5,
+      "width": 200,
+      "height": 50.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1499660634,
+      "version": 1,
+      "versionNonce": 2032753906,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Pós-filtro devolve\nmenos de k",
+      "originalText": "Pós-filtro devolve\nmenos de k",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vector-database--no-posvazio",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-0-chunk-ponto",
+      "type": "arrow",
+      "x": 2470.0,
+      "y": 315.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1114926168,
+      "version": 1,
+      "versionNonce": 2015115394,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-chunk",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-ponto",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-1-ponto-filtro",
+      "type": "arrow",
+      "x": 2820.0,
+      "y": 315.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1209006508,
+      "version": 1,
+      "versionNonce": 145355147,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-ponto",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-filtro",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-2-filtro-vizinhos",
+      "type": "arrow",
+      "x": 3170.0,
+      "y": 315.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 2065462820,
+      "version": 1,
+      "versionNonce": 116706922,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-filtro",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-3-vizinhos-saida",
+      "type": "arrow",
+      "x": 3520.0,
+      "y": 315.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 519439936,
+      "version": 1,
+      "versionNonce": 1465971743,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-saida",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-4-upsert-ponto",
+      "type": "arrow",
+      "x": 2710.0,
+      "y": 185.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 203957690,
+      "version": 1,
+      "versionNonce": 458530436,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-upsert",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-ponto",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-5-upsert-textosovelho",
+      "type": "arrow",
+      "x": 2820.0,
+      "y": 144.5,
+      "width": 130,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 593096156,
+      "version": 1,
+      "versionNonce": 1028437846,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          130,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-upsert",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-textosovelho",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-6-ponto-semmeta",
+      "type": "arrow",
+      "x": 2710.0,
+      "y": 356.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1309961659,
+      "version": 1,
+      "versionNonce": 2051581019,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-ponto",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-semmeta",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-7-vizinhos-posvazio",
+      "type": "arrow",
+      "x": 3410.0,
+      "y": 356.0,
+      "width": 0.0,
+      "height": 90.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 851341569,
+      "version": 1,
+      "versionNonce": 1885586060,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "vector-database--no-vizinhos",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "vector-database--no-posvazio",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "vector-database--seta-0-chunk-ponto-rotulo",
+      "type": "text",
+      "x": 2488.5,
+      "y": 289.5,
+      "width": 93.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 519024686,
+      "version": 1,
+      "versionNonce": 236758166,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "vira ponto",
+      "originalText": "vira ponto",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-1-ponto-filtro-rotulo",
+      "type": "text",
+      "x": 2859.75,
+      "y": 289.5,
+      "width": 50.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1335078549,
+      "version": 1,
+      "versionNonce": 1931624442,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "busca",
+      "originalText": "busca",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-2-filtro-vizinhos-rotulo",
+      "type": "text",
+      "x": 3175.75,
+      "y": 289.5,
+      "width": 118.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 856399915,
+      "version": 1,
+      "versionNonce": 1859972435,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "pré-filtragem",
+      "originalText": "pré-filtragem",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-3-vizinhos-saida-rotulo",
+      "type": "text",
+      "x": 3534.25,
+      "y": 289.5,
+      "width": 101.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1142270824,
+      "version": 1,
+      "versionNonce": 576380675,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ids e texto",
+      "originalText": "ids e texto",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-4-upsert-ponto-rotulo",
+      "type": "text",
+      "x": 2718.0,
+      "y": 220.0,
+      "width": 127.0,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1240917835,
+      "version": 1,
+      "versionNonce": 1670981690,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "substitui o id",
+      "originalText": "substitui o id",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-5-upsert-textosovelho-rotulo",
+      "type": "text",
+      "x": 2842.75,
+      "y": 118.5,
+      "width": 84.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 227656289,
+      "version": 1,
+      "versionNonce": 1207366706,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "sem vetor",
+      "originalText": "sem vetor",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-6-ponto-semmeta-rotulo",
+      "type": "text",
+      "x": 2718.0,
+      "y": 391.0,
+      "width": 118.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 874452980,
+      "version": 1,
+      "versionNonce": 1031378360,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "falta o campo",
+      "originalText": "falta o campo",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "vector-database--seta-7-vizinhos-posvazio-rotulo",
+      "type": "text",
+      "x": 3418.0,
+      "y": 391.0,
+      "width": 118.5,
+      "height": 20.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1601199593,
+      "version": 1,
+      "versionNonce": 1411168837,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "filtro depois",
+      "originalText": "filtro depois",
+      "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
       "verticalAlign": "top",
@@ -1659,7 +3037,11 @@
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "relacao-4-busca-vetorial-reranking",
+          "id": "relacao-3-vector-database-reranking",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-6-busca-vetorial-reranking",
           "type": "arrow"
         }
       ],
@@ -1871,15 +3253,15 @@
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "relacao-3-busca-vetorial-vector-database",
+          "id": "relacao-5-busca-vetorial-vector-database",
           "type": "arrow"
         },
         {
-          "id": "relacao-4-busca-vetorial-reranking",
+          "id": "relacao-6-busca-vetorial-reranking",
           "type": "arrow"
         },
         {
-          "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+          "id": "relacao-7-busca-vetorial-busca-hibrida-bm25",
           "type": "arrow"
         }
       ],
@@ -3522,7 +4904,11 @@
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+          "id": "relacao-4-vector-database-busca-hibrida-bm25",
+          "type": "arrow"
+        },
+        {
+          "id": "relacao-7-busca-vetorial-busca-hibrida-bm25",
           "type": "arrow"
         }
       ],
@@ -3712,7 +5098,7 @@
       "id": "relacao-0-chunking-vector-database",
       "type": "arrow",
       "x": 1708.0,
-      "y": 100.0,
+      "y": 283.5,
       "width": 502.0,
       "height": 0.0,
       "angle": 0,
@@ -3888,12 +5274,12 @@
       }
     },
     {
-      "id": "relacao-3-busca-vetorial-vector-database",
+      "id": "relacao-3-vector-database-reranking",
       "type": "arrow",
-      "x": 1025.0,
-      "y": 1047.0,
-      "width": 1185.0,
-      "height": 947.0,
+      "x": 3060.0,
+      "y": 567.0,
+      "width": 2540.0,
+      "height": 240.0,
       "angle": 0,
       "strokeColor": "#495057",
       "backgroundColor": "transparent",
@@ -3905,9 +5291,135 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1273368418,
+      "seed": 1243154276,
       "version": 1,
-      "versionNonce": 151969675,
+      "versionNonce": 1368355264,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          58.0
+        ],
+        [
+          -918.0,
+          58.0
+        ],
+        [
+          -918.0,
+          240.0
+        ],
+        [
+          -2540.0,
+          240.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "quadro-vector-database",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "quadro-reranking",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "relacao-4-vector-database-busca-hibrida-bm25",
+      "type": "arrow",
+      "x": 3084.0,
+      "y": 567.0,
+      "width": 966.0,
+      "height": 580.0,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 763592482,
+      "version": 1,
+      "versionNonce": 695371735,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          94.0
+        ],
+        [
+          -966.0,
+          94.0
+        ],
+        [
+          -966.0,
+          580.0
+        ],
+        [
+          -874.0,
+          580.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "quadro-vector-database",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "quadro-busca-hibrida-bm25",
+        "focus": 0,
+        "gap": 1
+      }
+    },
+    {
+      "id": "relacao-5-busca-vetorial-vector-database",
+      "type": "arrow",
+      "x": 1025.0,
+      "y": 1047.0,
+      "width": 1185.0,
+      "height": 763.5,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 44636253,
+      "version": 1,
+      "versionNonce": 1375942975,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -3923,16 +5435,16 @@
           -70.0
         ],
         [
-          1117.0,
+          1129.0,
           -70.0
         ],
         [
-          1117.0,
-          -947.0
+          1129.0,
+          -763.5
         ],
         [
           1185.0,
-          -947.0
+          -763.5
         ]
       ],
       "lastCommittedPoint": null,
@@ -3951,7 +5463,7 @@
       }
     },
     {
-      "id": "relacao-4-busca-vetorial-reranking",
+      "id": "relacao-6-busca-vetorial-reranking",
       "type": "arrow",
       "x": 260.0,
       "y": 1047.0,
@@ -3970,9 +5482,9 @@
       "roundness": {
         "type": 2
       },
-      "seed": 895299817,
+      "seed": 538409862,
       "version": 1,
-      "versionNonce": 1730137485,
+      "versionNonce": 1685338039,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -4004,7 +5516,7 @@
       }
     },
     {
-      "id": "relacao-5-busca-vetorial-busca-hibrida-bm25",
+      "id": "relacao-7-busca-vetorial-busca-hibrida-bm25",
       "type": "arrow",
       "x": 2050.0,
       "y": 1147.0,
@@ -4023,9 +5535,9 @@
       "roundness": {
         "type": 2
       },
-      "seed": 1916734553,
+      "seed": 913450376,
       "version": 1,
-      "versionNonce": 750115024,
+      "versionNonce": 1982132399,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,

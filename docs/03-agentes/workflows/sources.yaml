@@ -1,0 +1,80 @@
+fontes:
+  - id: anthropic-effective-agents
+    titulo: Building effective agents
+    autor: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Diferença workflow vs agente e padrões routing, chaining, parallelization.
+  - id: temporal-workflows
+    titulo: Temporal Workflow
+    autor: Temporal Technologies
+    url: https://docs.temporal.io/workflows
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Workflow como sequência durável com histórico de eventos e replay.
+  - id: cloudflare-workflows
+    titulo: Cloudflare Workflows
+    autor: Cloudflare
+    url: https://developers.cloudflare.com/workflows/
+    nivel: 1
+    tipo: doc
+    acessado_em: '2026-12-14'
+    sustenta: Passos duráveis, retries automáticos e pausa para aprovação.
+afirmacoes:
+  - id: 1
+    fonte: anthropic-effective-agents
+    localizador: What are agents? — workflows
+    tipo: parafrase
+    trecho: Workflows are systems where LLMs and tools are orchestrated through predefined code paths
+    verificado_em: '2026-12-14'
+  - id: 2
+    fonte: anthropic-effective-agents
+    localizador: When to use agents
+    tipo: parafrase
+    trecho: workflows offer predictability and consistency for well-defined tasks
+    verificado_em: '2026-12-14'
+  - id: 3
+    fonte: anthropic-effective-agents
+    localizador: Workflow Routing
+    tipo: parafrase
+    trecho: Routing classifies an input and directs it to a specialized followup task
+    verificado_em: '2026-12-14'
+  - id: 4
+    fonte: anthropic-effective-agents
+    localizador: find the simplest solution
+    tipo: parafrase
+    trecho: finding the simplest solution possible, and only increasing complexity when needed
+    verificado_em: '2026-12-14'
+  - id: 5
+    fonte: temporal-workflows
+    localizador: Intro — resilient
+    tipo: parafrase
+    trecho: Temporal Workflows are resilient. They can run—and keep running—for years
+    verificado_em: '2026-12-14'
+  - id: 6
+    fonte: temporal-workflows
+    localizador: Event History
+    tipo: parafrase
+    trecho: complete, ordered log of everything that has already happened in a Workflow
+    verificado_em: '2026-12-14'
+  - id: 7
+    fonte: temporal-workflows
+    localizador: Activities
+    tipo: parafrase
+    trecho: Activities handle everything that interacts with the outside world
+    verificado_em: '2026-12-14'
+  - id: 8
+    fonte: cloudflare-workflows
+    localizador: Features
+    tipo: parafrase
+    trecho: Automatic retries and error handling
+    verificado_em: '2026-12-14'
+  - id: 9
+    fonte: cloudflare-workflows
+    localizador: Example — await approval
+    tipo: parafrase
+    trecho: await approval
+    verificado_em: '2026-12-14'

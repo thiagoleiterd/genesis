@@ -1,0 +1,24 @@
+titulo: Workflows
+colunas: 7
+nos:
+  - {id: mensagem, rotulo: Mensagem, tipo: entrada, linha: 1, coluna: 0}
+  - {id: roteamento, rotulo: Roteamento, tipo: decisao, linha: 1, coluna: 1}
+  - {id: deterministico, rotulo: Passo determinístico, tipo: processamento, linha: 1, coluna: 2}
+  - {id: modelo, rotulo: Passo com modelo, tipo: processamento, linha: 1, coluna: 3}
+  - {id: log, rotulo: Log de eventos, tipo: processamento, linha: 1, coluna: 4}
+  - {id: retry, rotulo: Retry, tipo: decisao, linha: 1, coluna: 5}
+  - {id: resposta, rotulo: Resposta, tipo: saida, linha: 1, coluna: 6}
+  - {id: agente, rotulo: Agente improvisa, tipo: risco, linha: 0, coluna: 1}
+  - {id: efeito, rotulo: Retry com efeito colateral, tipo: risco, linha: 2, coluna: 5}
+arestas:
+  - {de: mensagem, para: roteamento, rotulo: classifica}
+  - {de: roteamento, para: deterministico, rotulo: ramo status}
+  - {de: deterministico, para: modelo, rotulo: dados ok}
+  - {de: deterministico, para: log, rotulo: registra}
+  - {de: modelo, para: resposta, rotulo: texto}
+  - {de: log, para: retry, rotulo: falhou}
+  - {de: retry, para: deterministico, rotulo: tenta de novo}
+  - {de: roteamento, para: agente, rotulo: tarefa aberta}
+  - {de: retry, para: efeito, rotulo: duplica ação}
+modulo:
+  alimenta: [human-in-the-loop]

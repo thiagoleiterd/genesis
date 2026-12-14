@@ -9,19 +9,19 @@ conceitos:
   estado: escrito
 - id: reranking
   rotulo: Reranking
-  estado: pendente
+  estado: escrito
 - id: rag-multimodal
   rotulo: RAG multimodal
-  estado: pendente
+  estado: escrito
 - id: busca-vetorial
   rotulo: Busca vetorial
   estado: escrito
 - id: busca-hibrida-bm25
   rotulo: Busca híbrida (BM25)
-  estado: pendente
+  estado: escrito
 - id: citacoes
   rotulo: Citações
-  estado: pendente
+  estado: escrito
 arestas:
 - de: chunking
   para: vector-database

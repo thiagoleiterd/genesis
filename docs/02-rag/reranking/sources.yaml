@@ -1,0 +1,188 @@
+fontes:
+- id: cohere-rerank
+  titulo: An Overview of Cohere's Rerank Model
+  autor: Cohere
+  url: https://docs.cohere.com/docs/rerank-overview
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: O que a API de rerank faz (ordena documentos pela relevância para a pergunta). Texto de um fornecedor.
+- id: cohere-rerank-best-practices
+  titulo: Best Practices for using Rerank
+  autor: Cohere
+  url: https://docs.cohere.com/docs/reranking-best-practices
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Limites de documentos por requisição, truncamento de documentos longos, pontuação que depende da pergunta e como escolher um limiar. Valores de um fornecedor, sujeitos a mudança.
+- id: voyage-reranker
+  titulo: Rerankers
+  autor: Voyage AI
+  url: https://docs.voyageai.com/docs/reranker
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Reranker como cross-encoder sobre os candidatos de uma busca por embeddings, parâmetro top_k, pontuações devolvidas e limite de documentos por requisição. Texto e valores de um fornecedor, sujeitos a mudança.
+- id: sbert-retrieve-rerank
+  titulo: Retrieve & Re-Rank
+  autor: Sentence Transformers
+  url: https://www.sbert.net/examples/applications/retrieve_rerank/README.html
+  nivel: 1
+  tipo: doc
+  acessado_em: '2026-12-14'
+  sustenta: Pipeline em duas etapas com bi-encoder e cross-encoder, nota de 0 a 1 por par, custo de pontuar muitos pares e o caso de poucos parágrafos sem etapa de recuperação. Documentação de uma biblioteca de código aberto (neutra quanto a fornecedor de API).
+- id: nogueira-cho-2019
+  titulo: Passage Re-ranking with BERT
+  autor: Rodrigo Nogueira e Kyunghyun Cho
+  url: https://arxiv.org/html/1901.04085
+  nivel: 1
+  tipo: paper
+  acessado_em: '2026-12-14'
+  sustenta: O reranker como segunda etapa mais cara depois de uma recuperação barata, pergunta e trecho entrando juntos no modelo, pontuação independente por trecho e limite de 512 tokens na entrada (fonte neutra, independente de fornecedor).
+- id: anthropic-contextual-retrieval
+  titulo: Introducing Contextual Retrieval
+  autor: Anthropic
+  url: https://www.anthropic.com/research/contextual-retrieval
+  nivel: 2
+  tipo: post
+  acessado_em: '2026-12-14'
+  sustenta: Etapas do reranking num RAG (150 candidatos, 20 no prompt), efeito medido pela própria Anthropic e custo de latência. Números de um fornecedor, medidos nos conjuntos dele.
+afirmacoes:
+- id: 1
+  fonte: cohere-rerank
+  localizador: seção How Rerank Works
+  tipo: parafrase
+  trecho: Rerank indexes the documents from most to least semantically relevant to the query.
+  verificado_em: '2026-12-14'
+- id: 2
+  fonte: voyage-reranker
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: The documents oftentimes are the preliminary results from an embedding-based retrieval system, and the reranker refines the ranks of these candidate documents
+  verificado_em: '2026-12-14'
+- id: 3
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Further boosting performance with Reranking, lista de passos
+  tipo: parafrase
+  trecho: Perform initial retrieval to get the top potentially relevant chunks (we used the top 150)
+  verificado_em: '2026-12-14'
+- id: 4
+  fonte: voyage-reranker
+  localizador: parágrafo de abertura
+  tipo: parafrase
+  trecho: Unlike embedding models that encode queries and documents separately, rerankers are cross-encoders that jointly process a pair of query and document
+  verificado_em: '2026-12-14'
+- id: 5
+  fonte: sbert-retrieve-rerank
+  localizador: seção Retrieve & Re-Rank Pipeline
+  tipo: parafrase
+  trecho: a.k.a. bi-encoder
+  verificado_em: '2026-12-14'
+- id: 6
+  fonte: sbert-retrieve-rerank
+  localizador: seção Re-Ranker, Cross-Encoder
+  tipo: parafrase
+  trecho: which then outputs a single score between 0 and 1 indicating how relevant the document is for the given query
+  verificado_em: '2026-12-14'
+- id: 7
+  fonte: nogueira-cho-2019
+  localizador: seção 2, Method
+  tipo: parafrase
+  trecho: we feed the query as sentence A and the passage text as sentence B
+  verificado_em: '2026-12-14'
+- id: 8
+  fonte: nogueira-cho-2019
+  localizador: seção 2, Method
+  tipo: parafrase
+  trecho: We compute this probability for each passage independently and obtain the final list of passages by ranking them
+  verificado_em: '2026-12-14'
+- id: 9
+  fonte: sbert-retrieve-rerank
+  localizador: seção Re-Ranker, Cross-Encoder
+  tipo: parafrase
+  trecho: Scoring thousands or millions of (query, document)-pairs would be rather slow.
+  verificado_em: '2026-12-14'
+- id: 11
+  fonte: nogueira-cho-2019
+  localizador: seção 2, Task
+  tipo: parafrase
+  trecho: each of these documents is scored and re-ranked by a more computationally-intensive method
+  verificado_em: '2026-12-14'
+- id: 12
+  fonte: cohere-rerank-best-practices
+  localizador: seção Max Number of Documents
+  tipo: parafrase
+  trecho: you can pass up to 10,000 documents in one request
+  verificado_em: '2026-12-14'
+- id: 13
+  fonte: voyage-reranker
+  localizador: seção Python API, parâmetro documents
+  tipo: parafrase
+  trecho: The number of documents cannot exceed 1,000.
+  verificado_em: '2026-12-14'
+- id: 14
+  fonte: voyage-reranker
+  localizador: seção Python API, parâmetro top_k
+  tipo: parafrase
+  trecho: The number of most relevant documents to return.
+  verificado_em: '2026-12-14'
+- id: 15
+  fonte: voyage-reranker
+  localizador: seção Python API, parágrafo antes de Parameters
+  tipo: parafrase
+  trecho: returns the list of relevance scores
+  verificado_em: '2026-12-14'
+- id: 16
+  fonte: cohere-rerank-best-practices
+  localizador: seção Interpreting Results
+  tipo: parafrase
+  trecho: The score is query dependent, and could be higher or lower depending on the query and passages sent in.
+  verificado_em: '2026-12-14'
+- id: 17
+  fonte: cohere-rerank-best-practices
+  localizador: seção Interpreting Results, processo para achar um limiar
+  tipo: parafrase
+  trecho: Select a set of 30-50 representative queries
+  verificado_em: '2026-12-14'
+- id: 18
+  fonte: cohere-rerank-best-practices
+  localizador: seção Max Number of Documents
+  tipo: parafrase
+  trecho: Long documents are truncated to
+  verificado_em: '2026-12-14'
+- id: 19
+  fonte: nogueira-cho-2019
+  localizador: seção 2, Method
+  tipo: parafrase
+  trecho: the concatenation of query, passage, and separator tokens have the maximum length of 512 tokens
+  verificado_em: '2026-12-14'
+- id: 10
+  fonte: sbert-retrieve-rerank
+  localizador: seção Re-Ranker, Cross-Encoder
+  tipo: parafrase
+  trecho: Hence, we use the retriever to create a set of e.g. 100 possible candidates
+  verificado_em: '2026-12-14'
+- id: 20
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Further boosting performance with Reranking, Performance improvements
+  tipo: parafrase
+  trecho: Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67%
+  verificado_em: '2026-12-14'
+- id: 21
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Further boosting performance with Reranking
+  tipo: parafrase
+  trecho: Reranking provides better responses and reduces cost and latency because the model is processing less information.
+  verificado_em: '2026-12-14'
+- id: 22
+  fonte: anthropic-contextual-retrieval
+  localizador: seção Cost and latency considerations
+  tipo: parafrase
+  trecho: it inevitably adds a small amount of latency, even though the reranker scores all the chunks in parallel
+  verificado_em: '2026-12-14'
+- id: 23
+  fonte: sbert-retrieve-rerank
+  localizador: seção Example Scripts, in_document_search_crossencoder.py
+  tipo: parafrase
+  trecho: If you only have a small set of paragraphs
+  verificado_em: '2026-12-14'

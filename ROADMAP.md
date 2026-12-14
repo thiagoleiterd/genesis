@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **14/44** cards verificados.
+Progresso: **18/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,11 +21,11 @@ Progresso: **14/44** cards verificados.
 | 01-fundamentos | [Embeddings](docs/01-fundamentos/embeddings/README.md) | R1 | tokens | verificado | 3/3 ok | — |
 | 02-rag | [Chunking](docs/02-rag/chunking/README.md) | R1 | embeddings | verificado | 2/2 ok | — |
 | 02-rag | [Vector database](docs/02-rag/vector-database/README.md) | R2 | busca-vetorial, chunking | verificado | 2/2 ok | — |
-| 02-rag | Reranking | R2 | busca-vetorial | a fazer | 2/2 ok | — |
-| 02-rag | RAG multimodal | R3 | embeddings, chunking | a fazer | 3/3 ok | sim |
+| 02-rag | [Reranking](docs/02-rag/reranking/README.md) | R2 | busca-vetorial | verificado | 2/2 ok | — |
+| 02-rag | [RAG multimodal](docs/02-rag/rag-multimodal/README.md) | R3 | embeddings, chunking | verificado | 3/3 ok | sim |
 | 02-rag | [Busca vetorial](docs/02-rag/busca-vetorial/README.md) | R1 | embeddings | verificado | 2/2 ok | — |
-| 02-rag | Busca híbrida (BM25) | R2 | busca-vetorial | a fazer | 2/2 ok | — |
-| 02-rag | Citações | R2 | chunking, alucinacao | a fazer | 1/1 ok | sim |
+| 02-rag | [Busca híbrida (BM25)](docs/02-rag/busca-hibrida-bm25/README.md) | R2 | busca-vetorial | verificado | 2/2 ok | — |
+| 02-rag | [Citações](docs/02-rag/citacoes/README.md) | R2 | chunking, alucinacao | verificado | 1/1 ok | sim |
 | 03-agentes | [Tool use](docs/03-agentes/tool-use/README.md) | R1 | tokens | verificado | 1/1 ok | — |
 | 03-agentes | [Agentes](docs/03-agentes/agentes/README.md) | R1 | tool-use | verificado | 3/3 ok | — |
 | 03-agentes | Multi-agente | R3 | agentes, janela-de-contexto | a fazer | 2/2 ok | — |

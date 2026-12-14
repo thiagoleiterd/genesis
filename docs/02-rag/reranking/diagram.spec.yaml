@@ -1,0 +1,24 @@
+titulo: Reranking
+colunas: 6
+nos:
+  - {id: pergunta, rotulo: "Pergunta do cliente", tipo: entrada, linha: 1, coluna: 0}
+  - {id: busca, rotulo: "Busca vetorial", tipo: processamento, linha: 1, coluna: 1}
+  - {id: candidatos, rotulo: "Candidatos", tipo: processamento, linha: 1, coluna: 2}
+  - {id: reranker, rotulo: "Reranker", tipo: processamento, linha: 1, coluna: 3}
+  - {id: topk, rotulo: "Top-k", tipo: decisao, linha: 1, coluna: 4}
+  - {id: prompt, rotulo: "Prompt", tipo: saida, linha: 1, coluna: 5}
+  - {id: fora, rotulo: "Certo fora dos candidatos", tipo: risco, linha: 2, coluna: 2}
+  - {id: custo, rotulo: "Um par por candidato", tipo: risco, linha: 2, coluna: 3}
+  - {id: nota, rotulo: "Nota só ordena", tipo: risco, linha: 2, coluna: 4}
+arestas:
+  - {de: pergunta, para: busca, rotulo: "vira vetor"}
+  - {de: busca, para: candidatos, rotulo: "traz N rápido"}
+  - {de: candidatos, para: reranker, rotulo: "chunks"}
+  - {de: reranker, para: topk, rotulo: "reordena"}
+  - {de: topk, para: prompt, rotulo: "k melhores"}
+  - {de: pergunta, para: reranker, rotulo: "lida junto com cada chunk"}
+  - {de: candidatos, para: fora, rotulo: "N pequeno"}
+  - {de: reranker, para: custo, rotulo: "pontua cada par"}
+  - {de: topk, para: nota, rotulo: "nota depende da pergunta"}
+modulo:
+  alimenta: []

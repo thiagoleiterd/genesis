@@ -15,11 +15,13 @@
 - **Ancoragem** — Basear a resposta em trechos do texto fornecido (*grounding*), de modo que cada afirmação possa ser conferida na fonte. [alucinacao](docs/01-fundamentos/alucinacao/README.md)
 - **Aprendizado em contexto** — Capacidade do modelo de se adaptar a uma tarefa só com o que está no prompt (instruções e exemplos), sem atualizar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Argumentos** — Valores que o modelo escolhe para os parâmetros da tool numa tool call. [tool-use](docs/03-agentes/tool-use/README.md)
+- **Attention budget** — “orçamento de atenção” limitado do modelo ao processar muitos tokens. [context-engineering](docs/05-custo-e-latencia/context-engineering/README.md)
 
 ## B
 
 - **Banco de vetores** — Sistema que guarda vetores junto de metadados, grava de forma durável e responde a buscas por similaridade combináveis com condições sobre os metadados. [vector-database](docs/02-rag/vector-database/README.md)
 - **Baseline** — Taxa ou score de referência (por exemplo a versão em produção) contra a qual o PR é comparado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
+- **Batch** — Envio de múltiplas requisições de modelo para processamento assíncrono com preço e throughput diferenciados. [batch](docs/05-custo-e-latencia/batch/README.md)
 - **Bi-encoder** — Modelo que codifica a pergunta e cada documento separadamente, como o modelo de embedding da busca vetorial. [reranking](docs/02-rag/reranking/README.md)
 - **BM25** — *Best Matching 25*: função de ranking que dá a cada chunk uma nota pelas palavras da pergunta que ele contém, somando um peso por palavra. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **BPE** — *byte pair encoding*: algoritmo que monta o vocabulário juntando os pares de símbolos mais frequentes do texto de treino. [tokens](docs/01-fundamentos/tokens/README.md)
@@ -32,6 +34,7 @@
 
 ## C
 
+- **cache_control** — Campo da API que marca blocos ou ativa cache automático para definir o que entra no prefixo cacheável. [prompt-caching](docs/05-custo-e-latencia/prompt-caching/README.md)
 - **Calibração** — Ajustar prompt, rubrica ou modelo do juiz até a concordância com humanos ficar aceitável no conjunto rotulado; no diagrama, “calibrar concordância”. [llm-as-judge](docs/04-evals/llm-as-judge/README.md)
 - **Candidatos** — Os resultados preliminares de uma busca (por exemplo, os N vizinhos mais próximos), que o reranker reordena. [reranking](docs/02-rag/reranking/README.md)
 - **Caso de teste** — Um teste isolado, com entradas definidas e critérios de sucesso. [golden-set](docs/04-evals/golden-set/README.md)
@@ -52,6 +55,7 @@
 - **Compactação** — Resumo automático das partes antigas de uma conversa para que ela continue além do limite da janela. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Conjunto de teste** — Lista de entradas reais ou realistas, cada uma com a resposta certa marcada à mão, usada para medir se um prompt funciona. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Conjunto de treino** — Pares de entrada e saída correta usados para ajustar o modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Context engineering** — Curadoria iterativa dos tokens enviados ao modelo a cada turno. [context-engineering](docs/05-custo-e-latencia/context-engineering/README.md)
 - **Context Precision** — Métrica Ragas que penaliza chunks relevantes ranqueados abaixo dos irrelevantes. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Context rot** — Perda de precisão e de lembrança do modelo à medida que o contexto cresce, mesmo antes de a janela encher. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Contexto por agente** — Fatia de janela de contexto entregue a cada worker, em vez de um histórico monolítico. [multi-agente](docs/03-agentes/multi-agente/README.md)
@@ -63,17 +67,20 @@
 ## D
 
 - **Decodificação restrita** — Geração em que, a cada passo, só tokens que mantêm a resposta dentro do schema podem ser sorteados (*constrained decoding*). [structured-output](docs/01-fundamentos/structured-output/README.md)
+- **Delta de texto** — Fragmento parcial de texto (ou de outro campo) enviado num evento de stream, para ser concatenado no cliente. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Dimensão** — Cada posição (cada número) de um vetor; o número de dimensões é o tamanho do vetor. [embeddings](docs/01-fundamentos/embeddings/README.md)
 
 ## E
 
 - **Efeito colateral** — Mudança que uma tool provoca fora da conversa (abrir um chamado, enviar um e-mail), e que descartar a resposta do modelo não desfaz. [agentes](docs/03-agentes/agentes/README.md)
+- **Effort** — Parâmetro (em modelos compatíveis da Anthropic) que reduz ou aumenta esforço de raciocínio, afetando latência e custo no mesmo modelo. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
 - **efSearch** — Parâmetro de consulta do HNSW que troca velocidade por recall: valores maiores deixam a busca mais lenta e mais próxima da exata. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Embedding** — Representação numérica de um texto, na prática um vetor produzido por um modelo, em que textos de significado parecido ficam próximos. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Embedding multimodal** — Embedding que um mesmo modelo, ou par de modelos treinados juntos, calcula para texto e para imagem, de modo que os vetores sejam comparáveis. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Encoding** — Nome de um par vocabulário + regras de tokenização, como `cl100k_base` ou `o200k_base`. [tokens](docs/01-fundamentos/tokens/README.md)
 - **Enum** — Lista fechada de valores permitidos para um campo. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Época** — Uma passada completa do treino por todos os exemplos do conjunto de treino. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Escolha de modelo** — Decisão de qual modelo (ou combinação) usar em cada etapa, equilibrando capacidade, velocidade e custo com evals no seu dado. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
 - **Espaço compartilhado** — Espaço vetorial em que textos e imagens de mesmo assunto ficam próximos, de modo que uma pergunta em texto pode buscar imagens. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Estado final** — O que de fato existe no ambiente ao fim da execução, como os chamados abertos, em oposição ao que o assistente escreveu. [golden-set](docs/04-evals/golden-set/README.md)
 - **Eval** — Avaliação: dar uma entrada ao sistema e aplicar uma lógica de correção à saída para medir o sucesso. [golden-set](docs/04-evals/golden-set/README.md)
@@ -161,6 +168,7 @@
 - **Payload** — Carga de dados que acompanha o vetor de um ponto: os metadados do chunk, como plano, seção e texto. [vector-database](docs/02-rag/vector-database/README.md)
 - **PEFT** — Família de técnicas de fine-tuning que treina só uma pequena parte de parâmetros, em vez do modelo todo (*parameter-efficient fine-tuning*). [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Pesos** — Números aprendidos (os parâmetros) que determinam o comportamento do modelo. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
+- **Polling** — Consultas repetidas ao status do lote até a conclusão do processamento. [batch](docs/05-custo-e-latencia/batch/README.md)
 - **Ponteiro** — Parte da citação que diz onde está a fonte: o id de um chunk, uma posição em caracteres, uma página ou um bloco. [citacoes](docs/02-rag/citacoes/README.md)
 - **Ponto** — Registro de um banco de vetores, formado por um identificador, um vetor e, opcionalmente, um payload. [vector-database](docs/02-rag/vector-database/README.md)
 - **Pontuação de relevância** — Nota que o reranker dá a um par pergunta e documento; vale para ordenar candidatos de uma mesma pergunta. [reranking](docs/02-rag/reranking/README.md)
@@ -172,6 +180,7 @@
 - **Prefixo de contexto** — Texto que identifica de onde o chunk vem (documento, seção), colocado na frente do chunk só no momento de gerar o embedding. [chunking](docs/02-rag/chunking/README.md)
 - **Produto escalar** — Conta que multiplica dois vetores número a número e soma os resultados. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Prompt** — Texto entregue ao modelo para dizer o que fazer; funciona como a especificação da tarefa (instrução, contexto, exemplos e formato da resposta). [prompting](docs/01-fundamentos/prompting/README.md)
+- **Prompt caching** — Reutilização de prefixos de prompt processados, cobrados com tarifas de escrita/leitura de cache. [prompt-caching](docs/05-custo-e-latencia/prompt-caching/README.md)
 - **Prompt de sistema** — Instruções fixas da conversa (papel, regras, formato), enviadas separadas da mensagem do usuário. [prompting](docs/01-fundamentos/prompting/README.md)
 - **Prompting** — Prática de escrever e ajustar o prompt até o modelo fazer a tarefa de forma confiável, sem retreinar o modelo. [prompting](docs/01-fundamentos/prompting/README.md)
 
@@ -187,6 +196,7 @@
 - **Reranker** — Componente que recebe a pergunta e uma lista de documentos e devolve uma pontuação de relevância para cada um. [reranking](docs/02-rag/reranking/README.md)
 - **Reranking** — Etapa que reordena os candidatos de uma busca pontuando cada um com a pergunta e o chunk lidos juntos, para que só os melhores sigam para o prompt. [reranking](docs/02-rag/reranking/README.md)
 - **Retry** — Nova tentativa automática de um passo após falha, sem reiniciar o fluxo inteiro. [workflows](docs/03-agentes/workflows/README.md)
+- **Roteagem por etapa** — Atribuir modelos diferentes a etapas distintas do mesmo fluxo, conforme a dificuldade medida em evals. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
 - **Roteamento** — Padrão que classifica a entrada e encaminha para subprocessos especializados. [workflows](docs/03-agentes/workflows/README.md)
 - **RRF** — *Reciprocal Rank Fusion*: fusão que soma 1 / (k + posição) de cada chunk em cada ranking e ignora as notas. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Rubrica** — Lista de critérios de aprovação, preferencialmente binários e observáveis, usada por humanos e por juiz automatizado. [rubricas](docs/04-evals/rubricas/README.md)
@@ -204,7 +214,9 @@
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **SSE** — *server-sent events*: conexão HTTP em que o servidor empurra eventos ao cliente em sequência. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Stopwords** — Palavras muito comuns da língua ("o", "de", "que") que se descartam antes da busca por palavras porque não distinguem um chunk de outro. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
+- **Streaming** — Entrega incremental da resposta do modelo, em eventos, em vez de um único JSON no fim. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Structured output** — Recurso de API que restringe a resposta do modelo a um schema, para que o resultado seja válido e analisável pelo código. [structured-output](docs/01-fundamentos/structured-output/README.md)
 
 ## T
@@ -225,6 +237,8 @@
 - **Trecho citado** — Texto copiado da fonte que acompanha o ponteiro e que permite conferir a citação. [citacoes](docs/02-rag/citacoes/README.md)
 - **Treino contrastivo** — Treino em que o modelo aproxima os vetores dos pares que se correspondem (imagem e sua descrição) e afasta os dos pares que não se correspondem. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Truncamento** — Corte do texto que passa do limite de entrada do modelo, que passa a considerar só o início. [embeddings](docs/01-fundamentos/embeddings/README.md)
+- **TTFB** — *time to first byte*: tempo até o primeiro pedaço útil da resposta chegar ao consumidor (aqui, o primeiro delta exibido). [streaming](docs/05-custo-e-latencia/streaming/README.md)
+- **TTL de cache** — Tempo de vida da entrada de cache (padrão 5 min na Anthropic) antes de expirar. [prompt-caching](docs/05-custo-e-latencia/prompt-caching/README.md)
 - **Turno** — Uma passada completa pelo laço do agente: a saída do modelo e, se houver, a execução das tool calls que ela pediu. [agentes](docs/03-agentes/agentes/README.md)
 
 ## U

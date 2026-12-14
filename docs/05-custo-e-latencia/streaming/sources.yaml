@@ -1,0 +1,72 @@
+fontes:
+  - id: claude-streaming
+    titulo: Streaming messages
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/build-with-claude/streaming
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Como a API de mensagens entrega respostas incrementalmente via SSE."
+  - id: openai-streaming
+    titulo: Streaming API responses
+    autor: OpenAI
+    url: https://platform.openai.com/docs/api-reference/streaming
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: "Como habilitar streaming HTTP com server-sent events nas APIs da OpenAI."
+afirmacoes:
+  - id: 1
+    fonte: claude-streaming
+    localizador: "seção Streaming messages, primeiro parágrafo"
+    tipo: citacao
+    trecho: incrementally stream the response using server-sent events (SSE)
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-streaming
+    localizador: "seção Event types, fluxo do stream"
+    tipo: citacao
+    trecho: A final message_stop event
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-streaming
+    localizador: "seção Content block delta types, Text delta"
+    tipo: citacao
+    trecho: '"type": "text_delta", "text": "ello frien"'
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-streaming
+    localizador: "seção Error events"
+    tipo: citacao
+    trecho: you might receive an overloaded_error
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: openai-streaming
+    localizador: "seção Enable streaming, introdução"
+    tipo: citacao
+    trecho: entire output before sending it back in a single HTTP response
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: openai-streaming
+    localizador: "seção Enable streaming"
+    tipo: citacao
+    trecho: while it continues generating the full response
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: openai-streaming
+    localizador: "seção Read the responses"
+    tipo: parafrase
+    trecho: Keep streamed text provisional until you receive response.completed
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: openai-streaming
+    localizador: "seção Stream a chat completion"
+    tipo: citacao
+    trecho: data-only server-sent events
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: openai-streaming
+    localizador: "seção Moderation risk"
+    tipo: citacao
+    trecho: more difficult to moderate the content of the completions
+    verificado_em: 2026-12-14

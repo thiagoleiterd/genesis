@@ -1,0 +1,22 @@
+titulo: Streaming
+colunas: 4
+nos:
+  - {id: cliente, rotulo: Cliente, tipo: entrada}
+  - {id: api_streaming, rotulo: "API streaming", tipo: decisao}
+  - {id: sse, rotulo: SSE, tipo: processamento}
+  - {id: delta, rotulo: "Delta de texto", tipo: processamento}
+  - {id: interface, rotulo: Interface, tipo: saida}
+  - {id: resposta_completa, rotulo: "Resposta completa", tipo: saida, linha: 1, coluna: 3}
+  - {id: ttfb, rotulo: "TTFB (percepção)", tipo: risco, linha: 2, coluna: 2}
+  - {id: stream_incompleto, rotulo: "Stream incompleto", tipo: risco, linha: 2, coluna: 3}
+arestas:
+  - {de: cliente, para: api_streaming, rotulo: "stream: true"}
+  - {de: api_streaming, para: sse, rotulo: abre}
+  - {de: sse, para: delta, rotulo: eventos}
+  - {de: delta, para: interface, rotulo: exibe}
+  - {de: delta, para: resposta_completa, rotulo: acumula}
+  - {de: sse, para: resposta_completa, rotulo: message_stop}
+  - {de: interface, para: ttfb, rotulo: mede}
+  - {de: resposta_completa, para: stream_incompleto, rotulo: "se falhar"}
+modulo:
+  alimenta: []

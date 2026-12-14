@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **26/44** cards verificados.
+Progresso: **31/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,11 +37,11 @@ Progresso: **26/44** cards verificados.
 | 04-evals | [Evals no CI](docs/04-evals/evals-no-ci/README.md) | R3 | golden-set, llm-as-judge | verificado | 2/2 ok | — |
 | 04-evals | [Métricas de retrieval](docs/04-evals/metricas-de-retrieval/README.md) | R2 | busca-vetorial, golden-set | verificado | 2/2 ok | — |
 | 04-evals | [Rubricas](docs/04-evals/rubricas/README.md) | R3 | llm-as-judge | verificado | 2/2 ok | — |
-| 05-custo-e-latencia | Escolha de modelo | R2 | golden-set | a fazer | 1/2 ok (1 redirect) | — |
-| 05-custo-e-latencia | Streaming | R1 | tokens | a fazer | 2/2 ok | — |
-| 05-custo-e-latencia | Context engineering | R3 | janela-de-contexto, agentes | a fazer | 1/1 ok | — |
-| 05-custo-e-latencia | Prompt caching | R2 | janela-de-contexto | a fazer | 1/1 ok | — |
-| 05-custo-e-latencia | Batch | R3 | tokens | a fazer | 1/1 ok | sim |
+| 05-custo-e-latencia | [Escolha de modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md) | R2 | golden-set | verificado | 1/2 ok (1 redirect) | — |
+| 05-custo-e-latencia | [Streaming](docs/05-custo-e-latencia/streaming/README.md) | R1 | tokens | verificado | 2/2 ok | — |
+| 05-custo-e-latencia | [Context engineering](docs/05-custo-e-latencia/context-engineering/README.md) | R3 | janela-de-contexto, agentes | verificado | 1/1 ok | — |
+| 05-custo-e-latencia | [Prompt caching](docs/05-custo-e-latencia/prompt-caching/README.md) | R2 | janela-de-contexto | verificado | 1/1 ok | — |
+| 05-custo-e-latencia | [Batch](docs/05-custo-e-latencia/batch/README.md) | R3 | tokens | verificado | 1/1 ok | sim |
 | 06-seguranca | Prompt injection | R1 | tool-use | a fazer | 3/3 ok | — |
 | 06-seguranca | Permissões de tools | R3 | tool-use, prompt-injection, mcp | a fazer | 1/2 ok (1 redirect) | sim |
 | 06-seguranca | Guardrails | R2 | prompt-injection | a fazer | 3/3 ok | — |

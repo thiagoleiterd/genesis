@@ -3,17 +3,17 @@ colunas: 2
 conceitos:
 - id: escolha-de-modelo
   rotulo: Escolha de modelo
-  estado: pendente
+  estado: escrito
 - id: streaming
   rotulo: Streaming
-  estado: pendente
+  estado: escrito
 - id: context-engineering
   rotulo: Context engineering
-  estado: pendente
+  estado: escrito
 - id: prompt-caching
   rotulo: Prompt caching
-  estado: pendente
+  estado: escrito
 - id: batch
   rotulo: Batch
-  estado: pendente
+  estado: escrito
 arestas: []

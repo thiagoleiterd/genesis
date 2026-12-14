@@ -1,0 +1,22 @@
+titulo: Evals no CI
+colunas: 4
+nos:
+  - {id: pr, rotulo: "Pull request", tipo: entrada, linha: 1, coluna: 0}
+  - {id: paths, rotulo: "Filtro de paths", tipo: decisao, linha: 1, coluna: 1}
+  - {id: rodar, rotulo: "Rodar golden set", tipo: processamento, linha: 1, coluna: 2}
+  - {id: comp, rotulo: "Comparar metrica", tipo: processamento, linha: 2, coluna: 1}
+  - {id: gate, rotulo: "Gate falha", tipo: risco, linha: 2, coluna: 2}
+  - {id: ok, rotulo: "Merge liberado", tipo: saida, linha: 2, coluna: 3}
+  - {id: com, rotulo: "Comentario no PR", tipo: saida, linha: 3, coluna: 1}
+  - {id: skip, rotulo: "Job ignorado", tipo: processamento, linha: 1, coluna: 3}
+arestas:
+  - {de: pr, para: paths, rotulo: "abre"}
+  - {de: paths, para: rodar, rotulo: "match"}
+  - {de: paths, para: skip, rotulo: "sem match"}
+  - {de: rodar, para: comp, rotulo: "resultados"}
+  - {de: comp, para: gate, rotulo: "abaixo baseline"}
+  - {de: comp, para: ok, rotulo: "ok"}
+  - {de: comp, para: com, rotulo: "link"}
+  - {de: gate, para: com, rotulo: "falha"}
+modulo:
+  alimenta: []

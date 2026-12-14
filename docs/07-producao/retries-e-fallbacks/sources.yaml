@@ -1,0 +1,87 @@
+fontes:
+  - id: claude-api-errors
+    titulo: Claude API errors
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/api/errors
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Códigos 429/529, cabeçalhos retry-after e backoff do SDK.'
+  - id: cloudflare-ai-gateway
+    titulo: Cloudflare AI Gateway
+    autor: Cloudflare
+    url: https://developers.cloudflare.com/ai-gateway/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Retries e model fallback no gateway.'
+  - id: gcp-storage-retry
+    titulo: Retry strategy (Cloud Storage)
+    autor: Google Cloud
+    url: https://cloud.google.com/storage/docs/retry-strategy
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Exponential backoff com jitter para erros retryable (fonte neutra).'
+
+afirmacoes:
+  - id: 1
+    fonte: claude-api-errors
+    localizador: 529
+    tipo: parafrase
+    trecho: '529 - overloaded_error: The API is temporarily overloaded'
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-api-errors
+    localizador: Retries
+    tipo: parafrase
+    trecho: retries a failed request up to two times (three attempts in all)
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-api-errors
+    localizador: Retries
+    tipo: parafrase
+    trecho: exponential backoff from 0.5 to 8 seconds
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-api-errors
+    localizador: Retries
+    tipo: parafrase
+    trecho: 'If the response has a retry-after header, the SDK waits'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-api-errors
+    localizador: Retries
+    tipo: parafrase
+    trecho: retries connection errors, timeouts, and the statuses 408, 409, 429
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: claude-api-errors
+    localizador: 429
+    tipo: parafrase
+    trecho: spend-cap 429 keeps failing until access resumes, so limit your retries
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: cloudflare-ai-gateway
+    localizador: Features
+    tipo: parafrase
+    trecho: request retries, model fallback, and more
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: cloudflare-ai-gateway
+    localizador: Routing
+    tipo: parafrase
+    trecho: Choose models and fallbacks with model aliases
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: gcp-storage-retry
+    localizador: exponential backoff algorithm
+    tipo: parafrase
+    trecho: exponentially increasing waiting times between requests, up to a maximum backoff
+    verificado_em: 2026-12-14
+  - id: 10
+    fonte: gcp-storage-retry
+    localizador: exponential backoff algorithm
+    tipo: parafrase
+    trecho: use exponential backoff with jitter to retry requests
+    verificado_em: 2026-12-14

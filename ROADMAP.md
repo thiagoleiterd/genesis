@@ -7,7 +7,7 @@ Cada card do [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.
 A tabela abaixo é gerada por `make build` a partir do front matter dos docs e de `scripts/data/roadmap.yaml`. Não edite à mão.
 
 <!-- auto:estado:start -->
-Progresso: **35/44** cards verificados.
+Progresso: **39/44** cards verificados.
 
 | Módulo | Card | Release | Pré-requisitos | Estado | Fontes-semente | Fonte neutra extra |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,10 +46,10 @@ Progresso: **35/44** cards verificados.
 | 06-seguranca | [Permissões de tools](docs/06-seguranca/permissoes-de-tools/README.md) | R3 | tool-use, prompt-injection, mcp | verificado | 1/2 ok (1 redirect) | sim |
 | 06-seguranca | [Guardrails](docs/06-seguranca/guardrails/README.md) | R2 | prompt-injection | verificado | 3/3 ok | — |
 | 06-seguranca | [PII](docs/06-seguranca/pii/README.md) | R3 | guardrails | verificado | 1/1 ok | sim |
-| 07-producao | Observabilidade | R1 | tokens | a fazer | 2/3 ok (1 quebrada) | — |
-| 07-producao | Retries e fallbacks | R2 | — | a fazer | 2/2 ok | sim |
-| 07-producao | Rate limits | R3 | retries-e-fallbacks | a fazer | 2/2 ok | sim |
-| 07-producao | Filas e picos | R3 | rate-limits | a fazer | 1/1 ok | sim |
+| 07-producao | [Observabilidade](docs/07-producao/observabilidade/README.md) | R1 | tokens | verificado | 2/3 ok (1 quebrada) | — |
+| 07-producao | [Retries e fallbacks](docs/07-producao/retries-e-fallbacks/README.md) | R2 | — | verificado | 2/2 ok | sim |
+| 07-producao | [Rate limits](docs/07-producao/rate-limits/README.md) | R3 | retries-e-fallbacks | verificado | 2/2 ok | sim |
+| 07-producao | [Filas e picos](docs/07-producao/filas-e-picos/README.md) | R3 | rate-limits | verificado | 1/1 ok | sim |
 | 08-harness | Anatomia do harness | R2 | agentes, tool-use, janela-de-contexto | a fazer | — | sim |
 | 08-harness | Instruções e skills | R2 | anatomia-do-harness | a fazer | — | sim |
 | 08-harness | Memória e estado | R3 | anatomia-do-harness, janela-de-contexto | a fazer | — | sim |

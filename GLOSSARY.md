@@ -20,6 +20,7 @@
 
 ## B
 
+- **Backlog** — Mensagens aguardando processamento; cresce quando consumo < produção. [filas-e-picos](docs/07-producao/filas-e-picos/README.md)
 - **Banco de vetores** — Sistema que guarda vetores junto de metadados, grava de forma durável e responde a buscas por similaridade combináveis com condições sobre os metadados. [vector-database](docs/02-rag/vector-database/README.md)
 - **Barreira de privilégio** — Camada no código que valida e limita quais tools podem executar, independentemente do pedido do modelo. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **Baseline** — Taxa ou score de referência (por exemplo a versão em produção) contra a qual o PR é comparado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
@@ -69,6 +70,7 @@
 
 ## D
 
+- **Dead letter queue** — Destino para mensagens que falharam após retries. [filas-e-picos](docs/07-producao/filas-e-picos/README.md)
 - **Decodificação restrita** — Geração em que, a cada passo, só tokens que mantêm a resposta dentro do schema podem ser sorteados (*constrained decoding*). [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **Delta de texto** — Fragmento parcial de texto (ou de outro campo) enviado num evento de stream, para ser concatenado no cliente. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Detector** — Componente que localiza entidades sensíveis em texto ou imagem antes do processamento. [pii](docs/06-seguranca/pii/README.md)
@@ -92,10 +94,13 @@
 - **Evals no CI** — Execução automatizada do golden set e corretores no pipeline de integração contínua, usualmente em pull requests. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Evidência no prompt** — Neste doc, a condição de o texto que vai ao modelo conter o fato de que a resposta precisa, além de o item certo ter sido achado. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Expansão de chunks** — Pós-processamento que, para cada chunk encontrado, traz também os vizinhos dentro de uma janela. [chunking](docs/02-rag/chunking/README.md)
+- **Exponential backoff** — Espera que dobra a cada falha até um teto máximo. [retries-e-fallbacks](docs/07-producao/retries-e-fallbacks/README.md)
 
 ## F
 
+- **Fallback** — Caminho alternativo (modelo, região ou provedor) quando o primário falha após a política de retries. [retries-e-fallbacks](docs/07-producao/retries-e-fallbacks/README.md)
 - **Few-shot** — Uso do modelo com alguns exemplos da tarefa dentro do próprio prompt, sem alterar seus pesos. [prompting](docs/01-fundamentos/prompting/README.md)
+- **Fila de mensagens** — Buffer assíncrono entre produtor e consumidor de tarefas. [filas-e-picos](docs/07-producao/filas-e-picos/README.md)
 - **Filtro de paths** — Configuração do CI que limita em quais arquivos alterados o job de eval dispara. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
 - **Fine-tuning** — Continuar o treinamento de um modelo já pré-treinado com exemplos da sua tarefa, o que muda os pesos dele. [fine-tuning](docs/01-fundamentos/fine-tuning/README.md)
 - **Frequência do termo** — *term frequency* (tf): número de vezes que a palavra aparece no chunk. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
@@ -104,6 +109,7 @@
 ## G
 
 - **Gate** — Regra que falha o pipeline quando a métrica fica abaixo do limite acordado. [evals-no-ci](docs/04-evals/evals-no-ci/README.md)
+- **gen_ai.operation.name** — Atributo OpenTelemetry que identifica o tipo de operação (`chat`, `retrieval`, etc.) para agregação e alertas. [observabilidade](docs/07-producao/observabilidade/README.md)
 - **Golden set** — Conjunto fixo de casos de teste, cada um com a entrada que o sistema deve tratar e o resultado esperado conferido por quem conhece o assunto, rodado antes e depois de cada mudança. [golden-set](docs/04-evals/golden-set/README.md)
 - **Granularidade da citação** — Tamanho da menor unidade que pode ser citada (a frase, o chunk, o bloco), definido pela divisão do documento. [citacoes](docs/02-rag/citacoes/README.md)
 - **Guardrails** — Controles programáveis em pontos fixos do fluxo (entrada, saída, tools) que aplicam políticas de segurança e formato. [guardrails](docs/06-seguranca/guardrails/README.md)
@@ -124,11 +130,13 @@
 - **Injeção indireta** — Ataque em que instruções vêm de fontes externas (página, arquivo, e-mail, tool result) lidas pelo modelo. [prompt-injection](docs/06-seguranca/prompt-injection/README.md)
 - **inputSchema** — Schema JSON dos parâmetros de uma tool MCP, mapeado pelo host para o formato de tool calling do modelo. [mcp](docs/03-agentes/mcp/README.md)
 - **Interação tardia** — Comparação em que cada vetor da pergunta procura o vetor mais parecido da página e as notas somam, em vez de comparar um único vetor por página. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
+- **ITPM** — Limite de tokens de entrada por minuto na API Anthropic. [rate-limits](docs/07-producao/rate-limits/README.md)
 
 ## J
 
 - **Janela de contexto** — Todo o texto que o modelo consegue consultar numa chamada, incluindo a resposta que ele gera, com tamanho máximo medido em tokens. [janela-de-contexto](docs/01-fundamentos/janela-de-contexto/README.md)
 - **Janela de fusão** — Quantidade de resultados que entram na fusão (no script deste doc, aplicada a cada lista). [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
+- **Jitter** — Aleatoriedade somada ao backoff para evitar que muitos clientes retentem no mesmo instante. [retries-e-fallbacks](docs/07-producao/retries-e-fallbacks/README.md)
 - **JSON** — Formato de texto, muito usado para aplicações trocarem dados, com objetos de pares chave-valor, listas, textos, números e booleanos. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **JSON mode** — Modo mais antigo que garante apenas JSON válido, sem garantir que ele siga um schema. [structured-output](docs/01-fundamentos/structured-output/README.md)
 - **JSON Schema** — Padrão para descrever a estrutura de dados em JSON e validá-los. [structured-output](docs/01-fundamentos/structured-output/README.md)
@@ -165,6 +173,7 @@
 
 ## O
 
+- **Observabilidade** — Prática de instrumentar fluxos com LLM para ver etapas, latência e tokens e isolar falhas além da resposta final. [observabilidade](docs/07-producao/observabilidade/README.md)
 - **OCR** — *Optical character recognition*: programa que lê as letras de uma imagem e devolve o texto. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Offline** — Avaliação feita antes do deploy, sem tráfego de usuário real. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
 - **Orquestrador-workers** — Padrão em que um orquestrador delega dinamicamente a workers e sintetiza resultados. [multi-agente](docs/03-agentes/multi-agente/README.md)
@@ -203,6 +212,7 @@
 - **RAG multimodal** — RAG cuja base de conhecimento inclui informação em outras modalidades além do texto (figuras, áudio, vídeo) e cuja busca precisa encontrá-la. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Rail de validação de entrada** — Checagem aplicada à mensagem do usuário ou contexto recuperado antes de chamar o modelo. [guardrails](docs/06-seguranca/guardrails/README.md)
 - **Rail de validação de saída** — Checagem aplicada ao texto ou estrutura gerada pelo modelo antes de exibir ou encaminhar a sistemas. [guardrails](docs/06-seguranca/guardrails/README.md)
+- **Rate limit** — Teto de uso (requisições ou tokens) num período, aplicado por provedor ou aplicação. [rate-limits](docs/07-producao/rate-limits/README.md)
 - **Recall** — Fração dos vizinhos verdadeiros (os da busca exata) que a busca aproximada também devolveu. [busca-vetorial](docs/02-rag/busca-vetorial/README.md)
 - **Recall de citação** — Fração das afirmações da resposta que são inteiramente sustentadas pelos trechos que elas citam. [citacoes](docs/02-rag/citacoes/README.md)
 - **Recall@k** — Entre todos os relevantes da consulta, quantos aparecem nos k primeiros. [metricas-de-retrieval](docs/04-evals/metricas-de-retrieval/README.md)
@@ -211,10 +221,13 @@
 - **Reranker** — Componente que recebe a pergunta e uma lista de documentos e devolve uma pontuação de relevância para cada um. [reranking](docs/02-rag/reranking/README.md)
 - **Reranking** — Etapa que reordena os candidatos de uma busca pontuando cada um com a pergunta e o chunk lidos juntos, para que só os melhores sigam para o prompt. [reranking](docs/02-rag/reranking/README.md)
 - **Retry** — Nova tentativa automática de um passo após falha, sem reiniciar o fluxo inteiro. [workflows](docs/03-agentes/workflows/README.md)
+- **Retry-After** — Cabeçalho HTTP que indica quantos segundos esperar antes de nova tentativa. [rate-limits](docs/07-producao/rate-limits/README.md)
 - **Roteagem por etapa** — Atribuir modelos diferentes a etapas distintas do mesmo fluxo, conforme a dificuldade medida em evals. [escolha-de-modelo](docs/05-custo-e-latencia/escolha-de-modelo/README.md)
 - **Roteamento** — Padrão que classifica a entrada e encaminha para subprocessos especializados. [workflows](docs/03-agentes/workflows/README.md)
+- **RPM** — Limite de requisições por minuto na API Anthropic. [rate-limits](docs/07-producao/rate-limits/README.md)
 - **RRF** — *Reciprocal Rank Fusion*: fusão que soma 1 / (k + posição) de cada chunk em cada ranking e ignora as notas. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Rubrica** — Lista de critérios de aprovação, preferencialmente binários e observáveis, usada por humanos e por juiz automatizado. [rubricas](docs/04-evals/rubricas/README.md)
+- **Run** — Na LangSmith, uma unidade de trabalho (modelo, tool, retrieval) associada a um trace por trace id. [observabilidade](docs/07-producao/observabilidade/README.md)
 
 ## S
 
@@ -229,6 +242,7 @@
 - **Similaridade de cosseno** — Medida de proximidade entre dois vetores: o cosseno do ângulo entre eles, mais alto quanto mais apontam para a mesma direção. [embeddings](docs/01-fundamentos/embeddings/README.md)
 - **Sobreposição** — Repetição, no início de um chunk, dos últimos tokens do chunk anterior, para que o que fica na fronteira apareça inteiro em algum deles. [chunking](docs/02-rag/chunking/README.md)
 - **Softmax** — Função que converte os logits em probabilidades que somam 1. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Span** — Registro de uma etapa dentro do trace, com duração, atributos e tokens quando aplicável; equivale conceitualmente a uma run na LangSmith. [observabilidade](docs/07-producao/observabilidade/README.md)
 - **SSE** — *server-sent events*: conexão HTTP em que o servidor empurra eventos ao cliente em sequência. [streaming](docs/05-custo-e-latencia/streaming/README.md)
 - **Step-up de escopo** — Fluxo que pede permissões adicionais quando a operação exige escopos ausentes no token atual. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Stopwords** — Palavras muito comuns da língua ("o", "de", "que") que se descartam antes da busca por palavras porque não distinguem um chunk de outro. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
@@ -241,6 +255,7 @@
 - **Temperatura** — Número que reformata as probabilidades antes do sorteio: valores baixos concentram a escolha nos tokens mais prováveis. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
 - **TF-IDF** — Medida de quão importante uma palavra é para um documento numa coleção, da qual o BM25 é um refinamento. [busca-hibrida-bm25](docs/02-rag/busca-hibrida-bm25/README.md)
 - **Token** — Pedaço de texto (palavra, subpalavra ou símbolo) que o modelo lê e gera, e que a API conta e cobra. [tokens](docs/01-fundamentos/tokens/README.md)
+- **Token bucket** — Algoritmo em que créditos de capacidade se reabastecem continuamente até um máximo (não confundir com tokens de LLM). [rate-limits](docs/07-producao/rate-limits/README.md)
 - **Token OAuth** — Credencial delegada obtida após consentimento do usuário, com tempo de vida e escopos limitados. [permissoes-de-tools](docs/06-seguranca/permissoes-de-tools/README.md)
 - **Token visual** — Unidade em que a API do fornecedor do exemplo conta uma imagem: cada bloco de 28 × 28 pixels vale um, e o custo da imagem é o número de blocos. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Tokenizador** — Programa que converte texto em uma lista de ids de tokens e converte de volta. [tokens](docs/01-fundamentos/tokens/README.md)
@@ -250,6 +265,7 @@
 - **Tool use** — Contrato em que o modelo devolve o pedido estruturado de uma operação (nome da tool e argumentos), o código executa e o resultado volta à conversa; também chamado de function calling. [tool-use](docs/03-agentes/tool-use/README.md)
 - **tool_choice** — Parâmetro da API que permite exigir que o modelo chame uma tool, em vez de deixar a escolha para ele; nem todo modelo aceita. [tool-use](docs/03-agentes/tool-use/README.md)
 - **Top-p** — Limiar de probabilidade acumulada: só os tokens mais prováveis cuja soma alcança o limiar entram no sorteio. [temperatura-e-top-p](docs/01-fundamentos/temperatura-e-top-p/README.md)
+- **Trace** — Coleção hierárquica de spans que descreve uma operação de ponta a ponta (por exemplo um turno de chat com RAG). [observabilidade](docs/07-producao/observabilidade/README.md)
 - **Transcrição** — Conversão da fala de um áudio em texto, que depois entra no mesmo fluxo de chunking e busca. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
 - **Trecho citado** — Texto copiado da fonte que acompanha o ponteiro e que permite conferir a citação. [citacoes](docs/02-rag/citacoes/README.md)
 - **Treino contrastivo** — Treino em que o modelo aproxima os vetores dos pares que se correspondem (imagem e sua descrição) e afasta os dos pares que não se correspondem. [rag-multimodal](docs/02-rag/rag-multimodal/README.md)
@@ -271,6 +287,7 @@
 
 ## W
 
+- **Worker consumidor** — Processo que tira mensagens da fila no ritmo configurado. [filas-e-picos](docs/07-producao/filas-e-picos/README.md)
 - **Workflow** — Sistema em que o modelo e as tools são orquestrados por caminhos de código definidos de antemão. [agentes](docs/03-agentes/agentes/README.md)
 
 ## Z

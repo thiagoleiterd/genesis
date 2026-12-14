@@ -1,0 +1,75 @@
+fontes:
+  - id: claude-rate-limits
+    titulo: Rate limits
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/api/rate-limits
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'RPM/ITPM/OTPM, token bucket e 429.'
+  - id: cloudflare-ai-gateway-rl
+    titulo: Cloudflare AI Gateway
+    autor: Cloudflare
+    url: https://developers.cloudflare.com/ai-gateway/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Rate limiting na borda do gateway.'
+  - id: rfc6585-429
+    titulo: 'RFC 6585 — 429 Too Many Requests'
+    autor: IETF
+    url: https://www.rfc-editor.org/rfc/rfc6585#section-4
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Semântica neutra de HTTP 429 e Retry-After.'
+
+afirmacoes:
+  - id: 1
+    fonte: claude-rate-limits
+    localizador: token bucket
+    tipo: parafrase
+    trecho: API uses the token bucket algorithm to do rate limiting
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: claude-rate-limits
+    localizador: Rate limits section
+    tipo: parafrase
+    trecho: requests per minute (RPM), input tokens per minute (ITPM)
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: claude-rate-limits
+    localizador: Rate limits section
+    tipo: parafrase
+    trecho: If you exceed any of the rate limits, you get a 429 error
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-rate-limits
+    localizador: Rate limits section
+    tipo: parafrase
+    trecho: 'When the response has a retry-after header, wait that many seconds'
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-rate-limits
+    localizador: Reaching your spend cap
+    tipo: parafrase
+    trecho: 'response has no retry-after header. Retrying, including the SDK'
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: cloudflare-ai-gateway-rl
+    localizador: Rate limiting
+    tipo: parafrase
+    trecho: Control how your application scales by limiting the number of requests
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: rfc6585-429
+    localizador: '429 Too Many Requests'
+    tipo: parafrase
+    trecho: user has sent too many requests in a given amount of time
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: rfc6585-429
+    localizador: '429 Too Many Requests'
+    tipo: parafrase
+    trecho: MAY include a Retry-After header indicating how long to wait
+    verificado_em: 2026-12-14

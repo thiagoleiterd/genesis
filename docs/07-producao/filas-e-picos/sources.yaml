@@ -1,0 +1,63 @@
+fontes:
+  - id: cloudflare-queues
+    titulo: Cloudflare Queues
+    autor: Cloudflare
+    url: https://developers.cloudflare.com/queues/
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Fila com entrega garantida e batching.'
+  - id: claude-rate-limits-queue-link
+    titulo: Rate limits
+    autor: Anthropic
+    url: https://platform.claude.com/docs/en/api/rate-limits
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Limites de RPM/ITPM motivam desacoplamento.'
+  - id: gcp-storage-retry-queue
+    titulo: Retry strategy (Cloud Storage)
+    autor: Google Cloud
+    url: https://cloud.google.com/storage/docs/retry-strategy
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Backoff neutro ao reprocessar trabalho enfileirado.'
+
+afirmacoes:
+  - id: 1
+    fonte: cloudflare-queues
+    localizador: Overview
+    tipo: parafrase
+    trecho: guarantee delivery, offload work from a request
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: cloudflare-queues
+    localizador: Features
+    tipo: parafrase
+    trecho: batch, retry and delay messages
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: cloudflare-queues
+    localizador: Dead Letter Queues
+    tipo: parafrase
+    trecho: Redirect your messages when a delivery failure occurs
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: claude-rate-limits-queue-link
+    localizador: About rate limits
+    tipo: parafrase
+    trecho: Short bursts of requests can exceed the limit and trigger rate limit errors
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: claude-rate-limits-queue-link
+    localizador: token bucket
+    tipo: parafrase
+    trecho: capacity is continuously replenished up to your maximum limit
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: gcp-storage-retry-queue
+    localizador: exponential backoff algorithm
+    tipo: parafrase
+    trecho: exponentially increasing waiting times between requests
+    verificado_em: 2026-12-14

@@ -1,0 +1,20 @@
+titulo: 'Filas e picos'
+colunas: 5
+nos:
+  - {id: spike, rotulo: 'Pico de requisições', tipo: entrada, linha: 1, coluna: 0}
+  - {id: q, rotulo: Enfileiramento, tipo: processamento, linha: 1, coluna: 1}
+  - {id: w, rotulo: 'Worker consumidor', tipo: processamento, linha: 1, coluna: 2}
+  - {id: lim, rotulo: 'Processamento limitado', tipo: decisao, linha: 1, coluna: 3}
+  - {id: done, rotulo: 'Trabalho concluído', tipo: saida, linha: 1, coluna: 4}
+  - {id: dlq, rotulo: 'Dead letter queue', tipo: risco, linha: 2, coluna: 3}
+  - {id: r429, rotulo: '429 no provedor', tipo: risco, linha: 2, coluna: 2}
+arestas:
+  - {de: spike, para: q, rotulo: '202 rápido'}
+  - {de: q, para: w, rotulo: dequeue}
+  - {de: w, para: lim, rotulo: 'RPM/ITPM'}
+  - {de: lim, para: done, rotulo: sucesso}
+  - {de: lim, para: w, rotulo: 'próximo tick'}
+  - {de: w, para: r429, rotulo: 'sem token'}
+  - {de: w, para: dlq, rotulo: 'falha persistente'}
+modulo:
+  alimenta: []

@@ -3,14 +3,24 @@ colunas: 2
 conceitos:
 - id: observabilidade
   rotulo: Observabilidade
-  estado: pendente
+  estado: escrito
 - id: retries-e-fallbacks
   rotulo: Retries e fallbacks
-  estado: pendente
+  estado: escrito
 - id: rate-limits
   rotulo: Rate limits
-  estado: pendente
+  estado: escrito
 - id: filas-e-picos
   rotulo: Filas e picos
-  estado: pendente
-arestas: []
+  estado: escrito
+arestas:
+- de: observabilidade
+  para: retries-e-fallbacks
+- de: observabilidade
+  para: rate-limits
+- de: observabilidade
+  para: filas-e-picos
+- de: retries-e-fallbacks
+  para: rate-limits
+- de: rate-limits
+  para: filas-e-picos

@@ -1,0 +1,131 @@
+fontes:
+  - id: otel-client-inference
+    titulo: 'OpenTelemetry GenAI: client inference'
+    autor: OpenTelemetry
+    url: https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/client-inference.md
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Span gen_ai.client.inference com operação chat e uso de tokens.'
+  - id: otel-retrieval
+    titulo: 'OpenTelemetry GenAI: retrieval'
+    autor: OpenTelemetry
+    url: https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/retrieval.md
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Span gen_ai.retrieval com top_k e documentos retornados.'
+  - id: langsmith-obs-concepts
+    titulo: Observability concepts
+    autor: LangChain (LangSmith)
+    url: https://docs.langchain.com/langsmith/observability-concepts
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Runs, traces, threads e como depurar operações de agente.'
+  - id: langsmith-obs-overview
+    titulo: LangSmith Observability
+    autor: LangChain (LangSmith)
+    url: https://docs.langchain.com/langsmith/observability
+    nivel: 1
+    tipo: doc
+    acessado_em: 2026-12-14
+    sustenta: 'Instrumentação, traces em produção e integrações automáticas.'
+
+afirmacoes:
+  - id: 1
+    fonte: langsmith-obs-concepts
+    localizador: Runs
+    tipo: parafrase
+    trecho: A run represents a single unit of work executed by an agent
+    verificado_em: 2026-12-14
+  - id: 2
+    fonte: langsmith-obs-concepts
+    localizador: Traces
+    tipo: parafrase
+    trecho: A trace is a collection of runs for a single operation
+    verificado_em: 2026-12-14
+  - id: 3
+    fonte: langsmith-obs-concepts
+    localizador: 'Compare traces, threads, and trajectories'
+    tipo: parafrase
+    trecho: Reach for it when You are debugging why one operation failed or ran slow
+    verificado_em: 2026-12-14
+  - id: 4
+    fonte: otel-client-inference
+    localizador: 'Span: gen_ai.client.inference'
+    tipo: citacao
+    trecho: logical client call to Generative AI model or service
+    verificado_em: 2026-12-14
+  - id: 5
+    fonte: otel-client-inference
+    localizador: gen_ai.operation.name
+    tipo: parafrase
+    trecho: '`chat`; `generate_content`; `realtime_inference`'
+    verificado_em: 2026-12-14
+  - id: 6
+    fonte: otel-client-inference
+    localizador: gen_ai.usage.input_tokens
+    tipo: parafrase
+    trecho: number of input tokens reported by the provider
+    verificado_em: 2026-12-14
+  - id: 7
+    fonte: otel-client-inference
+    localizador: gen_ai.usage.output_tokens
+    tipo: parafrase
+    trecho: number of output tokens reported by the provider
+    verificado_em: 2026-12-14
+  - id: 8
+    fonte: otel-retrieval
+    localizador: gen_ai.operation.name note
+    tipo: parafrase
+    trecho: SHOULD be `retrieval`.
+    verificado_em: 2026-12-14
+  - id: 9
+    fonte: otel-retrieval
+    localizador: gen_ai.retrieval.top_k
+    tipo: parafrase
+    trecho: maximum number of documents the retriever was asked to return
+    verificado_em: 2026-12-14
+  - id: 10
+    fonte: otel-retrieval
+    localizador: gen_ai.retrieval.documents
+    tipo: parafrase
+    trecho: 'id` (string): A unique identifier for the document, `score` (double)'
+    verificado_em: 2026-12-14
+  - id: 15
+    fonte: otel-retrieval
+    localizador: gen_ai.retrieval.query.text
+    tipo: parafrase
+    trecho: may contain sensitive information
+    verificado_em: 2026-12-14
+  - id: 16
+    fonte: otel-client-inference
+    localizador: gen_ai.prompt.name
+    tipo: parafrase
+    trecho: name of the prompt that uniquely identifies it
+    verificado_em: 2026-12-14
+  - id: 11
+    fonte: langsmith-obs-concepts
+    localizador: Runs
+    tipo: parafrase
+    trecho: you can think of a run as a span
+    verificado_em: 2026-12-14
+  - id: 12
+    fonte: langsmith-obs-overview
+    localizador: Set up tracing
+    tipo: parafrase
+    trecho: framework integrations, or the SDK
+    verificado_em: 2026-12-14
+  - id: 13
+    fonte: langsmith-obs-concepts
+    localizador: Traces limit
+    tipo: parafrase
+    trecho: Each trace is limited to a maximum of 25,000 runs
+    verificado_em: 2026-12-14
+  - id: 14
+    fonte: langsmith-obs-concepts
+    localizador: Threads
+    tipo: parafrase
+    trecho: thread_id metadata key with a unique value
+    verificado_em: 2026-12-14

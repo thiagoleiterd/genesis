@@ -1,0 +1,21 @@
+titulo: Observabilidade
+colunas: 6
+nos:
+  - {id: req, rotulo: 'Requisição do usuário', tipo: entrada, linha: 1, coluna: 0}
+  - {id: ret, rotulo: 'Recuperação de contexto', tipo: processamento, linha: 1, coluna: 1}
+  - {id: prompt, rotulo: 'Montagem do prompt', tipo: processamento, linha: 1, coluna: 2}
+  - {id: llm, rotulo: 'Chamada ao modelo', tipo: processamento, linha: 1, coluna: 3}
+  - {id: resp, rotulo: 'Resposta entregue', tipo: saida, linha: 1, coluna: 4}
+  - {id: dash, rotulo: 'Trace agregado', tipo: saida, linha: 1, coluna: 5}
+  - {id: vazio, rotulo: 'Retrieval vazio', tipo: risco, linha: 2, coluna: 1}
+  - {id: pii, rotulo: 'Query em log', tipo: risco, linha: 2, coluna: 2}
+arestas:
+  - {de: req, para: ret, rotulo: 'pergunta'}
+  - {de: ret, para: prompt, rotulo: 'documentos'}
+  - {de: prompt, para: llm, rotulo: 'tokens in'}
+  - {de: llm, para: resp, rotulo: 'tokens out'}
+  - {de: llm, para: dash, rotulo: 'spans'}
+  - {de: ret, para: vazio, rotulo: 'zero docs'}
+  - {de: prompt, para: pii, rotulo: 'dados sensíveis'}
+modulo:
+  alimenta: [retries-e-fallbacks, rate-limits, filas-e-picos]

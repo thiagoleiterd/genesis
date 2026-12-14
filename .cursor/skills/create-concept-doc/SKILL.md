@@ -20,7 +20,12 @@ Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-sk
    - Para cada fato que irá ao texto, anote fonte, localizador e um trecho de até 25 palavras. Se a fonte não sustentar o fato, não use.
    - Pronto quando há pelo menos 2 fontes lidas (1 de Nível 1) e a lista de fatos com localizador.
 
-3. **Escolher o cenário e o exemplo** que conduzem o doc: uma situação próxima do dia a dia de quem constrói sistemas, com um personagem ou sistema concreto que reaparece até o fim. Todo número ou código do exemplo é executado antes de publicar (por exemplo, `uv run --no-project --with <pacote> python`); registre ferramenta, versão e valores obtidos, nunca inventados. Pronto quando o exemplo roda e deixa uma pergunta que o mecanismo responde.
+3. **Escolher o cenário e o exemplo** que conduzem o doc: uma situação próxima do dia a dia de quem constrói sistemas, com um personagem ou sistema concreto que reaparece até o fim. Todo número ou código do exemplo é executado antes de publicar, **só pelo runner em Docker** (regra `exemplos-seguros`; nunca `uv run --with`, `pip install` nem `python` no host, que o hook bloqueia). Fluxo:
+   - Escreva o script em `.cache/examples/<card>.py`: dados sintéticos pequenos, sem modelos locais, com teto de iterações e de chamadas.
+   - Apresente a ficha de 5 linhas no chat (conceito, dependências, rede, RAM e CPU estimadas, risco). Se passar dos limites (256 MB, 1 CPU, 60 s, sem rede), proponha antes uma alternativa mais leve.
+   - Dependências da allowlist: `make example-prep PKGS="..."` (só se faltar; pede aprovação). Se faltar a imagem, `make example-pull` (pede aprovação).
+   - Execute com `make example F=.cache/examples/<card>.py` e registre ferramenta, versão, limites usados e valores obtidos, nunca inventados. O doc diz o que foi simplificado (dados sintéticos, em memória, mock) e o que mudaria em produção.
+   - Pronto quando o exemplo roda dentro dos limites e deixa uma pergunta que o mecanismo responde.
 
 4. **Escrever `sources.yaml`** (formato em `sources-auditaveis`) e o `README.md` do doc em `docs/<módulo>/<card>/`, status `rascunho`.
    - Siga exatamente o template de `doc-template` (8 seções) e o estilo de escrita dele.
@@ -40,7 +45,7 @@ Um card por execução. Base: a skill `lesson` do repositório YudiG12/ganeko-sk
 
 ## Checklist de saída
 
-- [ ] Abre com a definição precisa; o exemplo realista vem logo depois, com números ou código executados.
+- [ ] Abre com a definição precisa; o exemplo realista vem logo depois, com números ou código executados via `make example` (Docker, dentro dos limites), com as simplificações declaradas.
 - [ ] Todo termo novo explicado na primeira aparição; nenhum negrito fora de termos.
 - [ ] Toda afirmação não óbvia tem `[[n]](URL)` com localizador e trecho; Referências é lista numerada.
 - [ ] Texto narrativo: um cenário atravessa o doc, sem rótulos mecânicos nem blocos de itens soltos onde cabe um parágrafo.

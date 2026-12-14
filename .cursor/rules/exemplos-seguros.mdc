@@ -1,0 +1,48 @@
+---
+description: Guard rails para exemplos executáveis dos docs do Genesis, para que nunca sobrecarreguem o PC. Todo código de exemplo roda em Docker com limites duros.
+alwaysApply: true
+---
+
+# Exemplos executáveis: guard rails de recursos
+
+Os docs exigem exemplos com números ou código executados. A execução é a parte perigosa: instalar um pacote pesado ou rodar um laço sem limite pode travar a máquina. Estas regras valem para qualquer código de exemplo, de qualquer card. Docker não é autorização para consumir recursos à vontade.
+
+## Execução
+
+- Exemplos rodam **só** com `make example F=<script>`. Nunca rode código de exemplo direto no host (nem `python`, nem `uv run --with`, nem `pip install`): o hook `guard-shell.py` bloqueia.
+- Scripts de exemplo são rascunhos descartáveis em `.cache/examples/` (ignorado pelo git). O código publicado fica no README do card.
+- O runner (`scripts/run_example.py`) executa um container por vez, efêmero, e confere no fim que nada ficou ativo. Não crie processos em background nem serviços persistentes.
+- Não rode `docker system prune`, não mexa na configuração do Docker nem do sistema.
+
+## Limites (fixos no runner)
+
+| Recurso | Padrão | Teto |
+|---|---:|---:|
+| RAM (sem swap) | 256 MB | 512 MB |
+| CPU | 1 core | 1 core |
+| PIDs | 64 | 64 |
+| Timeout | 60 s | 120 s |
+| `/tmp` | 32 MB | 32 MB |
+| Rede | desligada | só com justificativa |
+| Filesystem | somente leitura | |
+
+Não aumente limites por conta própria. Se um exemplo precisar de mais, explique ao usuário por quê, proponha antes uma alternativa mais leve (menos dados, algoritmo mais simples) e só execute com a decisão dele. Se o exemplo estourar o limite, reduza o exemplo, não o guard rail.
+
+## Dados, modelos e dependências
+
+- Dados sintéticos e pequenos. Nada de datasets completos em memória.
+- Nada de baixar nem rodar modelos locais (Transformers, Ollama, embeddings neurais locais, fine-tuning). Para embeddings e busca, use vetores pequenos calculados à mão, hashing ou bag-of-words, e diga isso no doc. Para efeitos de modelo real, use a API do fornecedor (rede com justificativa) com teto de chamadas e de tokens.
+- Dependências só da allowlist do runner (`make example-prep PKGS="..."`, wheels apenas). Pacote fora dela, ou da denylist (torch, transformers, sentence-transformers, tensorflow, jax, faiss, chromadb e similares), exige pedido ao usuário.
+- Sem bancos vetoriais completos, frameworks de agentes, Kubernetes ou infraestrutura de observabilidade: o conceito se demonstra com uma implementação em memória de poucas linhas.
+
+## Rede
+
+Desligada por padrão. Quando o conceito exige uma API externa: `make example F=... NET=1 WHY="motivo" ENV=NOME_DA_VARIAVEL`. A chave vai por nome de variável de ambiente, nunca por valor no comando, e nunca é impressa. A fase de instalação (`example-prep`) é a única outra com rede.
+
+## Antes de executar: ficha de 5 linhas no chat
+
+Conceito demonstrado, dependências, rede (sim ou não e por quê), RAM e CPU estimadas, risco. Se a estimativa passar dos limites, apresente a alternativa antes de executar. A primeira execução exige a imagem Docker local: o runner nunca baixa imagens sozinho; `make example-pull` pede aprovação.
+
+## No doc
+
+O exemplo registra ferramenta, versão e os limites usados, e diz em texto simples o que foi simplificado (dados sintéticos, em memória, mock, amostra pequena) e o que mudaria em produção. Veja `doc-template.mdc`.

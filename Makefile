@@ -1,4 +1,4 @@
-.PHONY: setup test lint-py format typecheck build build-check lint lint-online seeds render harness-score check
+.PHONY: setup test lint-py format typecheck build build-check lint lint-online seeds render harness-score check example-pull example-prep example
 
 UV = uv run
 
@@ -45,3 +45,18 @@ harness-score:
 	npx --yes harness-score
 
 check: test lint-py typecheck build-check lint
+
+# Exemplos dos docs: só em Docker, com limites (regras em .cursor/rules/exemplos-seguros.mdc).
+# make example-pull                          baixa a imagem base (uma vez)
+# make example-prep PKGS="numpy tiktoken"    instala dependências da allowlist (única fase com rede)
+# make example F=.cache/examples/x.py        executa (opcionais: TIMEOUT=60 MEMORY=256m NET=1 WHY="..." ENV=CHAVE)
+example-pull:
+	@$(UV) python scripts/run_example.py pull
+
+example-prep:
+	@$(UV) python scripts/run_example.py prep $(PKGS)
+
+example:
+	@$(UV) python scripts/run_example.py run "$(F)" \
+		$(if $(TIMEOUT),--timeout $(TIMEOUT)) $(if $(MEMORY),--memory $(MEMORY)) \
+		$(if $(NET),--net --why "$(WHY)") $(foreach v,$(ENV),--env $(v))

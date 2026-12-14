@@ -20,6 +20,8 @@ Este é o portão de qualidade: só aqui o status vira `verificado`. Roda sem pa
    - [ ] O doc renderiza bem: listas são listas, referências estão numeradas uma por linha, links e imagens abrem (nada de `[^n]`).
    - [ ] Nenhum termo técnico aparece sem explicação na primeira aparição (releia procurando siglas e nomes próprios).
    - [ ] Os exemplos de código ou números foram executados ou conferidos.
+   - [ ] Os exemplos rodaram pelo runner (`make example`), dentro dos limites, sem rede (ou com a justificativa aprovada), sem modelo local nem pacote fora da allowlist, e o doc declara o que foi simplificado e o que mudaria em produção.
+   - [ ] Nenhum container do laboratório ficou ativo (`docker ps -a --filter label=genesis-example` vazio).
    - [ ] O diagrama existe na pasta do card, conta o mecanismo (não é só uma grade de nomes), não omite etapa crítica e é legível (abra o PNG em `.cache/`).
    - [ ] Trade-offs dizem quando NÃO usar o conceito.
    - [ ] Números, preços e limites têm data e aviso de mudança; `revisar_em` está definido.

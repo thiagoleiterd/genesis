@@ -36,6 +36,7 @@ O Genesis é uma base de conhecimento prática sobre Engenharia de IA Aplicada. 
 - `make setup` instala dependências (uv e npm).
 - `make build` gera tudo; `make check` = testes + ruff + mypy + `build --check` + lint (deve passar antes de concluir qualquer tarefa).
 - Código Python segue ruff (aspas simples, linha de até 120) e é tipado; `make format` aplica a formatação.
+- `make example F=<script>` executa exemplos dos docs em Docker com limites (256 MB, 1 CPU, sem rede); nunca rode código de exemplo no host. Regras em `exemplos-seguros.mdc`.
 - `make lint-online` confere links e trechos citados (obrigatório antes de marcar `fontes_ok` ou `verificado`).
 - `make seeds` reaudita as fontes-semente do site.
 

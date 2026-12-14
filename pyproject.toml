@@ -28,7 +28,7 @@ extend-exclude = [".cache", "scripts/node_modules"]
 select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["common", "build", "lint", "excalidraw_gen", "check_seeds", "conftest"]
+known-first-party = ["common", "build", "lint", "excalidraw_gen", "check_seeds", "run_example", "conftest"]
 
 [tool.ruff.format]
 quote-style = "single"

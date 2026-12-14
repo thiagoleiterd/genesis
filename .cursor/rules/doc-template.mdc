@@ -37,7 +37,7 @@ O slug é o nome da pasta, e release e pré-requisitos vivem em `scripts/data/ro
 - **Narrativa, não checklist.** O texto é uma história contínua: um personagem ou sistema concreto atravessa o doc inteiro (o mesmo cenário do Exemplo Real reaparece em Como Funciona e nas Armadilhas). Parágrafos se encadeiam por causa e consequência ("então...", "o problema é que...", "para resolver...").
 - Sem rótulos mecânicos no meio do texto (`Cenário.`, `O que quebra.`): a ordem da explicação vem da própria narrativa. Listas só para itens realmente paralelos (armadilhas, termos, etapas do diagrama).
 - Tom conversacional e direto, em segunda pessoa ou com personagem; frases curtas, sem adjetivos de marketing. Personagens e empresas do cenário são ilustrativos e dizem isso uma vez.
-- Todo exemplo numérico ou de código foi executado; registre ferramenta e versão.
+- Todo exemplo numérico ou de código foi executado pelo runner em Docker (`exemplos-seguros.mdc`); registre ferramenta, versão e limites. Diga em uma frase o que o exemplo simplifica (dados sintéticos, em memória, mock, amostra pequena) e o que mudaria em produção.
 
 ## Quiz
 

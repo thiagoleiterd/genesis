@@ -18,6 +18,7 @@ Base de conhecimento prática e visual sobre Engenharia de IA Aplicada, em pt-BR
 - `make check`: testes, ruff, mypy, `build --check` e lint (deve passar antes de concluir qualquer tarefa).
 - `make lint-online`: confere links e trechos citados (antes de `fontes_ok` e `verificado`).
 - `make harness-score`: mede a maturidade do harness.
+- `make example-pull` (uma vez), `make example-prep PKGS="..."` e `make example F=.cache/examples/x.py`: executam exemplos dos docs só em Docker, com limites de recursos e sem rede (regras em `.cursor/rules/exemplos-seguros.mdc`).
 
 ## Fluxo por card (um de cada vez, até o fim)
 
@@ -43,4 +44,5 @@ Estado do card: `todo → rascunho → fontes_ok → diagrama_ok → verificado`
 
 - Nunca edite à mão arquivos gerados: `GLOSSARY.md`, `diagram.excalidraw`, `diagram.svg`, `docs/<módulo>/diagram.*`. Edite a fonte e rode `make build`.
 - Commits, pushes e operações de histórico do git só com pedido explícito do usuário.
+- Código de exemplo nunca roda direto no host: só via `make example` (Docker, 256 MB, 1 CPU, sem rede, um por vez).
 - Não mexa em arquivos fora do escopo do card em andamento.

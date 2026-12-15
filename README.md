@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/genesis-logo.png" alt="Logo do Genesis: letra G estilizada com circuito neural em gradiente roxo e ciano" width="240">
+</p>
+
 # Genesis
 
 Uma base de conhecimento prática e visual para **descomplicar a Engenharia de IA Aplicada e acelerar o desenvolvimento com IA**. Entendendo melhor os conceitos daquilo que usamos no dia a dia, conseguiremos fazer as perguntas certas, encontrar soluções e construir aplicações mais confiáveis, produtivas e previsíveis.

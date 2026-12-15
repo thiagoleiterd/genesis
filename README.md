@@ -1,30 +1,53 @@
 # Genesis
 
-Base de conhecimento prática e visual sobre Engenharia de IA Aplicada. Cada conceito parte de um problema real de engenharia, vem com um diagrama no estilo Excalidraw, termos novos explicados e fontes auditáveis (documentação oficial, especificações, papers e livros).
+Uma base de conhecimento prática e visual para **descomplicar a Engenharia de IA Aplicada e acelerar o desenvolvimento com IA**. Entendendo melhor os conceitos daquilo que usamos no dia a dia, conseguiremos fazer as perguntas certas, encontrar soluções e construir aplicações mais confiáveis, produtivas e previsíveis.
 
-O escopo segue o [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/): 8 módulos e 44 conceitos, cada um com seu próprio documento.
+O conteúdo segue o [roadmap de IA aplicada](https://ganeko-roadmap.yudiganeko.workers.dev/).
 
-## Onde ler
+## Estrutura de cada tópico
+
+Cada tópico abordado segue sempre a mesma ordem:
+
+- **Definição** do conceito, sem jargão solto (termos novos explicados na primeira aparição);
+- **Exemplo real** com números ou código executado (não cenário inventado);
+- **Mecanismo** em narrativa contínua, retomando o exemplo;
+- **Diagrama** na estética excalidraw, uma figura por conceito;
+- **Trade-offs**, termos indexados e **quiz** de três perguntas;
+- **Fontes** com marcadores e registro.
+
+O tópico só é marcado como `verificado` depois de lint, auditoria independente das fontes e revisão do texto e do diagrama.
+
+## Módulos
 
 | Módulo | Conteúdo |
 | --- | --- |
-| [01 · Fundamentos](docs/01-fundamentos/README.md) | tokens, amostragem, prompting, contexto, alucinação, embeddings |
-| [02 · RAG](docs/02-rag/README.md) | chunking, busca, reranking, citações |
+| [01 · Fundamentos](docs/01-fundamentos/README.md) | tokens, amostragem, prompting, contexto, alucinação, embeddings, structured output |
+| [02 · RAG](docs/02-rag/README.md) | chunking, busca, reranking, vector DB, citações, multimodal |
 | [03 · Agentes](docs/03-agentes/README.md) | tool use, agentes, MCP, workflows |
 | [04 · Evals](docs/04-evals/README.md) | golden set, LLM-as-judge, métricas |
 | [05 · Custo e latência](docs/05-custo-e-latencia/README.md) | modelo, streaming, cache, batch |
 | [06 · Segurança](docs/06-seguranca/README.md) | prompt injection, permissões, guardrails, PII |
 | [07 · Produção](docs/07-producao/README.md) | observabilidade, retries, limites, filas |
+| [08 · Harness](docs/08-harness/README.md) | runtime ao redor do modelo, instruções/skills, memória, sandbox, hooks |
 
-Cada pasta de módulo tem um resumo e um diagrama que agrupa os diagramas dos conceitos, atualizados a cada conceito novo. Veja o andamento no [ROADMAP](ROADMAP.md) e os termos no [GLOSSARY](GLOSSARY.md).
+## Harness do repositório
 
-## Como contribuir (autor e agentes)
+O harness de engenharia inclui:
+
+- **Regras** (`.cursor/rules/`): tom e estrutura dos docs, fontes auditáveis, diagramas, exemplos só via docker;
+- **Skills** (`.cursor/skills/`): fluxo por card: `create-concept-doc` → `create-excalidraw-diagram` → `update-module-overview` → `verify-concept`;
+- **Hooks** (`.cursor/hooks/`): impede editar artefatos gerados; roda lint ao salvar um documento; formata python com ruff; bloqueia exemplo no host;
+- **Subagente** `source-auditor` (`.cursor/agents/`): segunda leitura das fontes na verificação;
+- **Scripts** (`scripts/`): `build.py` (glossário, módulos, roadmap, diagramas), `lint.py`, gerador/render de diagramas, `run_example.py` (docker com limites de CPU/RAM/rede).
+- **Comandos** (`Makefile`): `make check` antes de fechar um card; `make harness-score` para [maturidade do harness](https://github.com/paladini/harness-score).
+
+Mapa completo: [docs/_meta/plano.md](docs/_meta/plano.md). Instruções para agentes: [AGENTS.md](AGENTS.md).
+
+## Desenvolvimento
 
 ```bash
-make setup        # uv sync + npm ci (diagramas)
-make check        # testes, ruff, mypy, saídas geradas em dia e lint
-make lint-online  # confere links e trechos citados
-make build        # regenera glossário, diagramas, módulos e tabela do roadmap
+make setup        # dependências (uv + npm)
+make check        # testes, tipos, build --check, lint
+make lint-online  # links e trechos das fontes
+make build        # glossário, diagramas, tabelas do roadmap
 ```
-
-Fluxo de um conceito: `create-concept-doc` → `create-excalidraw-diagram` → `update-module-overview` → `verify-concept` (skills em `.cursor/skills/`, regras em `.cursor/rules/`). Detalhes do desenho do projeto em [docs/_meta/plano.md](docs/_meta/plano.md).

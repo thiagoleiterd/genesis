@@ -17,4 +17,8 @@ Como evitar que o sistema seja manipulado ou vaze dados: prompt injection, permi
 
 ## Como os conceitos se conectam
 
-O card de [prompt injection](prompt-injection/README.md) mostra por que instruções maliciosas competem com o prompt do sistema e por que a defesa principal é limitar privilégios no código. [Guardrails](guardrails/README.md) acrescenta validação determinística na entrada e na saída do modelo — escopo, formato e XSS — sem substituir essa barreira. [Permissões de tools](permissoes-de-tools/README.md) amarra cada tool a escopos OAuth mínimos no host e no MCP, e [PII](pii/README.md) trata detecção e mascaramento antes de prompts, inferência e logs.
+O card de [prompt injection](prompt-injection/README.md) mostra por que instruções maliciosas competem com o prompt do sistema e por que a defesa principal é limitar privilégios no código.
+
+[Guardrails](guardrails/README.md) acrescenta validação determinística na entrada e na saída do modelo — escopo, formato e XSS — sem substituir essa barreira.
+
+[Permissões de tools](permissoes-de-tools/README.md) amarra cada tool a escopos OAuth mínimos no host e no MCP, e [PII](pii/README.md) trata detecção e mascaramento antes de prompts, inferência e logs.

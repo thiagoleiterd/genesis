@@ -18,4 +18,6 @@ Como reduzir custo e latência sem perder qualidade: escolha de modelo, streamin
 
 ## Como os conceitos se conectam
 
-O módulo ataca custo e latência por camadas que se combinam: [streaming](streaming/README.md) reduz a espera percebida; [escolha de modelo](escolha-de-modelo/README.md) roteia cada etapa com golden set; [prompt caching](prompt-caching/README.md) evita reprocessar prefixos iguais; [context engineering](context-engineering/README.md) enxuga o que entra na janela a cada turno de agente; [batch](batch/README.md) desconta trabalho offline sem SLA interativo. [Tokens](../01-fundamentos/tokens/README.md) e [janela de contexto](../01-fundamentos/janela-de-contexto/README.md) explicam a fatura e o teto de atenção por trás dessas táticas.
+O módulo ataca custo e latência por camadas que se combinam: [streaming](streaming/README.md) reduz a espera percebida; [escolha de modelo](escolha-de-modelo/README.md) roteia cada etapa com golden set; [prompt caching](prompt-caching/README.md) evita reprocessar prefixos iguais; [context engineering](context-engineering/README.md) enxuga o que entra na janela a cada turno de agente; [batch](batch/README.md) desconta trabalho offline sem SLA interativo.
+
+[Tokens](../01-fundamentos/tokens/README.md) e [janela de contexto](../01-fundamentos/janela-de-contexto/README.md) explicam a fatura e o teto de atenção por trás dessas táticas.

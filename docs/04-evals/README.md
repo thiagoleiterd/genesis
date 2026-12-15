@@ -18,4 +18,10 @@ Como saber se uma mudança melhorou ou piorou o sistema: conjuntos de teste fixo
 
 ## Como os conceitos se conectam
 
-_A preencher quando o módulo tiver ao menos dois conceitos escritos._
+O [Golden set](golden-set/README.md) é o ponto de partida: casos fixos com resultado esperado, rodados antes e depois de cada mudança, com um corretor que compara a saída real ao esperado. O doc mostra por que um acerto agregado parecido esconde regressões (um caso melhora, outro piora) e por que cada falha nova deveria virar caso — a mesma lógica que o módulo de [alucinação](../01-fundamentos/alucinacao/README.md) já apontava quando pede conjunto de teste.
+
+Quando a resposta certa não cabe num `assert` de código, entra o [LLM-as-judge](llm-as-judge/README.md): um modelo (ou simulador com rubrica) julga textos contra critérios fixos, mas só depois de calibrar contra rótulos humanos no golden set. As [Rubricas](rubricas/README.md) quebram “a resposta está boa?” em critérios binários observáveis (citou prazo? prometeu ação?), para o juiz LLM e o revisor humano aplicarem a mesma lista.
+
+No RAG, erro de geração e erro de busca se misturam na conversa; as [Métricas de retrieval](metricas-de-retrieval/README.md) medem offline se os chunks certos aparecem e em que posição (precision@k, recall@k, MRR), usando a [busca vetorial](../02-rag/busca-vetorial/README.md) como alvo e o golden set como hábito de comparar versões. Elas alimentam o mesmo ciclo de melhoria que as evals de ponta a ponta.
+
+[Evals no CI](evals-no-ci/README.md) fecha o módulo: o golden set (e as métricas associadas) roda em cada PR que mexe em prompt, modelo ou índice, e o merge só segue se a taxa ficar no baseline — o oposto de “testei no chat e parecia melhor”.

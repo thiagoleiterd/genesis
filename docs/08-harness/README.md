@@ -18,4 +18,12 @@ Tudo que cerca o modelo num agente e decide se ele funciona de verdade: o loop e
 
 ## Como os conceitos se conectam
 
-A anatomia do harness nomeia o laço e as camadas ao redor do modelo. Instruções e skills curam o contexto (sempre ligado versus sob demanda). Memória e estado persistem fatos e histórico fora do modelo, com resumo e TTL. Sandbox e ambiente isolam a execução das tools. Verificação e hooks fecham o ciclo com checagens determinísticas no host e evals no CI, alinhados ao golden set.
+A anatomia do harness nomeia o laço e as camadas ao redor do modelo.
+
+Instruções e skills curam o contexto (sempre ligado versus sob demanda).
+
+Memória e estado persistem fatos e histórico fora do modelo, com resumo e TTL.
+
+Sandbox e ambiente isolam a execução das tools.
+
+Verificação e hooks fecham o ciclo com checagens determinísticas no host e evals no CI, alinhados ao golden set.

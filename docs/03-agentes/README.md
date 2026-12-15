@@ -19,4 +19,8 @@ Como o modelo passa de responder a agir: chamar ferramentas, decidir passos em l
 
 ## Como os conceitos se conectam
 
-O [Tool use](tool-use/README.md) é o contrato de uma volta: o modelo pede uma tool, o código valida, executa e devolve o resultado. O [Agentes](agentes/README.md) repete esse contrato em laço até o modelo parar; o [MCP](mcp/README.md) padroniza como tools externas entram no host via JSON-RPC. Quando os passos são conhecidos, [Workflows](workflows/README.md) fixa roteamento e retries; quando a tarefa exige papéis separados e contexto enxuto, [Multi-agente](multi-agente/README.md) delega a workers. Ações irreversíveis passam por [Human-in-the-loop](human-in-the-loop/README.md) com checkpoint antes de executar. Os erros de tool use (promessa sem chamada, argumentos inválidos) escalam com turnos e com servidores MCP não confiáveis; workflows e HITL são as respostas de previsibilidade e governança.
+O [Tool use](tool-use/README.md) é o contrato de uma volta: o modelo pede uma tool, o código valida, executa e devolve o resultado. O [Agentes](agentes/README.md) repete esse contrato em laço até o modelo parar; o [MCP](mcp/README.md) padroniza como tools externas entram no host via JSON-RPC.
+
+Quando os passos são conhecidos, [Workflows](workflows/README.md) fixa roteamento e retries; quando a tarefa exige papéis separados e contexto enxuto, [Multi-agente](multi-agente/README.md) delega a workers. Ações irreversíveis passam por [Human-in-the-loop](human-in-the-loop/README.md) com checkpoint antes de executar.
+
+Os erros de tool use (promessa sem chamada, argumentos inválidos) escalam com turnos e com servidores MCP não confiáveis; workflows e HITL são as respostas de previsibilidade e governança.
